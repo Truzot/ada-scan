@@ -1,6 +1,6 @@
-__pycache__/
-*.pyc
-venv/
-*.json
-!package*.json
 reports/
+*.html
+!README.md
+gs2*
+cp-test*
+gymshark-report*

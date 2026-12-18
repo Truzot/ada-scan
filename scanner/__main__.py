@@ -10,7 +10,9 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
+import time
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -111,6 +113,30 @@ def keyboard_trap_check(page, max_tabs: int = 60) -> dict:
 
 
 def discover_product_url(page, base: str):
+    """Find a product page URL. Shopify exposes /products.json — try it first,
+    then fall back to DOM scraping."""
+    try:
+        resp = page.request.get(base.rstrip("/") + "/products.json?limit=1")
+        if resp.ok:
+            data = resp.json()
+            products = data.get("products") or []
+            if products:
+                handle = products[0].get("handle")
+                if handle:
+                    return base.rstrip("/") + "/products/" + handle
+    except Exception:
+        pass
+    # WooCommerce Store API fallback
+    try:
+        resp = page.request.get(base.rstrip("/") + "/wp-json/wc/store/v1/products?per_page=1")
+        if resp.ok:
+            data = resp.json()
+            if data:
+                permalink = data[0].get("permalink")
+                if permalink:
+                    return permalink
+    except Exception:
+        pass
     href = page.evaluate(
         """() => {
             const a = document.querySelector('a[href*="/products/"]');
@@ -238,14 +264,97 @@ overlays: {', '.join(summary['overlays_detected']) or 'none detected'}</p>
     out.write_text(html, encoding="utf-8")
 
 
+def scan_store(p, store: dict, out_dir: Path) -> dict:
+    """Scan one store from a batch CSV row. Returns summary dict for merge."""
+    browser = p.chromium.launch(headless=True)
+    page = browser.new_page(viewport={"width": 1366, "height": 900})
+    try:
+        urls = build_url_list(store["url"], "auto", page)
+        results = [scan_url(page, u) for u in urls]
+    finally:
+        browser.close()
+
+    summary = summarize(results)
+    slug = store.get("slug") or re.sub(r"[^a-z0-9]+", "-", store["url"].lower())[:40].strip("-")
+    out_json = out_dir / f"{slug}.json"
+    out_html = out_dir / f"{slug}.html"
+    out_json.write_text(json.dumps(
+        {"store": store, "summary": summary,
+         "pages": [{**asdict(r), "violations": [asdict(v) for v in r.violations]}
+                   for r in results]}, indent=2), encoding="utf-8")
+    write_html_report(results, summary, out_html)
+
+    crit = summary["by_impact"]["critical"]
+    serious = summary["by_impact"]["serious"]
+    return {
+        **store,
+        "pages": summary["pages_scanned"],
+        "violations": summary["total_violations"],
+        "critical": crit,
+        "serious": serious,
+        "overlays": ",".join(summary["overlays_detected"]),
+        "report_html": str(out_html),
+        "report_json": str(out_json),
+        "scan_error": "; ".join(r.error for r in results if r.error)[:200],
+    }
+
+
+def batch_main(args):
+    """Scan every store in a CSV: url,name,email,store (header required)."""
+    import csv
+
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rows = []
+    with open(args.csv, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            row = {k.strip().lower(): (v or "").strip() for k, v in row.items()}
+            if row.get("url"):
+                rows.append(row)
+
+    print(f"Batch scanning {len(rows)} stores -> {out_dir}")
+    results = []
+    with sync_playwright() as p:
+        for i, store in enumerate(rows, 1):
+            url = store["url"] if store["url"].startswith("http") else "https://" + store["url"]
+            store["url"] = url
+            print(f"[{i}/{len(rows)}] {url} ...", flush=True)
+            try:
+                results.append(scan_store(p, store, out_dir))
+            except Exception as e:
+                results.append({**store, "scan_error": str(e)[:200]})
+            # polite delay between stores
+            time.sleep(2)
+
+    fields = ["url", "name", "email", "store", "pages", "violations",
+              "critical", "serious", "overlays", "report_html", "scan_error"]
+    with open(out_dir / "batch-summary.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        for r in sorted(results, key=lambda x: -(x.get("violations") or 0)):
+            w.writerow(r)
+
+    ok = [r for r in results if not r.get("scan_error")]
+    print(f"\nDone: {len(ok)}/{len(results)} scanned, "
+          f"{sum(r.get('violations', 0) for r in ok)} total violations")
+    print(f"Summary: {out_dir / 'batch-summary.csv'}")
+
+
 def main():
     ap = argparse.ArgumentParser(description="ADA/WCAG scanner for e-commerce stores")
-    ap.add_argument("url", help="Store base URL, e.g. https://brand.com")
+    ap.add_argument("url", nargs="?", help="Store base URL (single-scan mode)")
+    ap.add_argument("--csv", help="CSV of stores for batch mode (url,name,email,store)")
     ap.add_argument("--pages", default="auto",
-                    help="'auto' (home/collection/product/cart/search) or comma-separated paths")
-    ap.add_argument("--out", default="ada-report", help="Output basename (no ext)")
+                    help="'auto' or comma-separated paths (single-scan mode)")
+    ap.add_argument("--out", default="ada-report", help="Output basename or dir")
     ap.add_argument("--headed", action="store_true")
     args = ap.parse_args()
+
+    if args.csv:
+        batch_main(args)
+        return
+    if not args.url:
+        ap.error("provide a URL or --csv")
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=not args.headed)

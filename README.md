@@ -27,8 +27,26 @@ Auto mode scans `/`, `/collections/all`, a discovered product page, `/cart`,
 python -m scanner https://brand.com --pages /,/products/foo,/cart
 ```
 
-Outputs `brand-report.json` (full data) and `brand-report.html` (shareable).
-Exit code is 2 when violations are found — usable in scripts/CI.
+Outputs `ada-report.json` (full data) and `ada-report.html` (shareable).
+Exit code is 2 when violations are found - usable in scripts/CI.
+
+## Batch mode (outbound pipeline)
+
+Scan a whole prospect list at once. CSV needs a header row with these columns
+(extra columns ignored):
+
+```csv
+url,name,email,store
+colourpop.com,Founder Name,founder@brand.com,ColourPop
+```
+
+```bash
+python -m scanner --csv prospects.csv --out reports/
+```
+
+Produces `reports/<store>.json` + `.html` per store and
+`reports/batch-summary.csv` sorted by violation count - the merge file for
+personalized outreach emails.
 
 ## What it detects
 
