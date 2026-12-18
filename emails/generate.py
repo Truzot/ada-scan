@@ -5,12 +5,20 @@ per prospect plus a master CSV (subject, body, to) ready for any sender.
 
 Usage:
     python emails/generate.py --reports reports/ --out emails/
+
+NOTE: report links in emails assume you host the per-store HTML reports at
+REPORT_BASE (default https://truzot.com/ada-report/<slug>.html). Upload the
+*.html files from the reports dir there, or set REPORT_BASE to wherever they
+live. Fill BUSINESS_ADDRESS before sending - CAN-SPAM requires a real
+postal address.
 """
 
 import argparse
 import csv
 import json
+import os
 from pathlib import Path
+from urllib.parse import urlparse
 
 RULE_LABELS = {
     "image-alt": "missing image alt text",
@@ -39,6 +47,13 @@ OVERLAY_NAMES = {
     "audioeye": "AudioEye",
 }
 
+BUSINESS_ADDRESS = os.environ.get(
+    "BUSINESS_ADDRESS",
+    "[YOUR BUSINESS ADDRESS HERE - required by CAN-SPAM]",
+)
+REPORT_BASE = os.environ.get("REPORT_BASE", "https://truzot.com/ada-report")
+MIN_SUCCESSFUL_PAGES = 3
+
 
 def humanize_rules(top_rules):
     parts = []
@@ -57,36 +72,61 @@ def first_name(name):
     return (name or "").strip().split()[0] if name and name.strip() else "there"
 
 
-def build_email(store_row, report):
+def friendly_page_name(url, base):
+    """Map a scanned URL path to a plain-English page label."""
+    path = urlparse(url).path.rstrip("/") or "/"
+    if path == "/":
+        return "home"
+    if "/collections/" in path or path == "/shop" or path == "/shop/":
+        return "collection"
+    if "/products/" in path or "/product/" in path or "/product-category" in path:
+        return "product"
+    if "cart" in path:
+        return "cart"
+    if "search" in path or "?s=" in url or "?q=" in url:
+        return "search"
+    if "accessibility" in path:
+        return "accessibility page"
+    if "account" in path:
+        return "account page"
+    return path.strip("/").replace("-", " ") or "page"
+
+
+def build_email(store_row, report, report_link):
     domain = store_domain(store_row["url"])
     store = store_row.get("store") or domain
     name = first_name(store_row.get("name"))
     summary = (report or {}).get("summary", {})
-    violations = summary.get("total_violations", store_row.get("violations", 0))
-    critical = summary.get("by_impact", {}).get("critical", store_row.get("critical", 0))
-    serious = summary.get("by_impact", {}).get("serious", store_row.get("serious", 0))
-    overlays = summary.get("overlays_detected") or (
-        store_row.get("overlays", "").split(",") if store_row.get("overlays") else []
-    )
+    violations = int(summary.get("total_violations") or store_row.get("violations") or 0)
+    critical = int(summary.get("by_impact", {}).get("critical")
+                   or store_row.get("critical") or 0)
+    serious = int(summary.get("by_impact", {}).get("serious")
+                  or store_row.get("serious") or 0)
+    overlays = summary.get("overlays_detected") or [
+        o for o in (store_row.get("overlays") or "").split(",") if o
+    ]
     top_rules = summary.get("top_rules", [])
 
+    # Actual pages that scanned successfully - never claim pages we didn't test.
+    pages = [p for p in (report or {}).get("pages", []) if not p.get("error")]
+    page_names = []
+    for p in pages:
+        label = friendly_page_name(p["url"], store_row["url"])
+        if label not in page_names:
+            page_names.append(label)
+    pages_txt = ", ".join(page_names[:5]) if page_names else "key shopping pages"
+
     overlay_txt = ""
-    overlay_hook = ""
     if overlays:
         names = ", ".join(OVERLAY_NAMES.get(o, o) for o in overlays)
-        overlay_txt = f"I noticed {store} is running {names}."
-        overlay_hook = (
-            " Quick heads-up: over 1,400 companies sued under ADA Title III in 2025 "
-            "already had an overlay widget installed, and the FTC fined AccessiBe $1M "
-            "in April 2025 for claiming overlays provide compliance."
-        )
+        overlay_txt = f" I noticed {store} is running {names}."
 
     issues_txt = humanize_rules(top_rules)
     issues_sentence = (
-        f" The scan found {violations} WCAG 2.2 issues "
-        f"({critical} critical, {serious} serious), including {issues_txt}."
+        f" It flagged {violations} instances "
+        f"({critical} critical, {serious} serious), mostly {issues_txt}."
         if issues_txt else
-        f" The scan found {violations} WCAG 2.2 issues ({critical} critical)."
+        f" It flagged {violations} instances ({critical} critical)."
     )
 
     # Only claim what the scan actually found - never a generic issue list.
@@ -104,35 +144,25 @@ def build_email(store_row, report):
     claims_txt = (f" ({', '.join(claim_bits[:3])})" if claim_bits else "")
 
     subject = f"{critical + serious} WCAG barriers on {domain}"
-    alt_subject = f"WCAG check on {domain} checkout"
+    alt_subject = f"WCAG check on {domain} cart flow"
     if overlays:
         subject += f" (even with {OVERLAY_NAMES.get(overlays[0], overlays[0])})"
 
     body = f"""Hi {name},
 
-{overlay_txt}{overlay_hook}
+I ran an automated WCAG 2.2 AA scan on {store}'s shopping pages
+({pages_txt}) - no reason to worry, this is a free check I do for Shopify
+brands, not a demand letter.{overlay_txt}{issues_sentence}
 
-I ran a WCAG 2.2 AA scan across {store}'s key shopping pages (home, collection,
-product, cart, search).{issues_sentence}
+Full report with the flagged elements, no signup: {report_link}
 
-These are code-level barriers{claims_txt} - the exact things plaintiffs'
-experts test for. Unlike overlay widgets, we fix your actual theme code and
-maintain a dated conformance log; documented ongoing remediation is what got
-the Moscot.com ADA lawsuit dismissed in March 2026.
+If it's useful: I fix the underlying theme code (not an overlay widget) on a
+duplicate preview theme, so your live store is never touched. I can quote the
+top cart-flow fixes{claims_txt} at a flat price - want me to?
 
-Want me to send the full violation report, and fix your top 5 checkout
-blockers in a duplicate preview theme so you can see the difference?
-
-Best,
-Milan
-Truzot
-
-P.S. If timing is bad, no worries - the report is yours either way.
-
---
-Milan Sharma | Truzot | truzot.com
-[YOUR BUSINESS ADDRESS HERE - required by CAN-SPAM]
-Reply "unsubscribe" or "no" and I won't reach out again.
+Milan Sharma | Truzot Accessibility | truzot.com/ada
+{BUSINESS_ADDRESS}
+Reply "no" and I won't follow up.
 """
     return subject, alt_subject, body.strip()
 
@@ -151,19 +181,42 @@ def main():
     rows = list(csv.DictReader(open(summary_csv, newline="", encoding="utf-8")))
 
     master = []
+    skipped = []
     for row in rows:
-        # scan_error is only set on total failure (all pages errored) -
-        # partial failures still produce usable reports.
+        # scan_error is only set on total failure (all pages errored).
         if row.get("scan_error"):
+            skipped.append((row["url"], "scan failed"))
             continue
+
+        # Resolve report path relative to the reports dir - batch-summary.csv
+        # stores CWD-relative paths that break if run from elsewhere.
         report_json = row.get("report_json") or ""
+        report_path = reports_dir / Path(report_json).name if report_json else None
         report = {}
-        try:
-            if report_json:
-                report = json.loads(Path(report_json).read_text(encoding="utf-8"))
-        except Exception:
-            pass
-        subject, alt_subject, body = build_email(row, report)
+        if report_path and report_path.exists():
+            try:
+                report = json.loads(report_path.read_text(encoding="utf-8"))
+            except Exception as e:
+                skipped.append((row["url"], f"bad report JSON: {e}"))
+                continue
+        else:
+            skipped.append((row["url"], "report JSON missing"))
+            continue
+
+        ok_pages = [p for p in report.get("pages", []) if not p.get("error")]
+        if len(ok_pages) < MIN_SUCCESSFUL_PAGES:
+            skipped.append((row["url"],
+                            f"only {len(ok_pages)} pages scanned successfully"))
+            continue
+
+        violations = int((report.get("summary") or {}).get("total_violations") or 0)
+        if violations == 0:
+            skipped.append((row["url"], "0 violations - no outreach needed"))
+            continue
+
+        slug = Path(report_json).stem if report_json else store_domain(row["url"])
+        report_link = f"{REPORT_BASE.rstrip('/')}/{slug}.html"
+        subject, alt_subject, body = build_email(row, report, report_link)
         safe = "".join(c if c.isalnum() or c in "-_." else "_" for c in row["url"])[:60]
         (out_dir / f"{safe}.txt").write_text(
             f"To: {row.get('email', '')}\nSubject: {subject}\n\n{body}\n",
@@ -171,18 +224,21 @@ def main():
         )
         master.append({"to": row.get("email", ""), "store": row.get("store", ""),
                        "subject": subject, "subject_alt": alt_subject,
-                       "body": body})
+                       "report_link": report_link, "body": body})
 
     with open(out_dir / "emails.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["to", "store", "subject",
-                                          "subject_alt", "body"])
+                                          "subject_alt", "report_link", "body"])
         w.writeheader()
         w.writerows(master)
 
     print(f"Generated {len(master)} emails -> {out_dir}")
     print(f"Master CSV: {out_dir / 'emails.csv'}")
+    for url, why in skipped:
+        print(f"  skipped {url}: {why}")
     if master:
         print(f"\nSample subject: {master[0]['subject']}")
+        print(f"Sample link:   {master[0]['report_link']}")
 
 
 if __name__ == "__main__":

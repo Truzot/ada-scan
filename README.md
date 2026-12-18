@@ -20,8 +20,12 @@ python -m playwright install chromium
 python -m scanner https://brand.com --out brand-report
 ```
 
-Auto mode scans `/`, `/collections/all`, a discovered product page, `/cart`,
-`/search`, and `/pages/accessibility`. Or pass explicit paths:
+Auto mode detects the platform (Shopify via `/products.json`, WooCommerce via
+the Store API) and scans the relevant paths — `/`, collections/shop, a
+discovered product page, cart, search, and an accessibility page if present.
+404s are skipped, stores behind a password page are reported as such, and a
+product is added to cart first on Shopify so the cart page reflects a real
+shopper session. Or pass explicit paths:
 
 ```bash
 python -m scanner https://brand.com --pages /,/products/foo,/cart
@@ -51,12 +55,31 @@ personalized outreach emails.
 ## What it detects
 
 - All axe-core WCAG 2.2 AA violations, grouped by impact (critical/serious/...)
-- Overlay widgets: AccessiBe, UserWay, EqualWeb, AudioEye (script signatures)
-- Keyboard focus traps on cart/checkout (the #1 ADA lawsuit trigger)
+- Overlay widgets: AccessiBe, UserWay, EqualWeb, AudioEye (script/global
+  signatures — page text mentions don't count)
+- Keyboard focus traps (WCAG 2.1.2) on the cart flow, with correct ARIA
+  modal-containment handling (Escape-tested before flagging)
+
+Reports are timestamped and include scanner/axe versions, viewport, locale,
+and an automated-coverage disclaimer. Counts are violation *instances* across
+pages — a site-wide header bug counts once per page.
+
+## Email generation
+
+```bash
+python emails/generate.py --reports reports/ --out emails/
+```
+
+Writes `emails.csv` (to, subject, A/B subject, report link, body) plus one
+`.txt` per prospect. Skips stores with scan failures, fewer than 3
+successfully scanned pages, or zero violations. Set `BUSINESS_ADDRESS` and
+`REPORT_BASE` env vars before sending (CAN-SPAM + hosted report links).
 
 ## Roadmap
 
 - [ ] Shopify theme remediation via Theme API / GitHub PR
 - [ ] Conformance evidence ledger (dated scan history)
-- [ ] Batch mode over a CSV of stores (Store Leads / BuiltWith export)
-- [ ] Email report generation for outbound sequences
+- [x] Batch mode over a CSV of stores (Store Leads / BuiltWith export)
+- [x] Email report generation for outbound sequences
+- [ ] Hosted report links + suppression list for sends
+- [ ] Parallel workers + resume for large prospect lists

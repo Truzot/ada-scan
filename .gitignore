@@ -1,6 +1,4 @@
-reports/
-*.html
-!README.md
-gs2*
-cp-test*
-gymshark-report*
+__pycache__/
+*.pyc
+reports*/
+out_emails*/
