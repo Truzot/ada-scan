@@ -1,0 +1,10 @@
+<!doctype html><html><body>
+<button id="frozen">Frozen button</button>
+<a href="#after">Should be reachable but isn't</a>
+<script>
+// Broken widget: aggressively re-grabs focus every 40ms - the classic
+// 'focus won't leave this element' failure mode.
+setInterval(() => document.getElementById('frozen').focus(), 40);
+document.getElementById('frozen').focus();
+</script>
+</body></html>

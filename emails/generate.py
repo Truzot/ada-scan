@@ -17,29 +17,13 @@ import argparse
 import csv
 import json
 import os
+import sys
 import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
-RULE_LABELS = {
-    "image-alt": "missing image alt text",
-    "color-contrast": "color-contrast failures",
-    "aria-hidden-focus": "focusable elements hidden from screen readers",
-    "button-name": "unlabeled buttons",
-    "link-name": "unlabeled links",
-    "label": "form fields missing labels",
-    "aria-input-field-name": "unnamed ARIA input fields",
-    "list": "list structure violations",
-    "aria-required-parent": "broken ARIA structure",
-    "target-size": "undersized tap targets",
-    "keyboard-trap": "keyboard focus traps",
-    "frame-title": "iframes missing titles",
-    "html-has-lang": "missing page language",
-    "document-title": "missing page titles",
-    "select-name": "unlabeled dropdowns",
-    "video-caption": "videos missing captions",
-    "aria-valid-attr-value": "invalid ARIA attributes",
-}
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from rule_labels import RULE_LABELS, rule_label  # noqa: E402
 
 OVERLAY_NAMES = {
     "accessibe": "AccessiBe",
@@ -59,7 +43,7 @@ MIN_SUCCESSFUL_PAGES = 3
 def humanize_rules(top_rules):
     parts = []
     for rule_id, count in top_rules[:4]:
-        label = RULE_LABELS.get(rule_id, rule_id.replace("-", " ").replace("_", " "))
+        label = rule_label(rule_id)
         parts.append(f"{count} {label}" if count > 1 else label)
     return "; ".join(parts)
 
@@ -133,6 +117,12 @@ def build_email(store_row, report, report_link):
 
     # Only claim what the scan actually found - never a generic issue list.
     detected = {r for r, _ in top_rules}
+    # Keyboard-trap findings are "suspected" until a headed re-check sets
+    # meta.trap_verified - an unverified trap claim in a cold email is how
+    # sender reputations die.
+    if "keyboard-trap" in detected and not (report or {}).get("meta", {}).get(
+            "trap_verified"):
+        detected.discard("keyboard-trap")
     claim_bits = []
     if "keyboard-trap" in detected:
         claim_bits.append("keyboard traps in the cart flow")
@@ -178,15 +168,15 @@ def build_followup(store_row, report, report_link):
     summary = (report or {}).get("summary", {})
     violations = int(summary.get("total_violations") or 0)
 
-    subject = f"Re: {violations} WCAG issues on {domain}"
+    subject = f"Follow-up: {store} WCAG scan"
     body = f"""Hi {name},
 
 Following up on the WCAG scan I ran on {store} ({violations} issues flagged,
 report: {report_link}).
 
 Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
-2025 (+27% YoY), and 1,416 companies sued last year already had an overlay
-widget installed. The FTC fined AccessiBe $1M in April 2025 over
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
 compliance claims. In March 2026, documented ongoing remediation supported
 a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
 defense, not a guarantee, but it's the playbook that works.
@@ -218,6 +208,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reports", required=True, help="Batch output dir from scanner")
     ap.add_argument("--out", required=True, help="Email output dir")
+    ap.add_argument("--suppression", default=None,
+                    help="Opt-out list file (default: <reports>/suppression.txt)")
     args = ap.parse_args()
 
     if "YOUR BUSINESS ADDRESS HERE" in BUSINESS_ADDRESS:
@@ -228,14 +220,23 @@ def main():
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    suppression_file = Path("suppression.txt")
+    # Suppression resolves against the reports dir, not CWD - running from
+    # another directory must never silently produce an empty opt-out list.
+    suppression_file = (Path(args.suppression) if args.suppression
+                        else reports_dir / "suppression.txt")
     suppressed = set()
     if suppression_file.exists():
         suppressed = {l.strip().lower() for l in
                       suppression_file.read_text().splitlines() if l.strip()}
-        print(f"Suppression list: {len(suppressed)} addresses")
+        print(f"Suppression list: {len(suppressed)} addresses "
+              f"({suppression_file})")
+    else:
+        print(f"WARNING: no suppression file at {suppression_file} - "
+              "opt-outs will NOT be honored. Create it (one email per line).")
 
-    verify_links = os.environ.get("VERIFY_LINKS") == "1"
+    # Link verification is ON by default - dead report links are the default
+    # failure mode. Set VERIFY_LINKS=0 to skip (e.g. before hosting exists).
+    verify_links = os.environ.get("VERIFY_LINKS", "1") != "0"
 
     summary_csv = reports_dir / "batch-summary.csv"
     rows = list(csv.DictReader(open(summary_csv, newline="", encoding="utf-8")))

@@ -1,0 +1,18 @@
+<!doctype html><html><body>
+<div role="dialog" aria-modal="true" id="dlg">
+  <button id="m1">Modal button 1</button>
+  <button id="m2">Modal button 2</button>
+</div>
+<a href="#bg">Background link</a>
+<script>
+// ARIA-correct modal: focus contained inside dialog, Escape closes it.
+const m1 = document.getElementById('m1'), m2 = document.getElementById('m2');
+const dlg = document.getElementById('dlg');
+m1.addEventListener('focus', () => setTimeout(() => m2.focus(), 30));
+m2.addEventListener('focus', () => setTimeout(() => m1.focus(), 30));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { dlg.remove(); document.getElementById('bg').focus(); }
+});
+m1.focus();
+</script>
+</body></html>

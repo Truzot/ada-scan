@@ -1,0 +1,16 @@
+<!doctype html><html><body>
+<a href="#x">Skip link</a>
+<button id="a">Button A</button>
+<button id="b">Button B</button>
+<a href="#after">After link - never reachable</a>
+<script>
+// Classic trap: A and B keep stealing focus from each other,
+// so Tab can never reach the link after them.
+document.getElementById('a').addEventListener('focus', () => {
+  setTimeout(() => document.getElementById('b').focus(), 30);
+});
+document.getElementById('b').addEventListener('focus', () => {
+  setTimeout(() => document.getElementById('a').focus(), 30);
+});
+</script>
+</body></html>

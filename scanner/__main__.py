@@ -21,6 +21,9 @@ from urllib.parse import urljoin, urlparse
 
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from rule_labels import rule_label  # noqa: E402
+
 AXE_PATH = Path(__file__).parent / "axe.min.js"
 
 DESKTOP_UA = (
@@ -180,9 +183,25 @@ def keyboard_trap_check(page, max_tabs: int = 250) -> dict:
             const sel = 'a[href],button:not([disabled]),input:not([disabled]),'
                       + 'select:not([disabled]),textarea:not([disabled]),'
                       + '[tabindex]:not([tabindex="-1"])';
-            return [...document.querySelectorAll(sel)].filter(el =>
-                el.getClientRects().length && !el.closest('[inert]')
-            ).length;
+            return [...document.querySelectorAll(sel)].filter(el => {
+                const r = el.getClientRects()[0];
+                if (!r || r.width === 0 || r.height === 0) return false;
+                const cs = getComputedStyle(el);
+                if (cs.visibility === 'hidden' || cs.display === 'none')
+                    return false;
+                if (el.closest('[inert],[hidden],[aria-hidden="true"]'))
+                    return false;
+                // radio groups: only the checked radio (or first of an
+                // unchecked group) is a tab stop - don't count the rest
+                if (el.type === 'radio' && el.name) {
+                    const group = document.querySelectorAll(
+                        `input[type=radio][name="${CSS.escape(el.name)}"]`);
+                    const checked = [...group].find(g => g.checked);
+                    if (checked && checked !== el) return false;
+                    if (!checked && el !== group[0]) return false;
+                }
+                return true;
+            }).length;
         }"""
     )
     if not n:
@@ -193,6 +212,10 @@ def keyboard_trap_check(page, max_tabs: int = 250) -> dict:
     steps = min(n + 12, max_tabs)
     for _ in range(steps):
         page.keyboard.press("Tab")
+        # Settle: focus-stealing handlers (the trap itself) fire on a
+        # setTimeout - sampling activeElement immediately reads the
+        # pre-bounce element and misses the trap entirely.
+        page.wait_for_timeout(50)
         last = page.evaluate(
             """() => {
                 const el = document.activeElement;
@@ -212,6 +235,11 @@ def keyboard_trap_check(page, max_tabs: int = 250) -> dict:
     missing = n - reached
     if missing <= 0:
         return {"trapped": False}
+
+    # If we hit the tab cap while focus kept moving through distinct
+    # elements, unreachable count is a cap artifact - not trap evidence.
+    if steps < n + 12 and reached >= steps - 2:
+        return {"trapped": False, "note": "tab cap reached; focus kept moving"}
 
     if last.get("modal"):
         page.keyboard.press("Escape")
@@ -267,6 +295,8 @@ CONSENT_ACCEPT_SELECTORS = [
     "button#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowall",
     "button.usercentrics-allow-all-btn", "button#usercentrics-root button",
     "button.didomi-continue-without-agreeing",
+    "#usercentrics-root [data-testid='uc-accept-all-button']",
+    "#usercentrics-root button.consent-button",
     "button[aria-label*='Accept' i]", "button[aria-label*='Allow all' i]",
     ".cm-btn-accept", "button.cc-accept", "#didomi-notice-agree-button",
 ]
@@ -279,9 +309,9 @@ CONSENT_BANNER_SELECTORS = [
 ]
 
 MARKETING_POPUP_SELECTORS = [
-    ".klaviyo-modal", ".klaviyo-close-form", "#modal", ".privy-modal",
-    "[class*='popup-modal']", "[id*='popup']", ".attentive_overlay",
-    "#attentive_creative", ".yotpo-prompt", ".shopify-section .modal",
+    ".klaviyo-modal", ".klaviyo-close-form", ".privy-modal",
+    "[class*='popup-modal']", ".attentive_overlay",
+    "#attentive_creative", ".yotpo-prompt",
 ]
 
 
@@ -314,14 +344,16 @@ def dismiss_consent_banners(page):
                 // restore scroll + a11y state CMPs may have locked
                 document.documentElement.style.overflow = '';
                 document.body.style.overflow = '';
-                document.querySelectorAll('[aria-hidden="true"], [inert]')
-                    .forEach(el => {
-                        if (el.id === 'onetrust-consent-sdk' ||
-                            el.closest('#onetrust-consent-sdk,#CybotCookiebotDialog,' +
-                                       '#usercentrics-root,#didomi-host')) return;
-                        el.removeAttribute('aria-hidden');
-                        el.removeAttribute('inert');
-                    });
+                // CMPs lock the page by aria-hiding/inert-ing BODY'S
+                // children - only strip there. Decorative icons deeper in
+                // the tree are correctly aria-hidden and must stay that way.
+                const CMP = '#onetrust-consent-sdk,#CybotCookiebotDialog,' +
+                            '#usercentrics-root,#didomi-host';
+                [...document.body.children].forEach(el => {
+                    if (el.matches(CMP)) return;
+                    el.removeAttribute('aria-hidden');
+                    el.removeAttribute('inert');
+                });
             }""",
             CONSENT_BANNER_SELECTORS,
         )
@@ -338,6 +370,12 @@ def dismiss_marketing_popups(page):
         page.evaluate(
             """(sels) => {
                 document.querySelectorAll(sels.join(',')).forEach(el => {
+                    const cs = getComputedStyle(el);
+                    const positioned = cs.position === 'fixed' ||
+                                       cs.position === 'absolute';
+                    const z = parseInt(cs.zIndex || '0', 10);
+                    // only touch real overlays - never in-flow content
+                    if (!positioned || z < 50) return;
                     const close = el.querySelector(
                         'button[class*="close"], [aria-label*="close" i], .klaviyo-close-form button');
                     if (close) { try { close.click(); } catch(e) {} }
@@ -377,15 +415,18 @@ def add_first_product_to_cart(page, base: str) -> bool:
                     pj = page.request.get(f"{base}/products/{handle}.js")
                     if pj.ok:
                         pdata = pj.json()
-                        vid = pdata.get("variants", [{}])[0].get("id")
-                        if vid:
-                            add = page.request.post(
-                                base + "/cart/add.js",
-                                data={"id": vid, "quantity": 1},
-                                headers={"Content-Type": "application/x-www-form-urlencoded"},
-                            )
-                            if add.ok:
-                                return True
+                        for var in pdata.get("variants", []):
+                            if var.get("available", True):
+                                vid = var.get("id")
+                                if vid:
+                                    add = page.request.post(
+                                        base + "/cart/add.js",
+                                        data={"id": vid, "quantity": 1},
+                                        headers={"Content-Type": "application/x-www-form-urlencoded"},
+                                    )
+                                    if add.ok:
+                                        return True
+                                break
                 except Exception:
                     continue
     except Exception:
@@ -443,6 +484,13 @@ def scan_url(page, url: str) -> PageResult:
         dismiss_marketing_popups(page)
         page.wait_for_timeout(500)
         result.overlays = detect_overlays(page)
+
+        # Re-check right before axe: managed challenges and late-firing
+        # popups can appear after the initial checks.
+        if _looks_like_bot_challenge(page):
+            result.error = "bot challenge - not scanned"
+            return result
+        dismiss_marketing_popups(page)
 
         axe = run_axe(page)
         for v in axe.get("violations", []):
@@ -547,16 +595,22 @@ def write_html_report(results: list, summary: dict, out: Path,
                     f"<tr class='{esc(v.impact)}'><td>{esc(v.impact)}</td>"
                     f"<td><code>{esc(v.rule_id)}</code></td>"
                     f"<td>{desc}</td>"
-                    f"<td class=num>{v.total_nodes or len(v.nodes) or 1}</td>"
                     f"<td><code>{esc(str(tgt_str)[:80])}</code></td>"
                     f"<td>{esc(r.url)}</td></tr>"
                 )
 
     # Plain-English top issues for a merchant reader.
     top3 = summary.get("top_rules", [])[:3]
-    top_txt = "; ".join(f"{rid} ({cnt})" for rid, cnt in top3) or "none"
+    top_txt = "; ".join(f"{rule_label(rid)} ({cnt})" for rid, cnt in top3) or "none"
     scanned_pages = [r for r in results if not r.error]
     scanned_date = meta["scanned_at_utc"][:10]
+
+    # Rule | total instances reconciliation table (counts appear once here,
+    # not repeated on every example row).
+    totals_rows = "".join(
+        f"<tr><td><code>{esc(rid)}</code></td><td>{cnt}</td></tr>"
+        for rid, cnt in sorted(rule_totals.items(), key=lambda x: -x[1])
+    )
 
     title_store = f" - {store_name}" if store_name else ""
     html_doc = f"""<!doctype html><html><head><meta charset=utf-8>
@@ -606,7 +660,12 @@ Viewport: {esc(meta['viewport'])} &middot; Locale: {esc(meta['locale'])}
 </p>
 <p class=meta>{summary['pages_scanned']} pages attempted -
 overlays detected: {esc(', '.join(summary['overlays_detected']) or 'none')}</p>
-<table><tr><th>Impact</th><th>Rule</th><th>Description</th><th>Count</th><th>Example element</th><th>Page</th></tr>
+<h2>Violations by rule</h2>
+<table><tr><th>Rule</th><th>Total instances</th></tr>
+{totals_rows}
+</table>
+<h2>Example elements (first 5 per rule)</h2>
+<table><tr><th>Impact</th><th>Rule</th><th>Description</th><th>Example element</th><th>Page</th></tr>
 {''.join(rows)}
 </table>
 <p><a class=cta href="mailto:hello@truzot.com?subject=ADA%20remediation%20quote">Get these fixed in a preview theme - flat-price quote</a></p>
@@ -702,13 +761,20 @@ def batch_main(args):
         url = store["url"] if store["url"].startswith("http") else "https://" + store["url"]
         slug_src = re.sub(r"^https?://", "", url.lower())
         slug_src = re.sub(r"^www\.", "", slug_src).split("/")[0]
-        slug = re.sub(r"[^a-z0-9]+", "-", slug_src)[:80].strip("-")
+        slug = (store.get("slug") or
+                re.sub(r"[^a-z0-9]+", "-", slug_src)[:80].strip("-"))
         existing = out_dir / f"{slug}.json"
         if existing.exists():
-            skipped_resume += 1
             try:
                 prev = json.loads(existing.read_text(encoding="utf-8"))
                 s = prev.get("summary", {})
+                # Only carry forward usable scans - a JSON written during a
+                # total failure must be retried, not skipped forever.
+                usable = (s.get("pages_scanned", 0)
+                          - s.get("pages_with_errors", 0))
+                if usable < 3:
+                    todo.append(store)
+                    continue
                 bi = s.get("by_impact", {})
                 store["url"] = url
                 results.append({
@@ -724,6 +790,7 @@ def batch_main(args):
                     "scan_error": "",
                     "partial_errors": "",
                 })
+                skipped_resume += 1
             except Exception:
                 todo.append(store)
             continue
@@ -771,6 +838,9 @@ def main():
     ap.add_argument("--headed", action="store_true")
     ap.add_argument("--limit", type=int, default=None,
                     help="Batch mode: scan at most N stores")
+    ap.add_argument("--confirm-trap", action="store_true",
+                    help="Mark keyboard-trap findings as manually verified "
+                         "(run with --headed and check the cart flow first)")
     args = ap.parse_args()
 
     if args.csv:
@@ -796,6 +866,11 @@ def main():
         print(f"Scanning {len(urls)} pages on {args.url}...")
         results = [scan_url(page, u) for u in urls]
         meta = report_meta(page)
+        if args.confirm_trap:
+            if not args.headed:
+                print("NOTE: --confirm-trap without --headed - only set this "
+                      "after manually verifying the cart flow in a headed run.")
+            meta["trap_verified"] = True
         browser.close()
 
     for r in results:
@@ -810,7 +885,8 @@ def main():
         {"summary": summary, "meta": meta,
          "pages": [{**asdict(r), "violations": [asdict(v) for v in r.violations]}
                    for r in results]}, indent=2), encoding="utf-8")
-    write_html_report(results, summary, out_html, meta)
+    store_meta = {"url": args.url, "store": urlparse(args.url).netloc}
+    write_html_report(results, summary, out_html, meta, store_meta)
 
     print(f"\n{summary['total_violations']} violations across {summary['pages_scanned']} pages")
     print(f"Overlays detected: {', '.join(summary['overlays_detected']) or 'none'}")

@@ -80,9 +80,12 @@ body) plus one `.txt` per prospect, and `clean-stores.csv` for zero-violation
 stores (Protection-plan prospects, not cold-email leads). Skips stores with
 scan failures, fewer than 3 successfully scanned pages, moderate/minor-only
 issues, zero critical+serious issues, or entries in `suppression.txt`.
-Set `BUSINESS_ADDRESS` and `REPORT_BASE` env vars before sending, and
-`VERIFY_LINKS=1` to HEAD-check every report link first (requires the HTML
-reports to be hosted - they are `noindex` for privacy).
+Set `BUSINESS_ADDRESS` and `REPORT_BASE` env vars before sending.
+`suppression.txt` (one opted-out email per line) lives in the reports dir -
+missing file prints a warning. Report links are HEAD-verified by default
+(`VERIFY_LINKS=0` to skip) and the HTML reports are `noindex` for privacy.
+Keyboard-trap findings are only claimed in emails after a headed re-check
+sets `meta.trap_verified` (`--confirm-trap`).
 
 ## Roadmap
 

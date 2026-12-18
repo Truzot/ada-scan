@@ -1,0 +1,14 @@
+<!doctype html><html><body>
+<div id="links"></div>
+<a href="#end">Final link</a>
+<script>
+// 300 tabbable links - beyond the 250-tab cap. Focus keeps moving through
+// distinct elements, so unreachable count is a cap artifact, not a trap.
+const c = document.getElementById('links');
+for (let i = 0; i < 300; i++) {
+  const a = document.createElement('a');
+  a.href = '#l' + i; a.textContent = 'Link ' + i;
+  c.appendChild(a);
+}
+</script>
+</body></html>

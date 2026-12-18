@@ -1,0 +1,10 @@
+<!doctype html><html><body>
+<a href="#x">Link one</a>
+<button>Button</button>
+<script>
+// Dead keyboard: Tab keydown is swallowed page-wide, focus never moves.
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab') e.preventDefault();
+});
+</script>
+</body></html>
