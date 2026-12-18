@@ -28,7 +28,47 @@ OVERLAY_PATTERNS = {
     "audioeye": ["audioeye"],
 }
 
-DEFAULT_PATHS = ["/", "/collections/all", "/cart", "/search?q=a", "/pages/accessibility"]
+SHOPIFY_PATHS = ["/", "/collections/all", "/cart", "/search?q=a", "/pages/accessibility"]
+WOOCOMMERCE_PATHS = ["/", "/shop/", "/cart/", "/?s=a", "/my-account/"]
+
+
+def detect_platform(page, base: str) -> str:
+    """Shopify or WooCommerce?"""
+    try:
+        r = page.request.get(base.rstrip("/") + "/products.json?limit=1", timeout=15000)
+        if r.ok:
+            return "shopify"
+    except Exception:
+        pass
+    try:
+        r = page.request.get(base.rstrip("/") + "/wp-json/wc/store/v1/products?per_page=1", timeout=15000)
+        if r.ok:
+            return "woocommerce"
+    except Exception:
+        pass
+    return "unknown"
+
+
+def build_url_list(base: str, mode: str, page) -> list:
+    base = base.rstrip("/")
+    urls = []
+    if mode == "auto":
+        platform = detect_platform(page, base)
+        paths = WOOCOMMERCE_PATHS if platform == "woocommerce" else SHOPIFY_PATHS
+        urls = [base + p for p in paths]
+        try:
+            page.goto(base + ("/shop/" if platform == "woocommerce" else "/collections/all"),
+                      wait_until="domcontentloaded", timeout=45000)
+            page.wait_for_timeout(2000)
+            prod = discover_product_url(page, base)
+            if prod and prod not in urls:
+                urls.append(prod)
+        except Exception:
+            pass
+    else:
+        for u in mode.split(","):
+            urls.append(u if u.startswith("http") else base + u)
+    return urls
 
 
 @dataclass
@@ -39,6 +79,7 @@ class Violation:
     description: str
     wcag: list
     nodes: list = field(default_factory=list)
+    total_nodes: int = 0  # true count before slicing nodes[:10]
 
 
 @dataclass
@@ -53,12 +94,26 @@ class PageResult:
 
 
 def detect_overlays(page) -> list:
-    found = []
-    html = page.content().lower()
+    """Detect overlay widgets via script/link sources and known DOM globals -
+    not raw page text (a blog post mentioning 'accessibe' isn't an install)."""
+    found = set()
+    sources = page.evaluate(
+        """() => {
+            const out = [];
+            document.querySelectorAll('script[src],link[href]').forEach(el => {
+                out.push(el.src || el.href || '');
+            });
+            // known widget globals/containers
+            for (const k of ['acsbapp','__accessibe','userway','UserWay','eqio','equalweb','audioeye']) {
+                if (window[k] !== undefined || document.getElementById(k)) out.push(k);
+            }
+            return out.join('\\n').toLowerCase();
+        }"""
+    )
     for name, needles in OVERLAY_PATTERNS.items():
-        if any(n in html for n in needles):
-            found.append(name)
-    return found
+        if any(n in sources for n in needles):
+            found.add(name)
+    return sorted(found)
 
 
 def run_axe(page) -> dict:
@@ -149,12 +204,16 @@ def discover_product_url(page, base: str):
 def scan_url(page, url: str) -> PageResult:
     result = PageResult(url=url)
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=45000)
+        response = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+        if response is not None and response.status >= 400:
+            result.error = f"HTTP {response.status}"
+            return result
         page.wait_for_timeout(2500)
         result.overlays = detect_overlays(page)
 
         axe = run_axe(page)
         for v in axe.get("violations", []):
+            all_nodes = v.get("nodes", [])
             result.violations.append(
                 Violation(
                     page=url,
@@ -162,13 +221,14 @@ def scan_url(page, url: str) -> PageResult:
                     impact=v.get("impact") or "unknown",
                     description=v.get("description", ""),
                     wcag=v.get("tags", []),
+                    total_nodes=len(all_nodes),
                     nodes=[
                         {
                             "target": n.get("target"),
                             "html": (n.get("html") or "")[:200],
                             "failureSummary": (n.get("failureSummary") or "")[:300],
                         }
-                        for n in v.get("nodes", [])[:10]
+                        for n in all_nodes[:10]
                     ],
                 )
             )
@@ -186,6 +246,7 @@ def scan_url(page, url: str) -> PageResult:
                         impact="critical",
                         description="Keyboard focus appears trapped - Tab cycles without reaching page end",
                         wcag=["wcag22aa"],
+                        total_nodes=1,
                         nodes=[{"target": kt["focus_tail"], "html": "", "failureSummary": ""}],
                     )
                 )
@@ -194,32 +255,13 @@ def scan_url(page, url: str) -> PageResult:
     return result
 
 
-def build_url_list(base: str, mode: str, page) -> list:
-    base = base.rstrip("/")
-    urls = []
-    if mode == "auto":
-        urls = [base + p for p in DEFAULT_PATHS]
-        try:
-            page.goto(base + "/collections/all", wait_until="domcontentloaded", timeout=45000)
-            page.wait_for_timeout(2000)
-            prod = discover_product_url(page, base)
-            if prod and prod not in urls:
-                urls.append(prod)
-        except Exception:
-            pass
-    else:
-        for u in mode.split(","):
-            urls.append(u if u.startswith("http") else base + u)
-    return urls
-
-
 def summarize(results: list) -> dict:
     by_impact = {"critical": 0, "serious": 0, "moderate": 0, "minor": 0}
     by_rule = {}
     total_nodes = 0
     for r in results:
         for v in r.violations:
-            count = len(v.nodes) or 1
+            count = v.total_nodes or len(v.nodes) or 1
             by_impact[v.impact if v.impact in by_impact else "minor"] += count
             by_rule[v.rule_id] = by_rule.get(v.rule_id, 0) + count
             total_nodes += count
@@ -264,15 +306,16 @@ overlays: {', '.join(summary['overlays_detected']) or 'none detected'}</p>
     out.write_text(html, encoding="utf-8")
 
 
-def scan_store(p, store: dict, out_dir: Path) -> dict:
-    """Scan one store from a batch CSV row. Returns summary dict for merge."""
-    browser = p.chromium.launch(headless=True)
-    page = browser.new_page(viewport={"width": 1366, "height": 900})
+def scan_store(browser, store: dict, out_dir: Path) -> dict:
+    """Scan one store from a batch CSV row using a fresh context on a shared
+    browser (much faster than relaunching Chromium per store)."""
+    context = browser.new_context(viewport={"width": 1366, "height": 900})
+    page = context.new_page()
     try:
         urls = build_url_list(store["url"], "auto", page)
         results = [scan_url(page, u) for u in urls]
     finally:
-        browser.close()
+        context.close()
 
     summary = summarize(results)
     slug = store.get("slug") or re.sub(r"[^a-z0-9]+", "-", store["url"].lower())[:40].strip("-")
@@ -284,18 +327,27 @@ def scan_store(p, store: dict, out_dir: Path) -> dict:
                    for r in results]}, indent=2), encoding="utf-8")
     write_html_report(results, summary, out_html)
 
+    pages_with_errors = sum(1 for r in results if r.error)
+    total_pages = len(results)
+    partial_errors = "; ".join(r.error for r in results if r.error)[:200]
+    # Only mark scan_error when EVERY page failed - a store with 4 good pages
+    # and 1 timeout still produced a usable report.
+    total_failure = total_pages > 0 and pages_with_errors == total_pages
+
     crit = summary["by_impact"]["critical"]
     serious = summary["by_impact"]["serious"]
     return {
         **store,
         "pages": summary["pages_scanned"],
+        "pages_with_errors": pages_with_errors,
         "violations": summary["total_violations"],
         "critical": crit,
         "serious": serious,
         "overlays": ",".join(summary["overlays_detected"]),
         "report_html": str(out_html),
         "report_json": str(out_json),
-        "scan_error": "; ".join(r.error for r in results if r.error)[:200],
+        "scan_error": ("TOTAL FAILURE: " + partial_errors) if total_failure else "",
+        "partial_errors": "" if total_failure else partial_errors,
     }
 
 
@@ -315,19 +367,23 @@ def batch_main(args):
     print(f"Batch scanning {len(rows)} stores -> {out_dir}")
     results = []
     with sync_playwright() as p:
-        for i, store in enumerate(rows, 1):
-            url = store["url"] if store["url"].startswith("http") else "https://" + store["url"]
-            store["url"] = url
-            print(f"[{i}/{len(rows)}] {url} ...", flush=True)
-            try:
-                results.append(scan_store(p, store, out_dir))
-            except Exception as e:
-                results.append({**store, "scan_error": str(e)[:200]})
-            # polite delay between stores
-            time.sleep(2)
+        browser = p.chromium.launch(headless=True)
+        try:
+            for i, store in enumerate(rows, 1):
+                url = store["url"] if store["url"].startswith("http") else "https://" + store["url"]
+                store["url"] = url
+                print(f"[{i}/{len(rows)}] {url} ...", flush=True)
+                try:
+                    results.append(scan_store(browser, store, out_dir))
+                except Exception as e:
+                    results.append({**store, "scan_error": ("TOTAL FAILURE: " + str(e))[:200]})
+                time.sleep(2)
+        finally:
+            browser.close()
 
-    fields = ["url", "name", "email", "store", "pages", "violations",
-              "critical", "serious", "overlays", "report_html", "scan_error"]
+    fields = ["url", "name", "email", "store", "pages", "pages_with_errors",
+              "violations", "critical", "serious", "overlays",
+              "report_html", "report_json", "scan_error", "partial_errors"]
     with open(out_dir / "batch-summary.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()

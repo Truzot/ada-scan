@@ -89,7 +89,22 @@ def build_email(store_row, report):
         f" The scan found {violations} WCAG 2.2 issues ({critical} critical)."
     )
 
+    # Only claim what the scan actually found - never a generic issue list.
+    detected = {r for r, _ in top_rules}
+    claim_bits = []
+    if "keyboard-trap" in detected:
+        claim_bits.append("keyboard traps in the cart flow")
+    if "color-contrast" in detected:
+        claim_bits.append("color-contrast failures")
+    if detected & {"button-name", "link-name", "label", "select-name",
+                   "aria-input-field-name"}:
+        claim_bits.append("unlabeled buttons, links, and form fields")
+    if "image-alt" in detected:
+        claim_bits.append("missing image alt text")
+    claims_txt = (f" ({', '.join(claim_bits[:3])})" if claim_bits else "")
+
     subject = f"{critical + serious} WCAG barriers on {domain}"
+    alt_subject = f"WCAG check on {domain} checkout"
     if overlays:
         subject += f" (even with {OVERLAY_NAMES.get(overlays[0], overlays[0])})"
 
@@ -100,11 +115,10 @@ def build_email(store_row, report):
 I ran a WCAG 2.2 AA scan across {store}'s key shopping pages (home, collection,
 product, cart, search).{issues_sentence}
 
-These are code-level barriers - keyboard traps in cart drawers, missing ARIA
-labels, unlabeled form fields, absent alt text - the exact things plaintiffs'
+These are code-level barriers{claims_txt} - the exact things plaintiffs'
 experts test for. Unlike overlay widgets, we fix your actual theme code and
 maintain a dated conformance log; documented ongoing remediation is what got
-the Moscot.com ADA lawsuit dismissed earlier this year.
+the Moscot.com ADA lawsuit dismissed in March 2026.
 
 Want me to send the full violation report, and fix your top 5 checkout
 blockers in a duplicate preview theme so you can see the difference?
@@ -114,8 +128,13 @@ Milan
 Truzot
 
 P.S. If timing is bad, no worries - the report is yours either way.
+
+--
+Milan Sharma | Truzot | truzot.com
+[YOUR BUSINESS ADDRESS HERE - required by CAN-SPAM]
+Reply "unsubscribe" or "no" and I won't reach out again.
 """
-    return subject, body.strip()
+    return subject, alt_subject, body.strip()
 
 
 def main():
@@ -133,25 +152,30 @@ def main():
 
     master = []
     for row in rows:
+        # scan_error is only set on total failure (all pages errored) -
+        # partial failures still produce usable reports.
         if row.get("scan_error"):
             continue
-        slug = Path(row["report_json"]).stem
+        report_json = row.get("report_json") or ""
         report = {}
         try:
-            report = json.loads(Path(row["report_json"]).read_text(encoding="utf-8"))
+            if report_json:
+                report = json.loads(Path(report_json).read_text(encoding="utf-8"))
         except Exception:
             pass
-        subject, body = build_email(row, report)
+        subject, alt_subject, body = build_email(row, report)
         safe = "".join(c if c.isalnum() or c in "-_." else "_" for c in row["url"])[:60]
         (out_dir / f"{safe}.txt").write_text(
             f"To: {row.get('email', '')}\nSubject: {subject}\n\n{body}\n",
             encoding="utf-8",
         )
         master.append({"to": row.get("email", ""), "store": row.get("store", ""),
-                       "subject": subject, "body": body})
+                       "subject": subject, "subject_alt": alt_subject,
+                       "body": body})
 
     with open(out_dir / "emails.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["to", "store", "subject", "body"])
+        w = csv.DictWriter(f, fieldnames=["to", "store", "subject",
+                                          "subject_alt", "body"])
         w.writeheader()
         w.writerows(master)
 
