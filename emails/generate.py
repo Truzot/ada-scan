@@ -142,17 +142,16 @@ def build_email(store_row, report, report_link):
 
     body = f"""Hi {name},
 
-I ran an automated WCAG 2.2 AA scan on {store}'s shopping pages
-({pages_txt}) - no reason to worry, this is a free check I do for online
-stores, not a demand letter.{overlay_txt}{issues_sentence}
+I ran a free WCAG 2.2 AA scan on {store} - the same automated checks
+plaintiffs' lawyers run first.{overlay_txt}{issues_sentence}
 
-Full report with the flagged elements, no signup: {report_link}
+Your report (flagged elements, plain English, no signup): {report_link}
 
-If it's useful: I fix the underlying theme code (not an overlay widget) on a
-duplicate preview theme, so your live store is never touched. I can quote the
-top cart-flow fixes{claims_txt} at a flat price - want me to?
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes{claims_txt} at a flat price.
 
-Milan Sharma | Truzot Accessibility | truzot.com
+Milan | Truzot | truzot.com
 {BUSINESS_ADDRESS}
 Reply "no" and I won't follow up.
 """
