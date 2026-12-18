@@ -799,7 +799,10 @@ def batch_main(args):
         print(f"Resuming: {skipped_resume} already scanned, {len(todo)} to go")
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        launch_kwargs = {"headless": True}
+        if getattr(args, "proxy", None):
+            launch_kwargs["proxy"] = {"server": args.proxy}
+        browser = p.chromium.launch(**launch_kwargs)
         try:
             for i, store in enumerate(todo, 1):
                 url = store["url"] if store["url"].startswith("http") else "https://" + store["url"]
@@ -841,6 +844,10 @@ def main():
     ap.add_argument("--confirm-trap", action="store_true",
                     help="Mark keyboard-trap findings as manually verified "
                          "(run with --headed and check the cart flow first)")
+    ap.add_argument("--proxy", default=None,
+                    help="HTTP/SOCKS proxy, e.g. http://user:pass@host:port "
+                         "(use a US residential proxy - datacenter IPs get "
+                         "bot-challenged by Shopify stores)")
     args = ap.parse_args()
 
     if args.csv:
@@ -854,7 +861,10 @@ def main():
     args.url = args.url if args.url.startswith("http") else "https://" + args.url
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=not args.headed)
+        launch_kwargs = {"headless": not args.headed}
+        if args.proxy:
+            launch_kwargs["proxy"] = {"server": args.proxy}
+        browser = p.chromium.launch(**launch_kwargs)
         context = browser.new_context(
             viewport={"width": 1366, "height": 900},
             locale="en-US", timezone_id="America/New_York",

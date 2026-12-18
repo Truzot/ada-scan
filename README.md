@@ -47,7 +47,12 @@ colourpop.com,Founder Name,founder@brand.com,ColourPop
 ```bash
 python -m scanner --csv prospects.csv --out reports/
 python -m scanner --csv prospects.csv --out reports/ --limit 50   # first N only
+python -m scanner --csv prospects.csv --out reports/ --proxy http://user:pass@host:port
 ```
+
+Use `--proxy` with a **US residential proxy** for real batches - datacenter
+IPs get 403/429 bot challenges from Shopify stores (Cloudflare, etc.) and the
+scanner will report challenge pages instead of stores.
 
 Batch mode resumes automatically: stores whose `<slug>.json` already exists
 in `--out` are skipped (their summaries are carried into
@@ -80,12 +85,30 @@ body) plus one `.txt` per prospect, and `clean-stores.csv` for zero-violation
 stores (Protection-plan prospects, not cold-email leads). Skips stores with
 scan failures, fewer than 3 successfully scanned pages, moderate/minor-only
 issues, zero critical+serious issues, or entries in `suppression.txt`.
-Set `BUSINESS_ADDRESS` and `REPORT_BASE` env vars before sending.
-`suppression.txt` (one opted-out email per line) lives in the reports dir -
-missing file prints a warning. Report links are HEAD-verified by default
-(`VERIFY_LINKS=0` to skip) and the HTML reports are `noindex` for privacy.
-Keyboard-trap findings are only claimed in emails after a headed re-check
-sets `meta.trap_verified` (`--confirm-trap`).
+`BUSINESS_ADDRESS` defaults to Truzot's postal address (override via env var
+if it ever changes); `REPORT_BASE` defaults to truzot.com/ada-report.
+`suppression.txt` (one opted-out email per line, lowercase) lives in the
+reports dir - `reports/suppression.txt` exists but is empty; append any
+address that replies "no" or unsubscribes. Missing file prints a warning.
+Report links are HEAD-verified by default (`VERIFY_LINKS=0` to skip) and the
+HTML reports are `noindex` for privacy. Keyboard-trap findings are only
+claimed in emails after a headed re-check sets `meta.trap_verified`
+(`--confirm-trap`).
+
+## Publishing reports
+
+Email links point at `https://truzot.com/ada-report/<slug>.html`. Publish
+after every batch, **before** generating/sending emails:
+
+```bash
+python publish_reports.py reports/
+```
+
+Copies `reports/*.html` into the truzot repo's `public/ada-report/` and
+pushes (auto-detects `../truzot`, or `--truzot-repo PATH`, or `$TRUZOT_REPO`;
+`--dry-run` to preview). Reports are `noindex,nofollow` so they stay out of
+search while the link works for the recipient. Verify one link returns 200
+after Vercel deploys (~1 min) before launching a send.
 
 ## Roadmap
 
@@ -93,5 +116,7 @@ sets `meta.trap_verified` (`--confirm-trap`).
 - [ ] Conformance evidence ledger (dated scan history)
 - [x] Batch mode over a CSV of stores (Store Leads / BuiltWith export)
 - [x] Email report generation for outbound sequences
-- [ ] Hosted report links + suppression list for sends
-- [ ] Parallel workers + resume for large prospect lists
+- [x] Hosted report links (publish_reports.py -> truzot.com/ada-report/)
+- [x] Suppression list honored at email-generation time
+- [ ] Sender-side suppression check + List-Unsubscribe header (Zoho/script)
+- [ ] Parallel workers for large prospect lists
