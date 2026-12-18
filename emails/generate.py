@@ -34,7 +34,7 @@ OVERLAY_NAMES = {
 
 BUSINESS_ADDRESS = os.environ.get(
     "BUSINESS_ADDRESS",
-    "[YOUR BUSINESS ADDRESS HERE - required by CAN-SPAM]",
+    "Truzot · S Jentilly Ln · Tempe, AZ 85281",
 )
 REPORT_BASE = os.environ.get("REPORT_BASE", "https://truzot.com/ada-report")
 MIN_SUCCESSFUL_PAGES = 3
