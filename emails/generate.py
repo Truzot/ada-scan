@@ -17,6 +17,7 @@ import argparse
 import csv
 import json
 import os
+import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -77,9 +78,10 @@ def friendly_page_name(url, base):
     path = urlparse(url).path.rstrip("/") or "/"
     if path == "/":
         return "home"
-    if "/collections/" in path or path == "/shop" or path == "/shop/":
+    if ("/collections/" in path or "/product-category/" in path
+            or "/product-tag/" in path or path == "/shop"):
         return "collection"
-    if "/products/" in path or "/product/" in path or "/product-category" in path:
+    if "/products/" in path or "/product/" in path:
         return "product"
     if "cart" in path:
         return "cart"
@@ -143,7 +145,7 @@ def build_email(store_row, report, report_link):
         claim_bits.append("missing image alt text")
     claims_txt = (f" ({', '.join(claim_bits[:3])})" if claim_bits else "")
 
-    subject = f"{critical + serious} WCAG barriers on {domain}"
+    subject = f"{critical + serious} WCAG issues on {domain}"
     alt_subject = f"WCAG check on {domain} cart flow"
     if overlays:
         subject += f" (even with {OVERLAY_NAMES.get(overlays[0], overlays[0])})"
@@ -151,8 +153,8 @@ def build_email(store_row, report, report_link):
     body = f"""Hi {name},
 
 I ran an automated WCAG 2.2 AA scan on {store}'s shopping pages
-({pages_txt}) - no reason to worry, this is a free check I do for Shopify
-brands, not a demand letter.{overlay_txt}{issues_sentence}
+({pages_txt}) - no reason to worry, this is a free check I do for online
+stores, not a demand letter.{overlay_txt}{issues_sentence}
 
 Full report with the flagged elements, no signup: {report_link}
 
@@ -167,25 +169,88 @@ Reply "no" and I won't follow up.
     return subject, alt_subject, body.strip()
 
 
+def build_followup(store_row, report, report_link):
+    """Day-3 follow-up: the verified legal ammo, framed as 'supports a
+    mootness defense' - never 'guarantees dismissal'."""
+    domain = store_domain(store_row["url"])
+    store = store_row.get("store") or domain
+    name = first_name(store_row.get("name"))
+    summary = (report or {}).get("summary", {})
+    violations = int(summary.get("total_violations") or 0)
+
+    subject = f"Re: {violations} WCAG issues on {domain}"
+    body = f"""Hi {name},
+
+Following up on the WCAG scan I ran on {store} ({violations} issues flagged,
+report: {report_link}).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and 1,416 companies sued last year already had an overlay
+widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com/ada
+{BUSINESS_ADDRESS}
+Reply "no" and I won't follow up.
+"""
+    return subject, body.strip()
+
+
+def _link_alive(url: str) -> bool:
+    try:
+        req = urllib.request.Request(url, method="HEAD")
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return r.status == 200
+    except Exception:
+        try:
+            with urllib.request.urlopen(url, timeout=10) as r:
+                return r.status == 200
+        except Exception:
+            return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reports", required=True, help="Batch output dir from scanner")
     ap.add_argument("--out", required=True, help="Email output dir")
     args = ap.parse_args()
 
+    if "YOUR BUSINESS ADDRESS HERE" in BUSINESS_ADDRESS:
+        print("WARNING: BUSINESS_ADDRESS is still the placeholder - CAN-SPAM "
+              "requires a real postal address. Set the env var before sending.")
+
     reports_dir = Path(args.reports)
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    suppression_file = Path("suppression.txt")
+    suppressed = set()
+    if suppression_file.exists():
+        suppressed = {l.strip().lower() for l in
+                      suppression_file.read_text().splitlines() if l.strip()}
+        print(f"Suppression list: {len(suppressed)} addresses")
+
+    verify_links = os.environ.get("VERIFY_LINKS") == "1"
 
     summary_csv = reports_dir / "batch-summary.csv"
     rows = list(csv.DictReader(open(summary_csv, newline="", encoding="utf-8")))
 
     master = []
+    clean = []
     skipped = []
     for row in rows:
         # scan_error is only set on total failure (all pages errored).
         if row.get("scan_error"):
             skipped.append((row["url"], "scan failed"))
+            continue
+
+        if (row.get("email") or "").lower() in suppressed:
+            skipped.append((row["url"], "suppressed"))
             continue
 
         # Resolve report path relative to the reports dir - batch-summary.csv
@@ -210,13 +275,31 @@ def main():
             continue
 
         violations = int((report.get("summary") or {}).get("total_violations") or 0)
-        if violations == 0:
-            skipped.append((row["url"], "0 violations - no outreach needed"))
-            continue
+        bi = (report.get("summary") or {}).get("by_impact", {})
+        crit_n = int(bi.get("critical") or 0)
+        sev_n = int(bi.get("serious") or 0)
 
         slug = Path(report_json).stem if report_json else store_domain(row["url"])
         report_link = f"{REPORT_BASE.rstrip('/')}/{slug}.html"
+
+        if violations == 0:
+            # Clean stores aren't cold-email leads, but they're perfect
+            # Protection-plan prospects - keep them for a manual pitch.
+            clean.append({"url": row["url"], "store": row.get("store", ""),
+                          "email": row.get("email", ""),
+                          "report_link": report_link})
+            continue
+        if crit_n + sev_n == 0:
+            skipped.append((row["url"],
+                            "only moderate/minor issues - not a lead"))
+            continue
+
+        if verify_links and not _link_alive(report_link):
+            skipped.append((row["url"], f"report link dead: {report_link}"))
+            continue
+
         subject, alt_subject, body = build_email(row, report, report_link)
+        fu_subject, fu_body = build_followup(row, report, report_link)
         safe = "".join(c if c.isalnum() or c in "-_." else "_" for c in row["url"])[:60]
         (out_dir / f"{safe}.txt").write_text(
             f"To: {row.get('email', '')}\nSubject: {subject}\n\n{body}\n",
@@ -224,11 +307,22 @@ def main():
         )
         master.append({"to": row.get("email", ""), "store": row.get("store", ""),
                        "subject": subject, "subject_alt": alt_subject,
-                       "report_link": report_link, "body": body})
+                       "report_link": report_link, "body": body,
+                       "followup_subject": fu_subject, "followup_body": fu_body})
+
+    if clean:
+        with open(out_dir / "clean-stores.csv", "w", newline="",
+                  encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=["url", "store", "email",
+                                              "report_link"])
+            w.writeheader()
+            w.writerows(clean)
 
     with open(out_dir / "emails.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["to", "store", "subject",
-                                          "subject_alt", "report_link", "body"])
+                                          "subject_alt", "report_link",
+                                          "followup_subject", "followup_body",
+                                          "body"])
         w.writeheader()
         w.writerows(master)
 
