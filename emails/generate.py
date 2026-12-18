@@ -91,7 +91,13 @@ def build_email(store_row, report, report_link):
     overlays = summary.get("overlays_detected") or [
         o for o in (store_row.get("overlays") or "").split(",") if o
     ]
-    top_rules = summary.get("top_rules", [])
+    top_rules = list(summary.get("top_rules", []))
+    # Keyboard-trap findings are "suspected" until a headed re-check sets
+    # meta.trap_verified - an unverified trap claim in a cold email is how
+    # sender reputations die. Drop it from ALL email copy, not just claims.
+    trap_verified = bool((report or {}).get("meta", {}).get("trap_verified"))
+    if not trap_verified:
+        top_rules = [(r, c) for r, c in top_rules if r != "keyboard-trap"]
 
     # Actual pages that scanned successfully - never claim pages we didn't test.
     pages = [p for p in (report or {}).get("pages", []) if not p.get("error")]
@@ -108,21 +114,15 @@ def build_email(store_row, report, report_link):
         overlay_txt = f" I noticed {store} is running {names}."
 
     issues_txt = humanize_rules(top_rules)
+    inst = "instance" if violations == 1 else "instances"
     issues_sentence = (
-        f" It flagged {violations} instances "
+        f" It flagged {violations} {inst} "
         f"({critical} critical, {serious} serious), mostly {issues_txt}."
         if issues_txt else
-        f" It flagged {violations} instances ({critical} critical)."
+        f" It flagged {violations} {inst} ({critical} critical)."
     )
 
-    # Only claim what the scan actually found - never a generic issue list.
     detected = {r for r, _ in top_rules}
-    # Keyboard-trap findings are "suspected" until a headed re-check sets
-    # meta.trap_verified - an unverified trap claim in a cold email is how
-    # sender reputations die.
-    if "keyboard-trap" in detected and not (report or {}).get("meta", {}).get(
-            "trap_verified"):
-        detected.discard("keyboard-trap")
     claim_bits = []
     if "keyboard-trap" in detected:
         claim_bits.append("keyboard traps in the cart flow")
@@ -135,7 +135,8 @@ def build_email(store_row, report, report_link):
         claim_bits.append("missing image alt text")
     claims_txt = (f" ({', '.join(claim_bits[:3])})" if claim_bits else "")
 
-    subject = f"{critical + serious} WCAG issues on {domain}"
+    n = critical + serious
+    subject = f"{n} WCAG issue{'s' if n != 1 else ''} on {domain}"
     alt_subject = f"WCAG check on {domain} cart flow"
     if overlays:
         subject += f" (even with {OVERLAY_NAMES.get(overlays[0], overlays[0])})"
@@ -247,6 +248,10 @@ def main():
         # scan_error is only set on total failure (all pages errored).
         if row.get("scan_error"):
             skipped.append((row["url"], "scan failed"))
+            continue
+
+        if not (row.get("email") or "").strip():
+            skipped.append((row["url"], "no email address"))
             continue
 
         if (row.get("email") or "").lower() in suppressed:
