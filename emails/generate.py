@@ -9,8 +9,8 @@ Usage:
 NOTE: report links in emails assume you host the per-store HTML reports at
 REPORT_BASE (default https://truzot.com/ada-report/<slug>.html). Upload the
 *.html files from the reports dir there, or set REPORT_BASE to wherever they
-live. Fill BUSINESS_ADDRESS before sending - CAN-SPAM requires a real
-postal address.
+live. BUSINESS_ADDRESS defaults to Truzot's postal address - CAN-SPAM
+requires a real one in every message.
 """
 
 import argparse
@@ -152,7 +152,7 @@ If it's useful: I fix the underlying theme code (not an overlay widget) on a
 duplicate preview theme, so your live store is never touched. I can quote the
 top cart-flow fixes{claims_txt} at a flat price - want me to?
 
-Milan Sharma | Truzot Accessibility | truzot.com/ada
+Milan Sharma | Truzot Accessibility | truzot.com
 {BUSINESS_ADDRESS}
 Reply "no" and I won't follow up.
 """
@@ -184,7 +184,7 @@ defense, not a guarantee, but it's the playbook that works.
 If you want the fixes done on a duplicate preview theme (live store never
 touched), I can quote the top cart-flow items at a flat price.
 
-Milan Sharma | Truzot Accessibility | truzot.com/ada
+Milan Sharma | Truzot Accessibility | truzot.com
 {BUSINESS_ADDRESS}
 Reply "no" and I won't follow up.
 """
