@@ -17,7 +17,7 @@ import time
 from dataclasses import dataclass, field, asdict
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 
 from playwright.sync_api import sync_playwright
 
@@ -679,6 +679,18 @@ not lawyers - this is not legal advice.
     out.write_text(html_doc, encoding="utf-8")
 
 
+def proxy_config(proxy_url: str) -> dict:
+    """Split user:pass@ out of the proxy URL - Chromium rejects credentials
+    embedded in the server string (407 / invalid argument)."""
+    p = urlparse(proxy_url if "://" in proxy_url else f"http://{proxy_url}")
+    cfg = {"server": f"{p.scheme}://{p.hostname}:{p.port or 80}"}
+    if p.username:
+        cfg["username"] = unquote(p.username)
+    if p.password:
+        cfg["password"] = unquote(p.password)
+    return cfg
+
+
 def scan_store(browser, store: dict, out_dir: Path) -> dict:
     """Scan one store from a batch CSV row using a fresh context on a shared
     browser (much faster than relaunching Chromium per store)."""
@@ -801,7 +813,7 @@ def batch_main(args):
     with sync_playwright() as p:
         launch_kwargs = {"headless": True}
         if getattr(args, "proxy", None):
-            launch_kwargs["proxy"] = {"server": args.proxy}
+            launch_kwargs["proxy"] = proxy_config(args.proxy)
         browser = p.chromium.launch(**launch_kwargs)
         try:
             for i, store in enumerate(todo, 1):
@@ -863,7 +875,7 @@ def main():
     with sync_playwright() as p:
         launch_kwargs = {"headless": not args.headed}
         if args.proxy:
-            launch_kwargs["proxy"] = {"server": args.proxy}
+            launch_kwargs["proxy"] = proxy_config(args.proxy)
         browser = p.chromium.launch(**launch_kwargs)
         context = browser.new_context(
             viewport={"width": 1366, "height": 900},
