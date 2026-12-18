@@ -1,0 +1,280 @@
+"""ADA/WCAG scanner for Shopify & WooCommerce stores.
+
+Scans key e-commerce pages with axe-core (WCAG 2.2 AA), detects accessibility
+overlay widgets (AccessiBe / UserWay / EqualWeb), and runs a basic
+keyboard-trap check on the cart flow.
+
+Usage:
+    python -m scanner https://example.com [--pages auto|paths] [--out report]
+"""
+
+import argparse
+import json
+import sys
+from dataclasses import dataclass, field, asdict
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+
+from playwright.sync_api import sync_playwright
+
+AXE_PATH = Path(__file__).parent / "axe.min.js"
+
+OVERLAY_PATTERNS = {
+    "accessibe": ["accessibe", "acsbapp"],
+    "userway": ["userway", "userway.org", "cdn.userway"],
+    "equalweb": ["equalweb", "eqio"],
+    "audioeye": ["audioeye"],
+}
+
+DEFAULT_PATHS = ["/", "/collections/all", "/cart", "/search?q=a", "/pages/accessibility"]
+
+
+@dataclass
+class Violation:
+    page: str
+    rule_id: str
+    impact: str
+    description: str
+    wcag: list
+    nodes: list = field(default_factory=list)
+
+
+@dataclass
+class PageResult:
+    url: str
+    violations: list = field(default_factory=list)
+    passes: int = 0
+    incomplete: int = 0
+    inapplicable: int = 0
+    error: str | None = None
+    overlays: list = field(default_factory=list)
+
+
+def detect_overlays(page) -> list:
+    found = []
+    html = page.content().lower()
+    for name, needles in OVERLAY_PATTERNS.items():
+        if any(n in html for n in needles):
+            found.append(name)
+    return found
+
+
+def run_axe(page) -> dict:
+    page.add_script_tag(path=str(AXE_PATH))
+    return page.evaluate(
+        """async () => {
+            return await axe.run(document, {
+                runOnly: {
+                    type: 'tag',
+                    values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
+                }
+            });
+        }"""
+    )
+
+
+def keyboard_trap_check(page, max_tabs: int = 60) -> dict:
+    """Tab through the page; flag if focus gets stuck in a loop."""
+    page.evaluate("window.scrollTo(0,0)")
+    page.keyboard.press("Tab")
+    history = []
+    last_focused = None
+    repeat_count = 0
+    for _ in range(max_tabs):
+        info = page.evaluate(
+            """() => {
+                const el = document.activeElement;
+                if (!el) return null;
+                return {
+                    tag: el.tagName,
+                    id: el.id || '',
+                    cls: (el.className && el.className.baseVal !== undefined
+                          ? el.className.baseVal : el.className || '').toString().slice(0, 80),
+                    text: (el.innerText || el.getAttribute('aria-label') || '').slice(0, 60),
+                    inDialog: !!el.closest('[role=dialog],dialog,[aria-modal=true]'),
+                };
+            }"""
+        )
+        if info is None:
+            break
+        key = json.dumps(info, sort_keys=True)
+        history.append(info)
+        if key == last_focused:
+            repeat_count += 1
+        else:
+            repeat_count = 0
+        last_focused = key
+        if repeat_count >= 8:
+            return {"trapped": True, "focus_tail": history[-10:]}
+        page.keyboard.press("Tab")
+    return {"trapped": False, "focus_tail": history[-5:]}
+
+
+def discover_product_url(page, base: str):
+    href = page.evaluate(
+        """() => {
+            const a = document.querySelector('a[href*="/products/"]');
+            return a ? a.getAttribute('href') : null;
+        }"""
+    )
+    return urljoin(base, href) if href else None
+
+
+def scan_url(page, url: str) -> PageResult:
+    result = PageResult(url=url)
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=45000)
+        page.wait_for_timeout(2500)
+        result.overlays = detect_overlays(page)
+
+        axe = run_axe(page)
+        for v in axe.get("violations", []):
+            result.violations.append(
+                Violation(
+                    page=url,
+                    rule_id=v["id"],
+                    impact=v.get("impact") or "unknown",
+                    description=v.get("description", ""),
+                    wcag=v.get("tags", []),
+                    nodes=[
+                        {
+                            "target": n.get("target"),
+                            "html": (n.get("html") or "")[:200],
+                            "failureSummary": (n.get("failureSummary") or "")[:300],
+                        }
+                        for n in v.get("nodes", [])[:10]
+                    ],
+                )
+            )
+        result.passes = len(axe.get("passes", []))
+        result.incomplete = len(axe.get("incomplete", []))
+        result.inapplicable = len(axe.get("inapplicable", []))
+
+        if any(k in urlparse(url).path for k in ("cart", "checkout")):
+            kt = keyboard_trap_check(page)
+            if kt["trapped"]:
+                result.violations.append(
+                    Violation(
+                        page=url,
+                        rule_id="keyboard-trap",
+                        impact="critical",
+                        description="Keyboard focus appears trapped - Tab cycles without reaching page end",
+                        wcag=["wcag22aa"],
+                        nodes=[{"target": kt["focus_tail"], "html": "", "failureSummary": ""}],
+                    )
+                )
+    except Exception as e:
+        result.error = str(e)[:300]
+    return result
+
+
+def build_url_list(base: str, mode: str, page) -> list:
+    base = base.rstrip("/")
+    urls = []
+    if mode == "auto":
+        urls = [base + p for p in DEFAULT_PATHS]
+        try:
+            page.goto(base + "/collections/all", wait_until="domcontentloaded", timeout=45000)
+            page.wait_for_timeout(2000)
+            prod = discover_product_url(page, base)
+            if prod and prod not in urls:
+                urls.append(prod)
+        except Exception:
+            pass
+    else:
+        for u in mode.split(","):
+            urls.append(u if u.startswith("http") else base + u)
+    return urls
+
+
+def summarize(results: list) -> dict:
+    by_impact = {"critical": 0, "serious": 0, "moderate": 0, "minor": 0}
+    by_rule = {}
+    total_nodes = 0
+    for r in results:
+        for v in r.violations:
+            count = len(v.nodes) or 1
+            by_impact[v.impact if v.impact in by_impact else "minor"] += count
+            by_rule[v.rule_id] = by_rule.get(v.rule_id, 0) + count
+            total_nodes += count
+    return {
+        "pages_scanned": len(results),
+        "pages_with_errors": sum(1 for r in results if r.error),
+        "total_violations": total_nodes,
+        "by_impact": by_impact,
+        "top_rules": sorted(by_rule.items(), key=lambda x: -x[1])[:15],
+        "overlays_detected": sorted({o for r in results for o in r.overlays}),
+    }
+
+
+def write_html_report(results: list, summary: dict, out: Path):
+    rows = []
+    for r in results:
+        for v in r.violations:
+            for n in v.nodes[:5]:
+                tgt = n.get("target")
+                tgt_str = tgt[0] if isinstance(tgt, list) and tgt else str(tgt)
+                desc = v.description[:120].replace("<", "&lt;")
+                rows.append(
+                    f"<tr class='{v.impact}'><td>{v.impact}</td><td><code>{v.rule_id}</code></td>"
+                    f"<td>{desc}</td><td><code>{str(tgt_str)[:80]}</code></td>"
+                    f"<td>{r.url}</td></tr>"
+                )
+    html = f"""<!doctype html><html><head><meta charset=utf-8>
+<title>ADA Scan Report</title><style>
+body{{font-family:system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem}}
+table{{border-collapse:collapse;width:100%;font-size:13px}}
+td,th{{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}}
+.critical td{{background:#fee2e2}}.serious td{{background:#fef3c7}}
+.moderate td{{background:#fef9c3}}.minor td{{background:#f0fdf4}}
+h1{{font-size:1.6rem}} .meta{{color:#666;font-size:.9rem}}
+</style></head><body>
+<h1>ADA / WCAG 2.2 AA Scan Report</h1>
+<p class=meta>{summary['pages_scanned']} pages - {summary['total_violations']} violations -
+overlays: {', '.join(summary['overlays_detected']) or 'none detected'}</p>
+<table><tr><th>Impact</th><th>Rule</th><th>Description</th><th>Element</th><th>Page</th></tr>
+{''.join(rows)}
+</table></body></html>"""
+    out.write_text(html, encoding="utf-8")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="ADA/WCAG scanner for e-commerce stores")
+    ap.add_argument("url", help="Store base URL, e.g. https://brand.com")
+    ap.add_argument("--pages", default="auto",
+                    help="'auto' (home/collection/product/cart/search) or comma-separated paths")
+    ap.add_argument("--out", default="ada-report", help="Output basename (no ext)")
+    ap.add_argument("--headed", action="store_true")
+    args = ap.parse_args()
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=not args.headed)
+        page = browser.new_page(viewport={"width": 1366, "height": 900})
+        urls = build_url_list(args.url, args.pages, page)
+        print(f"Scanning {len(urls)} pages on {args.url}...")
+        results = [scan_url(page, u) for u in urls]
+        browser.close()
+
+    for r in results:
+        status = f"{len(r.violations)} violation groups" if not r.error else f"ERROR: {r.error}"
+        ov = f" [overlays: {', '.join(r.overlays)}]" if r.overlays else ""
+        print(f"  {r.url}: {status}{ov}")
+
+    summary = summarize(results)
+    out_json = Path(f"{args.out}.json")
+    out_html = Path(f"{args.out}.html")
+    out_json.write_text(json.dumps(
+        {"summary": summary,
+         "pages": [{**asdict(r), "violations": [asdict(v) for v in r.violations]}
+                   for r in results]}, indent=2), encoding="utf-8")
+    write_html_report(results, summary, out_html)
+
+    print(f"\n{summary['total_violations']} violations across {summary['pages_scanned']} pages")
+    print(f"Overlays detected: {', '.join(summary['overlays_detected']) or 'none'}")
+    print(f"Reports: {out_json} , {out_html}")
+    if summary["total_violations"]:
+        sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()
