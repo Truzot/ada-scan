@@ -650,8 +650,8 @@ entirely.
 <div class=notice>{esc(meta['coverage_note'])} Counts are violation
 <b>instances across {len(scanned_pages)} pages</b> - the same site-wide issue
 (e.g. a header contrast bug) is counted once per page it appears on. The
-table shows up to 5 example elements per rule; the Count column shows the
-true total per rule.</div>
+table shows up to 5 example elements per rule; the Violations by rule table
+above shows the true total per rule.</div>
 <p class=meta>
 Scanned: {esc(meta['scanned_at_utc'])} UTC &middot;
 Scanner: {esc(meta['scanner'])} &middot;
