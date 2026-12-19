@@ -704,8 +704,9 @@ overlays detected: {esc(', '.join(summary['overlays_detected']) or 'none')}</p>
 <table><tr><th>Impact</th><th>Rule</th><th>Description</th><th>Example element</th><th>Page</th></tr>
 {''.join(rows)}
 </table>
-<p><a class=cta href="https://truzot.com/#pricing">See remediation plans &amp; pricing</a>
-<a class=cta href="mailto:hello@truzot.com?subject=ADA%20remediation%20quote" style="background:#27272a;color:#a3e635">Get a flat-price fix quote</a></p>
+<p><a class=cta href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02">Fix my site — $497 flat</a>
+<a class=cta href="https://buy.stripe.com/7sYaEYgeoaAvavGdufcQU03" style="background:#27272a;color:#a3e635">Protect my site — $299/mo</a>
+<a class=cta href="mailto:hello@truzot.com?subject=ADA%20remediation%20quote" style="background:#fff;color:#27272a;border:1px solid #ccc">Questions? Email us</a></p>
 <div class=brand>
 Truzot Accessibility - WCAG 2.2 AA code remediation for Shopify &amp;
 WooCommerce. This automated report covers ~30-50% of WCAG criteria; a full
