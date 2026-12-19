@@ -1,0 +1,133 @@
+glossier.com|Glossier|Beauty
+rarebeauty.com|Rare Beauty|Beauty
+fentybeauty.com|Fenty Beauty|Beauty
+ilia.com|ILIA Beauty|Beauty
+tower28.com|Tower 28|Beauty
+kosas.com|Kosas|Beauty
+westmanatelier.com|Westman Atelier|Beauty
+hourglasscosmetics.com|Hourglass|Beauty
+vapourbeauty.com|Vapour|Beauty
+lawlessbeauty.com|Lawless|Beauty
+honestbeauty.com|Honest Beauty|Beauty
+juicebeauty.com|Juice Beauty|Beauty
+milkmakeup.com|Milk Makeup|Beauty
+saiehello.com|Saie|Beauty
+drunkElephant.com|Drunk Elephant|Beauty
+rhode.com|Rhode|Beauty
+lycopearl.com|Lycopearl|Beauty
+maelyscosmetics.com|Maelys|Beauty
+kyliecosmetics.com|Kylie Cosmetics|Beauty
+charlottetilbury.com|Charlotte Tilbury|Beauty
+janeiredale.com|Jane Iredale|Beauty
+makeupbymario.com|Makeup by Mario|Beauty
+bareminerals.com|BareMinerals|Beauty
+meritbeauty.com|Merit|Beauty
+rhône.com|Rhone|Apparel
+veronicabeard.com|Veronica Beard|Apparel
+buckmason.com|Buck Mason|Apparel
+ledbury.com|Ledbury|Apparel
+stateandliberty.com|State and Liberty|Apparel
+johnnie-o.com|Johnnie-O|Apparel
+marine-layer.com|Marine Layer|Apparel
+reformation.com|Reformation|Apparel
+amourvert.com|Amour Vert|Apparel
+for-love-and-lemons.com|For Love & Lemons|Apparel
+petalandpup.com|Petal & Pup|Apparel
+mate-the-label.com|Mate the Label|Apparel
+pactapparel.com|Pact|Apparel
+outerknown.com|Outerknown|Apparel
+sezane.com|Sezane|Apparel
+boody.com|Boody|Apparel
+kith.com|Kith|Apparel
+rhude.com|Rhude|Apparel
+representclo.com|Represent|Apparel
+ericemanuel.com|Eric Emanuel|Apparel
+fearofgod.com|Fear of God|Apparel
+tenthousand.cc|Ten Thousand|Apparel
+chubbiesshorts.com|Chubbies|Apparel
+huitclos.com|Huit|Apparel
+knix.com|Knix|Apparel
+shapermint.com|Shapermint|Apparel
+honeylove.com|Honeylove|Apparel
+livostyle.com|Livo|Apparel
+rothyss.com|Rothys|Apparel
+greats.com|Greats|Apparel
+thursdayboots.com|Thursday Boots|Apparel
+nickshoemaker.com|Nicks|Apparel
+redwingshoes.com|Red Wing|Apparel
+allbirds.com|Allbirds|Apparel
+koio.com|Koio|Apparel
+girlfriend.com|Girlfriend Collective|Apparel
+lisasaysgah.com|Lisa Says Gah|Apparel
+lmnt.com|LMNT|Supplements
+nakednutrition.com|Naked Nutrition|Supplements
+seed.com|Seed|Supplements
+ritual.com|Ritual|Supplements
+humnutrition.com|HUM Nutrition|Supplements
+drinkag1.com|AG1|Supplements
+magnesiumglycinate.com|Natural Vitality|Supplements
+legionathletics.com|Legion|Supplements
+ladder.com|Ladder|Supplements
+wellbel.com|Wellbel|Supplements
+athleticgreens.com|Athletic Greens|Supplements
+cymbiotika.com|Cymbiotika|Supplements
+momentous.com|Momentous|Supplements
+ryzesuperfoods.com|Ryzefuel|Supplements
+drinkpoppi.com|Poppi|Food & Bev
+olipop.com|Olipop|Food & Bev
+magicspoon.com|Magic Spoon|Food & Bev
+imperfectfoods.com|Imperfect Foods|Food & Bev
+dailyharvest.com|Daily Harvest|Food & Bev
+hungryroot.com|Hungryroot|Food & Bev
+drinktrade.com|Trade Coffee|Food & Bev
+drinkagain.com|Again|Food & Bev
+bloomnu.com|Bloom Nutrition|Food & Bev
+drinkwtr.com|Waterdrop|Food & Bev
+drinkhint.com|Hint|Food & Bev
+ourplace.com|Our Place|Home
+materialkitchen.com|Material Kitchen|Home
+greatjonesgoods.com|Great Jones|Home
+hexclad.com|HexClad|Home
+snowehome.com|SNOWE|Home
+parachutehome.com|Parachute|Home
+buffy.co|Buffy|Home
+burrow.com|Burrow|Home
+brooklinen.com|Brooklinen|Home
+medleyhome.com|Medley|Home
+tuftandneedle.com|Tuft & Needle|Home
+avocadogreen.com|Avocado|Home
+casper.com|Casper|Home
+dreamcloudsleep.com|DreamCloud|Home
+saatva.com|Saatva|Home
+birchliving.com|Birch|Home
+goop.com|goop|Home
+mejuri.com|Mejuri|Jewelry
+catbirdnyc.com|Catbird|Jewelry
+anecdot.com|Anecdot|Jewelry
+brilliantearth.com|Brilliant Earth|Jewelry
+vrai.com|Vrai|Jewelry
+gorjana.com|Gorjana|Jewelry
+whoop.com|Whoop|Fitness
+levelshealth.com|Levels|Fitness
+trainwell.co|Trainwell|Fitness
+stussy.com|Stussy|Apparel
+fashionnova.com|Fashion Nova|Apparel
+skims.com|SKIMS|Apparel
+negativeunderwear.com|Negative|Apparel
+spanx.com|Spanx|Apparel
+trueclassictees.com|True Classic|Apparel
+cutsclothing.com|Cuts|Apparel
+tentree.com|Tentree|Apparel
+vuoriclothing.com|Vuori|Apparel
+bombas.com|Bombas|Apparel
+meundies.com|MeUndies|Apparel
+parade.com|Parade|Apparel
+quince.com|Quince|Apparel
+ridge.com|Ridge|Apparel
+hismileteeth.com|HiSmile|Beauty
+brightland.co|Brightland|Food & Bev
+glowrecipe.com|Glow Recipe|Beauty
+wildbird.co|Wildbird|Beauty
+immortals.com|Immortals|Supplements
+deathwishcoffee.com|Death Wish|Food & Bev
+hillhousehome.com|Hill House|Home

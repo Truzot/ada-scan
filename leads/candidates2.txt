@@ -1,0 +1,92 @@
+everlane.com|Everlane|Apparel
+aritzia.com|Aritzia|Apparel
+dl1961.com|DL1961|Apparel
+frame-store.com|Frame|Apparel
+agolde.com|AGOLDE|Apparel
+citizenofhumanity.com|Citizen of Humanity|Apparel
+beachriot.com|Beach Riot|Apparel
+summersalt.com|Summer Salt|Apparel
+andies.com|Andie|Apparel
+gymreapers.com|Gymreapers|Apparel
+youngla.com|YoungLA|Apparel
+cotopaxi.com|Cotopaxi|Apparel
+roark.com|Roark|Apparel
+primary.com|Primary|Apparel
+petal-and-pup.com|Petal and Pup|Apparel
+wildone.com|Wild One|Pet
+openfarm.com|Open Farm|Pet
+ollie.com|Ollie|Pet
+hauslabs.com|Haus Labs|Beauty
+byoma.com|Byoma|Beauty
+typology.com|Typology|Beauty
+olehenriksen.com|OLEHENRIKSEN|Beauty
+biossance.com|Biossance|Beauty
+youthtothepeople.com|Youth To The People|Beauty
+caudalie.com|Caudalie|Beauty
+versedskin.com|Versed|Beauty
+tatcha.com|Tatcha|Beauty
+summerfridays.com|Summer Fridays|Beauty
+anastasiabeverlyhills.com|Anastasia Beverly Hills|Beauty
+colourpop.com|ColourPop|Beauty
+elfcosmetics.com|e.l.f.|Beauty
+morphe.com|Morphe|Beauty
+nyxcosmetics.com|NYX|Beauty
+urbanoutfitters.com|Urban Outfitters|Apparel
+freepeople.com|Free People|Apparel
+anthropologie.com|Anthropologie|Apparel
+jadedldn.com|Jaded London|Apparel
+gymshark.com|Gymshark|Apparel
+halara.com|Halara|Apparel
+berrylook.com|BerryLook|Apparel
+loveshackfancy.com|LoveShackFancy|Apparel
+solidandstriped.com|Solid & Striped|Apparel
+jenny-bird.com|Jenny Bird|Jewelry
+missoma.com|Missoma|Jewelry
+completedworks.com|Completed Works|Jewelry
+kendrascott.com|Kendra Scott|Jewelry
+brilliantearth.com|Brilliant Earth|Jewelry
+mejuri.com|Mejuri|Jewelry
+aurate.com|Aurate|Jewelry
+viviennewestwood.com|Vivienne Westwood|Jewelry
+eataly.com|Eataly|Food & Bev
+traderjoes.com|Trader Joe's|Food & Bev
+wholefoodsmarket.com|Whole Foods|Food & Bev
+drinkharmless.com|Harmless Harvest|Food & Bev
+harmlessharvest.com|Harmless Harvest|Food & Bev
+organifi.com|Organifi|Supplements
+takecareof.com|Care/of|Supplements
+needed.com|Needed|Supplements
+firstday.com|First Day|Supplements
+beamtlc.com|Beam|Supplements
+naturemade.com|Nature Made|Supplements
+carawayhome.com|Caraway|Home
+madeincookware.com|Made In|Home
+schoolhouse.com|Schoolhouse|Home
+bollandbranch.com|Boll & Branch|Home
+eightsleep.com|Eight Sleep|Home
+saatva.com|Saatva|Home
+helixsleep.com|Helix|Home
+purple.com|Purple|Home
+greige.com|Greige|Home
+dwellstudio.com|Dwellstudio|Home
+food52.com|Food52|Home
+blankstreet.com|Blank Street|Food & Bev
+chamberlaincoffee.com|Chamberlain|Food & Bev
+tradecoffee.com|Trade Coffee|Food & Bev
+drinkpoppi.com|Poppi|Food & Bev
+magicspoon.com|Magic Spoon|Food & Bev
+realmushrooms.com|Real Mushrooms|Supplements
+hostdefense.com|Host Defense|Supplements
+armra.com|ARMRA|Supplements
+pendulumlife.com|Pendulum|Supplements
+gardenoflife.com|Garden of Life|Supplements
+lovevery.com|Lovevery|Baby
+pampers.com|Pampers|Baby
+happiestbaby.com|Happiest Baby|Baby
+skiphop.com|Skip Hop|Baby
+buybuybaby.com|Buy Buy Baby|Baby
+coterie.com|Coterie|Baby
+dyson.com|Dyson|Home
+ouraring.com|Oura|Fitness
+whoop.com|Whoop|Fitness
+levelshealth.com|Levels|Fitness
