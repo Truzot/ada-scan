@@ -130,6 +130,13 @@ class PageResult:
     overlays: list = field(default_factory=list)
 
 
+def _dom_alive(page) -> bool:
+    try:
+        return bool(page.evaluate("() => !!document.documentElement"))
+    except Exception:
+        return False
+
+
 def detect_overlays(page) -> list:
     """Detect overlay widgets via script/link sources and known DOM globals -
     not raw page text (a blog post mentioning 'accessibe' isn't an install)."""
@@ -154,7 +161,20 @@ def detect_overlays(page) -> list:
 
 
 def run_axe(page) -> dict:
-    page.add_script_tag(path=str(AXE_PATH))
+    try:
+        page.add_script_tag(path=str(AXE_PATH))
+    except Exception:
+        # Some pages have no <head> at injection time (early parse states,
+        # unusual DOMs) - inject the source directly as a fallback.
+        page.evaluate(
+            """async (src) => {
+                const s = document.createElement('script');
+                s.textContent = src;
+                (document.head || document.documentElement).appendChild(s);
+                await new Promise(r => setTimeout(r, 500));
+            }""",
+            AXE_PATH.read_text(encoding="utf-8", errors="ignore"),
+        )
     return page.evaluate(
         """async () => {
             return await axe.run(document, {
@@ -483,14 +503,30 @@ def scan_url(page, url: str) -> PageResult:
         dismiss_consent_banners(page)
         dismiss_marketing_popups(page)
         page.wait_for_timeout(500)
+
+        # Anti-tamper scripts (seen on Stussy) nuke the document when they
+        # detect DOM removal - documentElement goes null and every later
+        # evaluate dies. If that happened, reload and scan without further
+        # dismissal: banner noise beats a total page failure.
+        dom_nuked = not _dom_alive(page)
+        if dom_nuked:
+            page.reload(wait_until="domcontentloaded", timeout=45000)
+            try:
+                page.wait_for_load_state("networkidle", timeout=8000)
+            except Exception:
+                pass
+            page.wait_for_timeout(4000)
         result.overlays = detect_overlays(page)
 
         # Re-check right before axe: managed challenges and late-firing
-        # popups can appear after the initial checks.
+        # popups can appear after the initial checks. Skip dismissal if the
+        # DOM was nuked and reloaded - removing nodes again would just
+        # re-trigger the anti-tamper wipe.
         if _looks_like_bot_challenge(page):
             result.error = "bot challenge - not scanned"
             return result
-        dismiss_marketing_popups(page)
+        if not dom_nuked:
+            dismiss_marketing_popups(page)
 
         axe = run_axe(page)
         for v in axe.get("violations", []):
