@@ -45,6 +45,12 @@ def main():
                     help="Seconds between sends")
     ap.add_argument("--from-name", default="Milan | Truzot")
     ap.add_argument("--log", default=SENT_LOG)
+    ap.add_argument("--followup", action="store_true",
+                    help="Send the followup_subject/followup_body columns "
+                         "instead of the first-touch email")
+    ap.add_argument("--fu-log", default=None,
+                    help="Separate dedup log for follow-ups "
+                         "(default: <csv dir>/followup-sent.log)")
     args = ap.parse_args()
 
     user = os.environ.get("GMAIL_USER")
@@ -55,6 +61,10 @@ def main():
     rows = [r for r in csv.DictReader(open(args.csv, newline="",
                                           encoding="utf-8"))
             if r.get("to")]
+    if args.followup:
+        args.log = args.fu_log or os.path.join(
+            os.path.dirname(os.path.abspath(args.csv)),
+            "followup-sent.log")
     todo = [r for r in rows if not already_sent(r["to"].strip().lower(),
                                                 args.log)][: args.limit]
     print(f"{len(todo)} to send ({len(rows)} in CSV)")
@@ -73,14 +83,16 @@ def main():
             msg = EmailMessage()
             msg["From"] = formataddr((args.from_name, user))
             msg["To"] = to
-            msg["Subject"] = row["subject"]
+            msg["Subject"] = (row["followup_subject"] if args.followup
+                              else row["subject"])
             msg["Date"] = format_datetime(datetime.now(timezone.utc))
             msg["Message-ID"] = make_msgid(domain="truzot.com")
             msg["List-Unsubscribe"] = (
                 f"<mailto:{user}?subject=unsubscribe>"
             )
             msg["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
-            msg.set_content(row["body"])
+            body = row["followup_body"] if args.followup else row["body"]
+            msg.set_content(body)
 
             try:
                 smtp.send_message(msg)
