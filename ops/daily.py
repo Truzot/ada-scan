@@ -1,0 +1,243 @@
+"""Daily sales ops for the Truzot ADA outbound machine.
+
+One command runs the whole daily motion:
+
+    python ops/daily.py                # triage inbox, then send --send N first-touch
+    python ops/daily.py --send 15      # triage + send 15 first-touch emails
+    python ops/daily.py --followup 15  # triage + send 15 follow-ups (>=3d old only)
+    python ops/daily.py --triage-only  # just inbox triage, no sends
+
+What it does:
+1. TRMAGE: scans the partners inbox for (a) bounce messages -> extracts the
+   failed recipient and appends it to every reports*/suppression.txt, and
+   (b) human replies -> prints them for review (auto-acks are filtered).
+2. SEND: pulls the next unsent rows from the consolidated queue
+   (leads/outreach-queue.csv) or a --csv, paced at --delay seconds, deduped
+   against sent-all.log + followup-sent.log.
+3. FOLLOW-UP: same but uses followup_subject/followup_body and only emails
+   addresses whose first touch is >= --min-age days old (from sent-all.log).
+
+Credentials: GMAIL_USER / GMAIL_APP_PASSWORD env vars (same as send.py).
+"""
+import argparse
+import csv
+import email
+import imaplib
+import os
+import re
+import smtplib
+import sys
+import time
+from datetime import datetime, timezone, timedelta
+from email.message import EmailMessage
+from email.utils import format_datetime, formataddr, make_msgid
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SENT_LOG = ROOT / "sent-all.log"
+AUTO_ACK = re.compile(
+    r"(auto|automated|do not reply|noreply|donotreply|mailer-daemon|postmaster|"
+    r"thank you for (reaching out|contacting)|we('ve| have) received your|"
+    r"ticket #|request.*received|we will (get back|respond)|business days|"
+    r"unsubscribe|view in browser|notification)", re.I)
+BOUNCE_FROM = re.compile(r"(mailer-daemon|postmaster@|delivery.*status|undeliverable)", re.I)
+
+
+def imap_connect():
+    m = imaplib.IMAP4_SSL("imap.gmail.com")
+    m.login(os.environ["GMAIL_USER"], os.environ["GMAIL_APP_PASSWORD"])
+    m.select("INBOX")
+    return m
+
+
+def body_text(msg):
+    parts = msg.walk() if msg.is_multipart() else [msg]
+    out = []
+    for p in parts:
+        if p.get_content_type() == "text/plain":
+            pl = p.get_payload(decode=True)
+            if pl:
+                out.append(pl.decode("utf-8", "ignore"))
+    return "\n".join(out) or ""
+
+
+def suppression_files():
+    return sorted(ROOT.glob("reports*/suppression.txt")) + [ROOT / "reports" / "suppression.txt"]
+
+
+def add_suppression(addr):
+    addr = addr.strip().lower()
+    if "@" not in addr:
+        return
+    for f in suppression_files():
+        if f.exists():
+            existing = f.read_text(encoding="utf-8", errors="ignore")
+            if addr in existing.lower().split():
+                continue
+            with open(f, "a", encoding="utf-8") as fh:
+                fh.write(addr + "\n")
+
+
+def sent_addresses(log_path=SENT_LOG):
+    out = {}
+    if log_path.exists():
+        for l in log_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            p = l.split(",")
+            if p and "@" in p[0]:
+                try:
+                    ts = datetime.fromisoformat(p[1]) if len(p) > 1 else None
+                except Exception:
+                    ts = None
+                out[p[0].strip().lower()] = ts
+    return out
+
+
+def triage(days=3):
+    """Returns (bounced_addrs, human_replies)."""
+    m = imap_connect()
+    _, data = m.search(None, f'(SINCE "{(datetime.now() - timedelta(days=days)).strftime("%d-%b-%Y")}")')
+    ids = data[0].split()
+    bounced, replies = [], []
+    known = set(sent_addresses())
+    for i in ids:
+        _, raw = m.fetch(i, "(RFC822)")
+        msg = email.message_from_bytes(raw[0][1])
+        frm = (msg.get("From") or "").lower()
+        subj = (msg.get("Subject") or "")
+        if BOUNCE_FROM.search(frm) or "undeliverable" in subj.lower():
+            body = body_text(msg)
+            # find which of OUR sent addresses the bounce references
+            for addr in known:
+                if addr in body.lower() or addr in frm:
+                    bounced.append(addr)
+                    break
+            else:
+                # fall back: original-recipient header
+                mo = re.search(r"(?:Final|Original)-Recipient:.*?<?([\w.+-]+@[\w-]+\.[\w.]+)",
+                               str(msg), re.I)
+                if mo:
+                    bounced.append(mo.group(1).lower())
+            continue
+        # human reply = from a domain we emailed, not an auto-ack
+        sender_addr = re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", frm)
+        if not sender_addr:
+            continue
+        saddr = sender_addr.group(0).lower()
+        dom = saddr.split("@")[-1]
+        # did we email anyone at this domain?
+        if not any(a.split("@")[-1] == dom or a == saddr for a in known):
+            continue
+        text = body_text(msg)[:3000]
+        if AUTO_ACK.search(subj) and AUTO_ACK.search(text[:400]):
+            continue
+        replies.append((saddr, subj, text[:600].replace("\n", " ")))
+    m.logout()
+    for b in set(bounced):
+        add_suppression(b)
+    return sorted(set(bounced)), replies
+
+
+def load_queue(csv_path, followup=False):
+    rows = list(csv.DictReader(open(csv_path, newline="", encoding="utf-8")))
+    if followup:
+        rows = [r for r in rows if r.get("followup_subject")]
+    return [r for r in rows if r.get("to")]
+
+
+def send_rows(rows, limit, delay, followup, log_path, min_age_days=None):
+    user = os.environ.get("GMAIL_USER")
+    password = os.environ.get("GMAIL_APP_PASSWORD")
+    if not user or not password:
+        sys.exit("Set GMAIL_USER and GMAIL_APP_PASSWORD env vars first.")
+
+    first_touch = sent_addresses(SENT_LOG)
+    fu_log = ROOT / "followup-sent.log"
+    fu_sent = sent_addresses(fu_log)
+
+    todo = []
+    for r in rows:
+        to = r["to"].strip().lower()
+        if followup:
+            if to in fu_sent:
+                continue
+            ts = first_touch.get(to)
+            if min_age_days and (not ts or
+                                 datetime.now(timezone.utc) - ts < timedelta(days=min_age_days)):
+                continue
+        else:
+            if to in first_touch:
+                continue
+        todo.append(r)
+        if len(todo) >= limit:
+            break
+    print(f"{len(todo)} to send")
+    if not todo:
+        return 0
+
+    sent = 0
+    with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as smtp:
+        smtp.ehlo(); smtp.starttls(); smtp.ehlo()
+        smtp.login(user, password)
+        for i, row in enumerate(todo, 1):
+            to = row["to"].strip()
+            msg = EmailMessage()
+            msg["From"] = formataddr(("Milan | Truzot", user))
+            msg["To"] = to
+            msg["Subject"] = (row["followup_subject"] if followup
+                              else row["subject"])
+            msg["Date"] = format_datetime(datetime.now(timezone.utc))
+            msg["Message-ID"] = make_msgid(domain="truzot.com")
+            msg["List-Unsubscribe"] = f"<mailto:{user}?subject=unsubscribe>"
+            msg["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
+            msg.set_content(row["followup_body"] if followup else row["body"])
+            try:
+                smtp.send_message(msg)
+                sent += 1
+                with open(log_path, "a", encoding="utf-8") as f:
+                    f.write(f"{to.lower()},{datetime.now(timezone.utc).isoformat()}\n")
+                if followup:
+                    with open(fu_log, "a", encoding="utf-8") as f:
+                        f.write(f"{to.lower()},{datetime.now(timezone.utc).isoformat()}\n")
+                print(f"[{i}/{len(todo)}] sent -> {to}")
+            except Exception as e:
+                print(f"[{i}/{len(todo)}] FAILED -> {to}: {e}")
+            if i < len(todo):
+                time.sleep(delay)
+    return sent
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--csv", default=str(ROOT / "leads" / "outreach-queue.csv"),
+                    help="Queue CSV (default: leads/outreach-queue.csv)")
+    ap.add_argument("--send", type=int, default=0, help="First-touch emails to send")
+    ap.add_argument("--followup", type=int, default=0, help="Follow-up emails to send")
+    ap.add_argument("--delay", type=float, default=45.0)
+    ap.add_argument("--min-age", type=int, default=3,
+                    help="Follow-ups only to first touches >= N days old")
+    ap.add_argument("--triage-only", action="store_true")
+    ap.add_argument("--days", type=int, default=3, help="Inbox lookback days")
+    args = ap.parse_args()
+
+    bounced, replies = triage(args.days)
+    print(f"triage: {len(bounced)} bounces suppressed, {len(replies)} human replies")
+    for b in bounced:
+        print(f"  BOUNCE -> suppressed: {b}")
+    for frm, subj, txt in replies:
+        print(f"  REPLY {frm} | {subj}\n    {txt[:200]}")
+    if args.triage_only or (not args.send and not args.followup):
+        return
+
+    rows = load_queue(args.csv, followup=bool(args.followup))
+    if not rows:
+        sys.exit(f"No rows in {args.csv} - build the queue first")
+    if args.send:
+        send_rows(rows, args.send, args.delay, followup=False,
+                  log_path=SENT_LOG)
+    if args.followup:
+        send_rows(rows, args.followup, args.delay, followup=True,
+                  log_path=SENT_LOG, min_age_days=args.min_age)
+
+
+if __name__ == "__main__":
+    main()

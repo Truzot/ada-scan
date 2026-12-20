@@ -32,6 +32,11 @@ python emails/send.py --csv emails-batchN/emails.csv --limit 50
 | `emails-batch3/emails.csv` | 11 staged — remainder included in `emails-send1` top-15 |
 | `emails-batch4/emails.csv` | **27 staged — AWAITING SEND** (KBDfans 450, TheProsCloset 416, EcoFlow 408 w/ EqualWeb, Beis 241, ThirdLove 239, Aventon 239…) |
 | `sent-all.log` | Global dedup log — pass `--log sent-all.log` to send.py for every future batch |
+| `master.csv` | Consolidated qualified-lead master (200 rows, deduped across all batches) |
+| `candidates6.txt` | **11,905 domains** — top .com Shopify stores by monthly visits from the 1.9M-store master dataset; urllib probe running → `prospects-batch6.csv` |
+| `prospects-batch5.csv` | 230 domains → **51 qualified** (browser rescue: urllib got 7) → `scan-batch5.csv` (46 after email filter) → scanning in `reports-batch5a/b/c` |
+| `../ops/daily.py` | **Daily ops command**: `python ops/daily.py --send 15` (triage inbox→suppression, send next queue rows) · `--followup 15` (bounces→suppression, 3d+ follow-ups) · `--triage-only`. Queue = `leads/outreach-queue.csv` (125 rows, violation-sorted) |
+| `../OPS.md` | Fulfillment runbook — what to do when a sale alert arrives (audit delivery, protection cadence, conformance log) |
 | `probe_leads.py` | Fast pass: Shopify detection (`/products.json`, Shopify markers) + email scrape of contact paths. Usage: `python leads/probe_leads.py <in.txt> <out.csv>` |
 | `probe_browser.py` | Slow pass: retries bot-blocked domains in real Chromium, 3-way shardable. `python leads/probe_browser.py <shard> <nshards> [csv]` then `python leads/probe_browser.py merge [csv]` |
 

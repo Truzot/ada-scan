@@ -1,0 +1,66 @@
+# Truzot ADA — Fulfillment Runbook
+
+What to do when money lands. Two products: **$497 Audit** (one-time) and
+**$299/mo Protection** (subscription) / **$599/mo Managed**.
+
+## 1. Sale alert arrives (hello@truzot.com)
+
+The Stripe webhook emails `ADA sale: $XXX — <client_reference_id>`.
+
+- `client_reference_id` = report slug (e.g. `knix-com`) → the lead's report is
+  at `https://truzot.com/ada-report/<slug>.html`
+- `direct/site` or a `plink_...` id → buyer came from truzot.com pricing; ask
+  for their store URL in the kickoff reply
+
+## 2. Kickoff (same day)
+
+Reply to the buyer:
+
+> Thanks — you're in. To start the audit I need: (1) your Shopify store URL,
+> (2) a staff/Collaborator account on the store OR a duplicate-theme invite
+> (we never touch live without approval), (3) the top 3 pages that matter
+> (usually home, best-seller PDP, cart). Audit takes ~3–5 business days;
+> you'll get a prioritized fix list + fixed-price remediation quote.
+
+For **Protection**: same intake, then add them to the watchlist (below).
+
+## 3. Audit delivery (~3–5 days)
+
+1. Run the scanner deeper than the sales report: more pages (collection,
+   search, cart drawer, checkout-adjacent), keyboard-trap pass.
+2. Write the audit doc: violations grouped by plaintiff-target likelihood
+   (checkout/cart first), each with the actual theme file + fix.
+3. Deliver PDF/report link + fixed-price remediation quote.
+4. **Ask for the testimonial + logo permission** in the delivery email —
+   first case study is the highest-leverage asset we have.
+
+## 4. Protection plan ($299/mo) — the recurring product
+
+Weekly cadence per store:
+
+- Rescan top pages with `python -m scanner --url <store> --out reports/protection/<slug>-<date>`
+- Diff vs last scan → new violations = theme/app updates broke something
+- Monthly: dated **Conformance Log** (PDF) — scan date, pages covered,
+  violation counts, fixes shipped. This is the legal-defense artifact.
+- Quarterly: suggest a fresh full audit.
+
+Track active stores in `leads/protection-clients.csv` (create on first sale):
+`store_url,buyer_email,stripe_sub_id,start_date,next_scan_due,last_scan_violations`
+
+## 5. Managed ($599/mo)
+
+Everything in Protection + monthly remediation sprint (we ship the fixes,
+not just the report). Requires Shopify Collaborator access.
+
+## 6. Billing ops
+
+- Stripe customer portal link can be sent for plan changes/cancel
+- Refund policy: 7-day audit guarantee (see /legal/refund) — honor it fast,
+  it's cheap insurance for reputation
+- Invoices: Stripe sends automatically; forward to buyer on request
+
+## 7. What NOT to do
+
+- Don't promise lawsuit outcomes — "engineers, not lawyers" is on every page
+- Don't touch a live theme without written approval
+- Don't skip the Conformance Log — it's the thing they actually pay monthly for
