@@ -1,0 +1,17 @@
+To: partnerships@byoma.com
+Subject: 506 WCAG issues on byoma.com (even with UserWay)
+
+Hi Byoma,
+
+I ran a free WCAG 2.2 AA scan on Byoma - the same automated checks
+plaintiffs' lawyers run first. I noticed Byoma is running UserWay. It flagged 506 instances (2 critical, 504 serious), mostly 479 color-contrast failures; 10 nested interactive; 6 scrollable region focusable; 5 role img alt.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/byoma-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, unlabeled buttons, links, and form fields) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply "no" and I won't follow up.

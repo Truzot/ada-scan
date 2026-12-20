@@ -1,0 +1,17 @@
+To: 
+Subject: 35 WCAG issues on meundies.com (even with AudioEye)
+
+Hi there,
+
+I ran a free WCAG 2.2 AA scan on MeUndies - the same automated checks
+plaintiffs' lawyers run first. I noticed MeUndies is running AudioEye. It flagged 35 instances (4 critical, 31 serious), mostly 23 color-contrast failures; 6 undersized tap targets; 4 missing image alt text; 2 unlabeled links.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/meundies-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, unlabeled buttons, links, and form fields, missing image alt text) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply "no" and I won't follow up.

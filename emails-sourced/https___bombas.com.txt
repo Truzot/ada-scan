@@ -1,0 +1,17 @@
+To: 
+Subject: 22 WCAG issues on bombas.com
+
+Hi there,
+
+I ran a free WCAG 2.2 AA scan on Bombas - the same automated checks
+plaintiffs' lawyers run first. It flagged 22 instances (7 critical, 15 serious), mostly 10 svg img alt; 5 aria progressbar name; 5 unlabeled buttons; missing image alt text.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/bombas-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (unlabeled buttons, links, and form fields, missing image alt text) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply "no" and I won't follow up.

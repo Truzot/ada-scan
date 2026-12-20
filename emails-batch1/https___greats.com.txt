@@ -1,0 +1,17 @@
+To: partners@greatsbrand.com
+Subject: 168 WCAG issues on greats.com (even with AccessiBe)
+
+Hi Greats,
+
+I ran a free WCAG 2.2 AA scan on Greats - the same automated checks
+plaintiffs' lawyers run first. I noticed Greats is running AccessiBe. It flagged 168 instances (83 critical, 85 serious), mostly 69 missing image alt text; 49 unlabeled links; 23 color-contrast failures; 13 undersized tap targets.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/greats-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, unlabeled buttons, links, and form fields, missing image alt text) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply "no" and I won't follow up.

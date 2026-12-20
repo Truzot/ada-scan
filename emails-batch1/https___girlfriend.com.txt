@@ -1,0 +1,26 @@
+To: hello@girlfriend.com
+Subject: 315 WCAG issues on girlfriend.com (even with AccessiBe)
+
+Hi Girlfriend,
+
+I ran the same WCAG 2.2 AA scan plaintiffs' lawyers run first on Girlfriend Collective
+(home, collection, cart, search, product). It flagged 315 issues - 20 critical,
+295 serious: 290 undersized tap targets; 8 form fields missing labels; 6 missing image alt text; 5 meta viewport.
+ I noticed Girlfriend Collective is running AccessiBe.
+
+Report - flagged elements, plain English, no signup: https://truzot.com/ada-report/girlfriend-com.html
+
+If you want it handled: the audit is $497 flat (credited 100% if you
+continue), and the report ends with a one-click fix button. I remediate
+the actual theme code on a duplicate preview theme - live store never
+touched - and you get a dated conformance log, the documented
+remediation record that carried a mootness dismissal in Jones v.
+Moscot.com this year.
+
+For scale: one ADA demand letter costs $15-25k to defend. The audit is
+~3% of that, and if it finds nothing actionable the refund is in
+writing.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply "no" and I won't follow up.

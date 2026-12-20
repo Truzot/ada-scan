@@ -1,0 +1,26 @@
+To: help@hismileteeth.com
+Subject: 104 WCAG issues on hismileteeth.com
+
+Hi there,
+
+I ran the same WCAG 2.2 AA scan plaintiffs' lawyers run first on HiSmile
+(home, collection, cart, search, product). It flagged 104 issues - 28 critical,
+76 serious: 66 color-contrast failures; 13 unlabeled buttons; 10 unlabeled links; 10 unlabeled dropdowns.
+
+
+Report - flagged elements, plain English, no signup: https://truzot.com/ada-report/hismileteeth-com.html
+
+If you want it handled: the audit is $497 flat (credited 100% if you
+continue), and the report ends with a one-click fix button. I remediate
+the actual theme code on a duplicate preview theme - live store never
+touched - and you get a dated conformance log, the documented
+remediation record that carried a mootness dismissal in Jones v.
+Moscot.com this year.
+
+For scale: one ADA demand letter costs $15-25k to defend. The audit is
+~3% of that, and if it finds nothing actionable the refund is in
+writing.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply "no" and I won't follow up.

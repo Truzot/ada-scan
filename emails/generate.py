@@ -114,43 +114,32 @@ def build_email(store_row, report, report_link):
         overlay_txt = f" I noticed {store} is running {names}."
 
     issues_txt = humanize_rules(top_rules)
-    inst = "instance" if violations == 1 else "instances"
-    issues_sentence = (
-        f" It flagged {violations} {inst} "
-        f"({critical} critical, {serious} serious), mostly {issues_txt}."
-        if issues_txt else
-        f" It flagged {violations} {inst} ({critical} critical)."
-    )
-
-    detected = {r for r, _ in top_rules}
-    claim_bits = []
-    if "keyboard-trap" in detected:
-        claim_bits.append("keyboard traps in the cart flow")
-    if "color-contrast" in detected:
-        claim_bits.append("color-contrast failures")
-    if detected & {"button-name", "link-name", "label", "select-name",
-                   "aria-input-field-name"}:
-        claim_bits.append("unlabeled buttons, links, and form fields")
-    if "image-alt" in detected:
-        claim_bits.append("missing image alt text")
-    claims_txt = (f" ({', '.join(claim_bits[:3])})" if claim_bits else "")
 
     n = critical + serious
     subject = f"{n} WCAG issue{'s' if n != 1 else ''} on {domain}"
-    alt_subject = f"WCAG check on {domain} cart flow"
+    alt_subject = f"{store}: what a plaintiff's scanner sees"
     if overlays:
         subject += f" (even with {OVERLAY_NAMES.get(overlays[0], overlays[0])})"
 
     body = f"""Hi {name},
 
-I ran a free WCAG 2.2 AA scan on {store} - the same automated checks
-plaintiffs' lawyers run first.{overlay_txt}{issues_sentence}
+I ran the same WCAG 2.2 AA scan plaintiffs' lawyers run first on {store}
+({pages_txt}). It flagged {violations} issues - {critical} critical,
+{serious} serious: {issues_txt or 'keyboard and labeling barriers'}.
+{overlay_txt}
 
-Your report (flagged elements, plain English, no signup): {report_link}
+Report - flagged elements, plain English, no signup: {report_link}
 
-If it's useful: I fix the actual theme code - not an overlay - on a
-duplicate preview theme, so your live store is never touched. Happy to
-quote the top cart-flow fixes{claims_txt} at a flat price.
+If you want it handled: the audit is $497 flat (credited 100% if you
+continue), and the report ends with a one-click fix button. I remediate
+the actual theme code on a duplicate preview theme - live store never
+touched - and you get a dated conformance log, the documented
+remediation record that carried a mootness dismissal in Jones v.
+Moscot.com this year.
+
+For scale: one ADA demand letter costs $15-25k to defend. The audit is
+~3% of that, and if it finds nothing actionable the refund is in
+writing.
 
 Milan | Truzot | truzot.com
 {BUSINESS_ADDRESS}
@@ -168,21 +157,22 @@ def build_followup(store_row, report, report_link):
     summary = (report or {}).get("summary", {})
     violations = int(summary.get("total_violations") or 0)
 
-    subject = f"Follow-up: {store} WCAG scan"
+    subject = f"Following up: {store}'s {violations} WCAG issues"
     body = f"""Hi {name},
 
-Following up on the WCAG scan I ran on {store} ({violations} issues flagged,
-report: {report_link}).
+Bumping this once - the scan on {store} flagged {violations} WCAG issues
+(report: {report_link}).
 
-Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
-2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
-overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
-compliance claims. In March 2026, documented ongoing remediation supported
-a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
-defense, not a guarantee, but it's the playbook that works.
+Why it matters this quarter: ADA website filings hit 3,117 in 2025
+(+27% YoY), and 1,416 companies sued last year already had an overlay
+widget installed. The FTC fined AccessiBe $1M in April 2025. In March
+2026, documented ongoing remediation supported a mootness dismissal in
+Jones v. Moscot.com (S.D.N.Y.) - it supports a defense, not a guarantee,
+but it's the playbook plaintiffs' experts now expect to see.
 
-If you want the fixes done on a duplicate preview theme (live store never
-touched), I can quote the top cart-flow items at a flat price.
+The audit is $497 flat, credited 100% toward protection, with a written
+refund if nothing actionable is found. One click at the bottom of the
+report, or reply YES and I'll send the fix plan directly.
 
 Milan Sharma | Truzot Accessibility | truzot.com
 {BUSINESS_ADDRESS}

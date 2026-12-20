@@ -1,0 +1,26 @@
+To: support@drinkag1.com
+Subject: 1 WCAG issue on drinkag1.com (even with EqualWeb)
+
+Hi AG1,
+
+I ran the same WCAG 2.2 AA scan plaintiffs' lawyers run first on AG1
+(home, cart, product). It flagged 1 issues - 1 critical,
+0 serious: missing image alt text.
+ I noticed AG1 is running EqualWeb.
+
+Report - flagged elements, plain English, no signup: https://truzot.com/ada-report/drinkag1-com.html
+
+If you want it handled: the audit is $497 flat (credited 100% if you
+continue), and the report ends with a one-click fix button. I remediate
+the actual theme code on a duplicate preview theme - live store never
+touched - and you get a dated conformance log, the documented
+remediation record that carried a mootness dismissal in Jones v.
+Moscot.com this year.
+
+For scale: one ADA demand letter costs $15-25k to defend. The audit is
+~3% of that, and if it finds nothing actionable the refund is in
+writing.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply "no" and I won't follow up.
