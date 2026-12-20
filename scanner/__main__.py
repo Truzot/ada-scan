@@ -610,7 +610,8 @@ def report_meta(page=None) -> dict:
 
 
 def write_html_report(results: list, summary: dict, out: Path,
-                      meta: dict | None = None, store: dict | None = None):
+                      meta: dict | None = None, store: dict | None = None,
+                      ref: str = ""):
     meta = meta or report_meta()
     esc = html_mod.escape
     store_name = esc((store or {}).get("store") or "")
@@ -649,6 +650,7 @@ def write_html_report(results: list, summary: dict, out: Path,
     )
 
     title_store = f" - {store_name}" if store_name else ""
+    ref_qs = f"?client_reference_id={ref}" if ref else ""
     html_doc = f"""<!doctype html><html><head><meta charset=utf-8>
 <meta name="robots" content="noindex, nofollow">
 <title>Accessibility scan{esc(title_store)}</title><style>
@@ -704,8 +706,8 @@ overlays detected: {esc(', '.join(summary['overlays_detected']) or 'none')}</p>
 <table><tr><th>Impact</th><th>Rule</th><th>Description</th><th>Example element</th><th>Page</th></tr>
 {''.join(rows)}
 </table>
-<p><a class=cta href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02">Fix my site — $497 flat</a>
-<a class=cta href="https://buy.stripe.com/7sYaEYgeoaAvavGdufcQU03" style="background:#27272a;color:#a3e635">Protect my site — $299/mo</a>
+<p><a class=cta href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02{ref_qs}">Fix my site — $497 flat</a>
+<a class=cta href="https://buy.stripe.com/7sYaEYgeoaAvavGdufcQU03{ref_qs}" style="background:#27272a;color:#a3e635">Protect my site — $299/mo</a>
 <a class=cta href="mailto:hello@truzot.com?subject=ADA%20remediation%20quote" style="background:#fff;color:#27272a;border:1px solid #ccc">Questions? Email us</a></p>
 <div class=brand>
 Truzot Accessibility - WCAG 2.2 AA code remediation for Shopify &amp;
@@ -758,7 +760,7 @@ def scan_store(browser, store: dict, out_dir: Path) -> dict:
         {"store": store, "summary": summary, "meta": meta,
          "pages": [{**asdict(r), "violations": [asdict(v) for v in r.violations]}
                    for r in results]}, indent=2), encoding="utf-8")
-    write_html_report(results, summary, out_html, meta, store)
+    write_html_report(results, summary, out_html, meta, store, ref=slug)
 
     pages_with_errors = sum(1 for r in results if r.error)
     total_pages = len(results)
@@ -946,7 +948,9 @@ def main():
          "pages": [{**asdict(r), "violations": [asdict(v) for v in r.violations]}
                    for r in results]}, indent=2), encoding="utf-8")
     store_meta = {"url": args.url, "store": urlparse(args.url).netloc}
-    write_html_report(results, summary, out_html, meta, store_meta)
+    _dom = re.sub(r"^www\.", "", urlparse(args.url).netloc.lower())
+    _ref = re.sub(r"[^a-z0-9]+", "-", _dom)[:80].strip("-")
+    write_html_report(results, summary, out_html, meta, store_meta, ref=_ref)
 
     print(f"\n{summary['total_violations']} violations across {summary['pages_scanned']} pages")
     print(f"Overlays detected: {', '.join(summary['overlays_detected']) or 'none'}")

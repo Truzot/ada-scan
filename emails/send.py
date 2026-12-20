@@ -48,6 +48,9 @@ def main():
     ap.add_argument("--followup", action="store_true",
                     help="Send the followup_subject/followup_body columns "
                          "instead of the first-touch email")
+    ap.add_argument("--alt-subject", action="store_true",
+                    help="A/B test: send subject_alt instead of subject "
+                         "for every other recipient")
     ap.add_argument("--fu-log", default=None,
                     help="Separate dedup log for follow-ups "
                          "(default: <csv dir>/followup-sent.log)")
@@ -83,8 +86,10 @@ def main():
             msg = EmailMessage()
             msg["From"] = formataddr((args.from_name, user))
             msg["To"] = to
+            use_alt = args.alt_subject and (i % 2 == 0) and row.get("subject_alt")
             msg["Subject"] = (row["followup_subject"] if args.followup
-                              else row["subject"])
+                              else (row["subject_alt"] if use_alt
+                                    else row["subject"]))
             msg["Date"] = format_datetime(datetime.now(timezone.utc))
             msg["Message-ID"] = make_msgid(domain="truzot.com")
             msg["List-Unsubscribe"] = (
@@ -97,8 +102,9 @@ def main():
             try:
                 smtp.send_message(msg)
                 sent += 1
+                variant = 'alt' if use_alt else 'ctrl'
                 with open(args.log, "a", encoding="utf-8") as f:
-                    f.write(f"{to.lower()},{datetime.now(timezone.utc).isoformat()}\n")
+                    f.write(f"{to.lower()},{datetime.now(timezone.utc).isoformat()},{variant}\n")
                 print(f"[{i}/{len(todo)}] sent -> {to}")
             except Exception as e:
                 print(f"[{i}/{len(todo)}] FAILED -> {to}: {e}")

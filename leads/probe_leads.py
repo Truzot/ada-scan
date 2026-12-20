@@ -58,7 +58,7 @@ def probe(line):
 def main():
     infile = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / 'candidates.txt'
     outfile = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / 'prospects-master.csv'
-    lines = [l for l in infile.read_text().splitlines() if l.strip() and '|' in l]
+    lines = [l for l in infile.read_text(encoding='utf-8', errors='ignore').splitlines() if l.strip() and '|' in l]
     # dedupe by domain
     seen, uniq = set(), []
     for l in lines:
