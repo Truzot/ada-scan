@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 reports*/
 out_emails*/
+leads/shopify_master.csv.gz
