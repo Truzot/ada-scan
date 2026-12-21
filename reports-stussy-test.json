@@ -1,0 +1,981 @@
+{
+  "summary": {
+    "pages_scanned": 6,
+    "pages_with_errors": 0,
+    "total_violations": 126,
+    "by_impact": {
+      "critical": 0,
+      "serious": 126,
+      "moderate": 0,
+      "minor": 0
+    },
+    "top_rules": [
+      [
+        "target-size",
+        105
+      ],
+      [
+        "listitem",
+        12
+      ],
+      [
+        "aria-hidden-focus",
+        6
+      ],
+      [
+        "link-name",
+        3
+      ]
+    ],
+    "overlays_detected": []
+  },
+  "meta": {
+    "scanned_at_utc": "2026-12-19T06:43:26.485829+00:00",
+    "scanner": "truzot-ada-scan 1.0.0",
+    "axe_version": "4.10.2",
+    "standard": "WCAG 2.2 AA (automated subset)",
+    "viewport": "1366x900",
+    "locale": "en-US",
+    "coverage_note": "Automated checks cover roughly 30-50% of WCAG criteria; manual audit required for full coverage."
+  },
+  "pages": [
+    {
+      "url": "https://stussy.com/",
+      "violations": [
+        {
+          "page": "https://stussy.com/",
+          "rule_id": "aria-hidden-focus",
+          "impact": "serious",
+          "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag412",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#FooterNewsletterModal"
+              ],
+              "html": "<s-modal id=\"FooterNewsletterModal\" class=\"footer-newsletter-modal is-embed-ready\" open=\"[js-open-newsletter]\" close=\"[js-close-newsletter]\" aria-label=\"Modal for desktop newletter signup\" data-focusa",
+              "failureSummary": "Fix all of the following:\n  Focusable content should be disabled or be removed from the DOM\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            }
+          ],
+          "total_nodes": 1
+        },
+        {
+          "page": "https://stussy.com/",
+          "rule_id": "listitem",
+          "impact": "serious",
+          "description": "Ensure <li> elements are used semantically",
+          "wcag": [
+            "cat.structure",
+            "wcag2a",
+            "wcag131",
+            "EN-301-549",
+            "EN-9.1.3.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".desktop\\:pl-\\[14px\\].list-none:nth-child(1)"
+              ],
+              "html": "<li class=\"list-none desktop:pl-[14px]\">",
+              "failureSummary": "Fix any of the following:\n  List item does not have a <ul>, <ol> parent element"
+            },
+            {
+              "target": [
+                ".desktop\\:pl-\\[14px\\].list-none:nth-child(4)"
+              ],
+              "html": "<li class=\"list-none desktop:pl-[14px]\">\n                  <a href=\"/pages/customer-support\" data-check=\"support\" class=\"site-header-nav__support block uppercase text-10 font-500 pb-[6px] leading-[140",
+              "failureSummary": "Fix any of the following:\n  List item does not have a <ul>, <ol> parent element"
+            }
+          ],
+          "total_nodes": 2
+        },
+        {
+          "page": "https://stussy.com/",
+          "rule_id": "target-size",
+          "impact": "serious",
+          "description": "Ensure touch targets have sufficient size and space",
+          "wcag": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".site-header-nav__new-arrivals"
+              ],
+              "html": "<a href=\"/collections/new-arrivals\" data-check=\"new-arrivals\" class=\"site-header-nav__new-arrivals block uppercase text-10 font-500 pb-[6px] leading-[140%] \">New Arrivals</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"tees\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/tees\">Tees</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"outerwear\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/outerwear\">Outerwear</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"beanies\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/beanies\">Beanies</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"headwear\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/headwear\">Headwear</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"knits\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/knits\">Knits</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"sweats\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/sweats\">Sweats</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"tops-shirts\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/tops-shirts\">Tops &amp; Shirts</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"bottoms\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/bottoms\">Bottoms</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"denim\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/denim\">Denim</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            }
+          ],
+          "total_nodes": 18
+        }
+      ],
+      "passes": 25,
+      "incomplete": 3,
+      "inapplicable": 37,
+      "error": null,
+      "overlays": []
+    },
+    {
+      "url": "https://stussy.com/collections/all",
+      "violations": [
+        {
+          "page": "https://stussy.com/collections/all",
+          "rule_id": "aria-hidden-focus",
+          "impact": "serious",
+          "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag412",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#FooterNewsletterModal"
+              ],
+              "html": "<s-modal id=\"FooterNewsletterModal\" class=\"footer-newsletter-modal is-embed-ready\" open=\"[js-open-newsletter]\" close=\"[js-close-newsletter]\" aria-label=\"Modal for desktop newletter signup\" data-focusa",
+              "failureSummary": "Fix all of the following:\n  Focusable content should be disabled or be removed from the DOM\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            }
+          ],
+          "total_nodes": 1
+        },
+        {
+          "page": "https://stussy.com/collections/all",
+          "rule_id": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag244",
+            "wcag412",
+            "section508",
+            "section508.22.a",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.2.4.4",
+            "EN-9.4.1.2",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".collection-grid__callout.desktopP\\:flex.desktopP\\:justify-center:nth-child(70) > .default-focus-child.collection-callout.desktopP\\:pb-\\[25px\\]"
+              ],
+              "html": "<a href=\"/collections/new-arrivals/products/44106200-stussy-dr-martens-7735-boot-desert-brown\" class=\"default-focus-child collection-callout block h-full px-20 desktopP:pb-[25px]  relative top-0 botto",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+            },
+            {
+              "target": [
+                ".collection-grid__callout.desktopP\\:flex.desktopP\\:justify-center:nth-child(71) > .default-focus-child.collection-callout.desktopP\\:pb-\\[25px\\]"
+              ],
+              "html": "<a href=\"/collections/new-arrivals/products/117310-alpaca-zip-sweater-orange-ombre\" class=\"default-focus-child collection-callout block h-full px-20 desktopP:pb-[25px]  relative top-0 bottom-0 right-0",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+            },
+            {
+              "target": [
+                ".collection-grid__callout.desktopP\\:flex.desktopP\\:justify-center:nth-child(72) > .default-focus-child.collection-callout.desktopP\\:pb-\\[25px\\]"
+              ],
+              "html": "<a href=\"/collections/gore-tex-guide-shell\" class=\"default-focus-child collection-callout block h-full px-20 desktopP:pb-[25px]  relative top-0 bottom-0 right-0 left-0 desktopP:absolute\" aria-label=\"\"",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+            }
+          ],
+          "total_nodes": 3
+        },
+        {
+          "page": "https://stussy.com/collections/all",
+          "rule_id": "listitem",
+          "impact": "serious",
+          "description": "Ensure <li> elements are used semantically",
+          "wcag": [
+            "cat.structure",
+            "wcag2a",
+            "wcag131",
+            "EN-301-549",
+            "EN-9.1.3.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".desktop\\:pl-\\[14px\\].list-none:nth-child(1)"
+              ],
+              "html": "<li class=\"list-none desktop:pl-[14px]\">",
+              "failureSummary": "Fix any of the following:\n  List item does not have a <ul>, <ol> parent element"
+            },
+            {
+              "target": [
+                ".desktop\\:pl-\\[14px\\].list-none:nth-child(4)"
+              ],
+              "html": "<li class=\"list-none desktop:pl-[14px]\">\n                  <a href=\"/pages/customer-support\" data-check=\"support\" class=\"site-header-nav__support block uppercase text-10 font-500 pb-[6px] leading-[140",
+              "failureSummary": "Fix any of the following:\n  List item does not have a <ul>, <ol> parent element"
+            }
+          ],
+          "total_nodes": 2
+        },
+        {
+          "page": "https://stussy.com/collections/all",
+          "rule_id": "target-size",
+          "impact": "serious",
+          "description": "Ensure touch targets have sufficient size and space",
+          "wcag": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".site-header-nav__new-arrivals"
+              ],
+              "html": "<a href=\"/collections/new-arrivals\" data-check=\"new-arrivals\" class=\"site-header-nav__new-arrivals block uppercase text-10 font-500 pb-[6px] leading-[140%] underline\">New Arrivals</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"tees\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/tees\">Tees</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"outerwear\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/outerwear\">Outerwear</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"beanies\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/beanies\">Beanies</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"headwear\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/headwear\">Headwear</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"knits\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/knits\">Knits</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"sweats\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/sweats\">Sweats</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"tops-shirts\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/tops-shirts\">Tops &amp; Shirts</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"bottoms\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/bottoms\">Bottoms</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"denim\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/denim\">Denim</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            }
+          ],
+          "total_nodes": 18
+        }
+      ],
+      "passes": 26,
+      "incomplete": 2,
+      "inapplicable": 36,
+      "error": null,
+      "overlays": []
+    },
+    {
+      "url": "https://stussy.com/cart",
+      "violations": [
+        {
+          "page": "https://stussy.com/cart",
+          "rule_id": "aria-hidden-focus",
+          "impact": "serious",
+          "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag412",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#FooterNewsletterModal"
+              ],
+              "html": "<s-modal id=\"FooterNewsletterModal\" class=\"footer-newsletter-modal is-embed-ready\" open=\"[js-open-newsletter]\" close=\"[js-close-newsletter]\" aria-label=\"Modal for desktop newletter signup\" data-focusa",
+              "failureSummary": "Fix all of the following:\n  Focusable content should be disabled or be removed from the DOM\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            }
+          ],
+          "total_nodes": 1
+        },
+        {
+          "page": "https://stussy.com/cart",
+          "rule_id": "listitem",
+          "impact": "serious",
+          "description": "Ensure <li> elements are used semantically",
+          "wcag": [
+            "cat.structure",
+            "wcag2a",
+            "wcag131",
+            "EN-301-549",
+            "EN-9.1.3.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".desktop\\:pl-\\[14px\\].list-none:nth-child(1)"
+              ],
+              "html": "<li class=\"list-none desktop:pl-[14px]\">",
+              "failureSummary": "Fix any of the following:\n  List item does not have a <ul>, <ol> parent element"
+            },
+            {
+              "target": [
+                ".desktop\\:pl-\\[14px\\].list-none:nth-child(4)"
+              ],
+              "html": "<li class=\"list-none desktop:pl-[14px]\">\n                  <a href=\"/pages/customer-support\" data-check=\"support\" class=\"site-header-nav__support block uppercase text-10 font-500 pb-[6px] leading-[140",
+              "failureSummary": "Fix any of the following:\n  List item does not have a <ul>, <ol> parent element"
+            }
+          ],
+          "total_nodes": 2
+        },
+        {
+          "page": "https://stussy.com/cart",
+          "rule_id": "target-size",
+          "impact": "serious",
+          "description": "Ensure touch targets have sufficient size and space",
+          "wcag": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".site-header-nav__new-arrivals"
+              ],
+              "html": "<a href=\"/collections/new-arrivals\" data-check=\"new-arrivals\" class=\"site-header-nav__new-arrivals block uppercase text-10 font-500 pb-[6px] leading-[140%] \">New Arrivals</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"tees\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/tees\">Tees</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"outerwear\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/outerwear\">Outerwear</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"beanies\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/beanies\">Beanies</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"headwear\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/headwear\">Headwear</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"knits\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/knits\">Knits</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"sweats\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/sweats\">Sweats</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"tops-shirts\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/tops-shirts\">Tops &amp; Shirts</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"bottoms\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/bottoms\">Bottoms</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"denim\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/denim\">Denim</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            }
+          ],
+          "total_nodes": 18
+        }
+      ],
+      "passes": 25,
+      "incomplete": 3,
+      "inapplicable": 37,
+      "error": null,
+      "overlays": []
+    },
+    {
+      "url": "https://stussy.com/search?q=a",
+      "violations": [
+        {
+          "page": "https://stussy.com/search?q=a",
+          "rule_id": "aria-hidden-focus",
+          "impact": "serious",
+          "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag412",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#FooterNewsletterModal"
+              ],
+              "html": "<s-modal id=\"FooterNewsletterModal\" class=\"footer-newsletter-modal is-embed-ready\" open=\"[js-open-newsletter]\" close=\"[js-close-newsletter]\" aria-label=\"Modal for desktop newletter signup\" data-focusa",
+              "failureSummary": "Fix all of the following:\n  Focusable content should be disabled or be removed from the DOM\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            }
+          ],
+          "total_nodes": 1
+        },
+        {
+          "page": "https://stussy.com/search?q=a",
+          "rule_id": "listitem",
+          "impact": "serious",
+          "description": "Ensure <li> elements are used semantically",
+          "wcag": [
+            "cat.structure",
+            "wcag2a",
+            "wcag131",
+            "EN-301-549",
+            "EN-9.1.3.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".desktop\\:pl-\\[14px\\].list-none:nth-child(1)"
+              ],
+              "html": "<li class=\"list-none desktop:pl-[14px]\">",
+              "failureSummary": "Fix any of the following:\n  List item does not have a <ul>, <ol> parent element"
+            },
+            {
+              "target": [
+                ".desktop\\:pl-\\[14px\\].list-none:nth-child(4)"
+              ],
+              "html": "<li class=\"list-none desktop:pl-[14px]\">\n                  <a href=\"/pages/customer-support\" data-check=\"support\" class=\"site-header-nav__support block uppercase text-10 font-500 pb-[6px] leading-[140",
+              "failureSummary": "Fix any of the following:\n  List item does not have a <ul>, <ol> parent element"
+            }
+          ],
+          "total_nodes": 2
+        },
+        {
+          "page": "https://stussy.com/search?q=a",
+          "rule_id": "target-size",
+          "impact": "serious",
+          "description": "Ensure touch targets have sufficient size and space",
+          "wcag": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".site-header-nav__new-arrivals"
+              ],
+              "html": "<a href=\"/collections/new-arrivals\" data-check=\"new-arrivals\" class=\"site-header-nav__new-arrivals block uppercase text-10 font-500 pb-[6px] leading-[140%] \">New Arrivals</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"tees\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/tees\">Tees</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"outerwear\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/outerwear\">Outerwear</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"beanies\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/beanies\">Beanies</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"headwear\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/headwear\">Headwear</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"knits\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/knits\">Knits</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"sweats\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/sweats\">Sweats</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"tops-shirts\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/tops-shirts\">Tops &amp; Shirts</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"bottoms\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/bottoms\">Bottoms</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"denim\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/denim\">Denim</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            }
+          ],
+          "total_nodes": 18
+        }
+      ],
+      "passes": 29,
+      "incomplete": 3,
+      "inapplicable": 33,
+      "error": null,
+      "overlays": []
+    },
+    {
+      "url": "https://stussy.com/pages/accessibility",
+      "violations": [
+        {
+          "page": "https://stussy.com/pages/accessibility",
+          "rule_id": "aria-hidden-focus",
+          "impact": "serious",
+          "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag412",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#FooterNewsletterModal"
+              ],
+              "html": "<s-modal id=\"FooterNewsletterModal\" class=\"footer-newsletter-modal is-embed-ready\" open=\"[js-open-newsletter]\" close=\"[js-close-newsletter]\" aria-label=\"Modal for desktop newletter signup\" data-focusa",
+              "failureSummary": "Fix all of the following:\n  Focusable content should be disabled or be removed from the DOM\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            }
+          ],
+          "total_nodes": 1
+        },
+        {
+          "page": "https://stussy.com/pages/accessibility",
+          "rule_id": "listitem",
+          "impact": "serious",
+          "description": "Ensure <li> elements are used semantically",
+          "wcag": [
+            "cat.structure",
+            "wcag2a",
+            "wcag131",
+            "EN-301-549",
+            "EN-9.1.3.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".desktop\\:pl-\\[14px\\].list-none:nth-child(1)"
+              ],
+              "html": "<li class=\"list-none desktop:pl-[14px]\">\n                  <a href=\"/collections/new-arrivals\" data-check=\"new-arrivals\" class=\"site-header-nav__new-arrivals block uppercase text-10 font-500 pb-[6px] ",
+              "failureSummary": "Fix any of the following:\n  List item does not have a <ul>, <ol> parent element"
+            },
+            {
+              "target": [
+                ".desktop\\:pl-\\[14px\\].list-none:nth-child(4)"
+              ],
+              "html": "<li class=\"list-none desktop:pl-[14px]\">",
+              "failureSummary": "Fix any of the following:\n  List item does not have a <ul>, <ol> parent element"
+            }
+          ],
+          "total_nodes": 2
+        },
+        {
+          "page": "https://stussy.com/pages/accessibility",
+          "rule_id": "target-size",
+          "impact": "serious",
+          "description": "Ensure touch targets have sufficient size and space",
+          "wcag": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".site-header-nav__new-arrivals"
+              ],
+              "html": "<a href=\"/collections/new-arrivals\" data-check=\"new-arrivals\" class=\"site-header-nav__new-arrivals block uppercase text-10 font-500 pb-[6px] leading-[140%] \">New Arrivals</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (126px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18.4px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".site-header-nav__archive"
+              ],
+              "html": "<a href=\"/blogs/news\" class=\"site-header-nav__archive uppercase font-500 text-left pl-[14px] pb-[6px] whitespace-nowrap hidden desktop:block leading-[140%] \">Archive</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (140px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".site-header-nav__chapters"
+              ],
+              "html": "<a href=\"/blogs/chapters\" class=\"site-header-nav__chapters uppercase font-500 text-left pl-[14px] pb-[6px] whitespace-nowrap hidden desktop:block leading-[140%] \">Chapters</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (140px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".site-header-nav__support"
+              ],
+              "html": "<a href=\"/pages/customer-support\" data-check=\"support\" class=\"site-header-nav__support block uppercase text-10 font-500 pb-[6px] leading-[140%] \">Support</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (126px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 10px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".desktop-nav__link.text-10.leading-\\[140\\%\\]:nth-child(1) > gorgias-chat-link"
+              ],
+              "html": "<gorgias-chat-link class=\"w-full block\" tabindex=\"0\" role=\"button\" data-text=\"Chat\" aria-haspopup=\"dialog\">Chat</gorgias-chat-link>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (126px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 10px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"shipping-returns\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/pages/shipping-returns\">Shipping &amp; Returns</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (126px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"size-guide\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/pages/size-guide\">Size Guide</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (126px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"eyegear-warranty\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/pages/eyegear-warranty\">Warranty</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (126px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".underline.focus\\:underline[href$=\"accessibility\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] underline\" href=\"/pages/accessibility\">Accessibility</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (126px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".site-header-nav__account"
+              ],
+              "html": "<a href=\"/account\" class=\"site-header-nav__account uppercase font-500 text-left pl-[14px] pb-[6px] whitespace-nowrap hidden desktop:block leading-[140%] \">Account</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (140px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+            }
+          ],
+          "total_nodes": 12
+        }
+      ],
+      "passes": 26,
+      "incomplete": 2,
+      "inapplicable": 36,
+      "error": null,
+      "overlays": []
+    },
+    {
+      "url": "https://stussy.com/collections/new-arrivals/products/43080001-stussy-dr-martens-7735-boot-black",
+      "violations": [
+        {
+          "page": "https://stussy.com/collections/new-arrivals/products/43080001-stussy-dr-martens-7735-boot-black",
+          "rule_id": "aria-hidden-focus",
+          "impact": "serious",
+          "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag412",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#FooterNewsletterModal"
+              ],
+              "html": "<s-modal id=\"FooterNewsletterModal\" class=\"footer-newsletter-modal is-embed-ready\" open=\"[js-open-newsletter]\" close=\"[js-close-newsletter]\" aria-label=\"Modal for desktop newletter signup\" data-focusa",
+              "failureSummary": "Fix all of the following:\n  Focusable content should be disabled or be removed from the DOM\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            }
+          ],
+          "total_nodes": 1
+        },
+        {
+          "page": "https://stussy.com/collections/new-arrivals/products/43080001-stussy-dr-martens-7735-boot-black",
+          "rule_id": "listitem",
+          "impact": "serious",
+          "description": "Ensure <li> elements are used semantically",
+          "wcag": [
+            "cat.structure",
+            "wcag2a",
+            "wcag131",
+            "EN-301-549",
+            "EN-9.1.3.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".desktop\\:pl-\\[14px\\].list-none:nth-child(1)"
+              ],
+              "html": "<li class=\"list-none desktop:pl-[14px]\">",
+              "failureSummary": "Fix any of the following:\n  List item does not have a <ul>, <ol> parent element"
+            },
+            {
+              "target": [
+                ".desktop\\:pl-\\[14px\\].list-none:nth-child(4)"
+              ],
+              "html": "<li class=\"list-none desktop:pl-[14px]\">\n                  <a href=\"/pages/customer-support\" data-check=\"support\" class=\"site-header-nav__support block uppercase text-10 font-500 pb-[6px] leading-[140",
+              "failureSummary": "Fix any of the following:\n  List item does not have a <ul>, <ol> parent element"
+            }
+          ],
+          "total_nodes": 2
+        },
+        {
+          "page": "https://stussy.com/collections/new-arrivals/products/43080001-stussy-dr-martens-7735-boot-black",
+          "rule_id": "target-size",
+          "impact": "serious",
+          "description": "Ensure touch targets have sufficient size and space",
+          "wcag": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".site-header-nav__new-arrivals"
+              ],
+              "html": "<a href=\"/collections/new-arrivals\" data-check=\"new-arrivals\" class=\"site-header-nav__new-arrivals block uppercase text-10 font-500 pb-[6px] leading-[140%] underline\">New Arrivals</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 20px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"tees\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/tees\">Tees</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"outerwear\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/outerwear\">Outerwear</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"beanies\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/beanies\">Beanies</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"headwear\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/headwear\">Headwear</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"knits\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/knits\">Knits</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"sweats\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/sweats\">Sweats</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"tops-shirts\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/tops-shirts\">Tops &amp; Shirts</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"bottoms\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/bottoms\">Bottoms</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".focus\\:underline.leading-\\[140\\%\\][href$=\"denim\"]"
+              ],
+              "html": "<a class=\"focus:underline w-full block leading-[140%] \" href=\"/collections/denim\">Denim</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (74.5px by 14px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16px instead of at least 24px."
+            }
+          ],
+          "total_nodes": 21
+        }
+      ],
+      "passes": 29,
+      "incomplete": 2,
+      "inapplicable": 33,
+      "error": null,
+      "overlays": []
+    }
+  ]
+}

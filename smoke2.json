@@ -1,0 +1,641 @@
+{
+  "summary": {
+    "pages_scanned": 2,
+    "pages_with_errors": 0,
+    "total_violations": 79,
+    "by_impact": {
+      "critical": 13,
+      "serious": 66,
+      "moderate": 0,
+      "minor": 0
+    },
+    "top_rules": [
+      [
+        "color-contrast",
+        50
+      ],
+      [
+        "link-name",
+        10
+      ],
+      [
+        "aria-valid-attr-value",
+        8
+      ],
+      [
+        "target-size",
+        6
+      ],
+      [
+        "button-name",
+        4
+      ],
+      [
+        "keyboard-trap",
+        1
+      ]
+    ],
+    "overlays_detected": []
+  },
+  "meta": {
+    "scanned_at_utc": "2026-12-18T14:19:38.963270+00:00",
+    "scanner": "truzot-ada-scan 1.0.0",
+    "axe_version": "4.10.2",
+    "standard": "WCAG 2.2 AA (automated subset)",
+    "viewport": "1366x900",
+    "locale": "en-US",
+    "coverage_note": "Automated checks cover roughly 30-50% of WCAG criteria; manual audit required for full coverage."
+  },
+  "pages": [
+    {
+      "url": "https://colourpop.com/",
+      "violations": [
+        {
+          "page": "https://colourpop.com/",
+          "rule_id": "aria-valid-attr-value",
+          "impact": "critical",
+          "description": "Ensure all ARIA attributes have valid values",
+          "wcag": [
+            "cat.aria",
+            "wcag2a",
+            "wcag412",
+            "EN-301-549",
+            "EN-9.4.1.2"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".swiper-button-prev--announcement"
+              ],
+              "html": "<button class=\"swiper-button-prev swiper-button-prev--announcement left-0 rotate-90 rounded-full p-4 text-primary absolute top-1/2 -translate-y-1/2 bg-arrow-down bg-no-repeat bg-center z-10 flex justi",
+              "failureSummary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"swiper-wrapper-019709da8f931111\""
+            },
+            {
+              "target": [
+                ".swiper-button-next--announcement"
+              ],
+              "html": "<button class=\"swiper-button-next swiper-button-next--announcement right-0 -rotate-90 rounded-full p-4 text-primary absolute top-1/2 -translate-y-1/2 bg-arrow-down bg-no-repeat bg-center z-10 flex jus",
+              "failureSummary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"swiper-wrapper-019709da8f931111\""
+            },
+            {
+              "target": [
+                ".swiper-button-prev--ibc"
+              ],
+              "html": "<button class=\"swiper-button-prev swiper-button-prev--ibc left-0 rotate-90\" aria-label=\"Previous slide\" tabindex=\"0\" aria-controls=\"swiper-wrapper-711e14bdfd34a2a3\">\n  <svg-icon src=\"icon-caret\"></svg",
+              "failureSummary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"swiper-wrapper-711e14bdfd34a2a3\""
+            },
+            {
+              "target": [
+                ".swiper-button-next--ibc"
+              ],
+              "html": "<button class=\"swiper-button-next swiper-button-next--ibc right-0 -rotate-90\" aria-label=\"Next slide\" tabindex=\"0\" aria-controls=\"swiper-wrapper-711e14bdfd34a2a3\">\n  <svg-icon src=\"icon-caret\"></svg-i",
+              "failureSummary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"swiper-wrapper-711e14bdfd34a2a3\""
+            }
+          ],
+          "total_nodes": 4
+        },
+        {
+          "page": "https://colourpop.com/",
+          "rule_id": "button-name",
+          "impact": "critical",
+          "description": "Ensure buttons have discernible text",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag412",
+            "section508",
+            "section508.22.a",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                [
+                  "#main-headercurrencyForm > country-select",
+                  "#main-headercurrencyForm_country_code-toggle"
+                ]
+              ],
+              "html": "<button type=\"button\" role=\"combobox\" aria-haspopup=\"listbox\" class=\"text-left block w-full border-b border-p-lightest appearance-none text-p-lightest disabled:text-t-border px-sm-forms-padding lg:px-",
+              "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  "
+            },
+            {
+              "target": [
+                [
+                  "#footer-legalcurrencyForm > country-select",
+                  "#footer-legalcurrencyForm_country_code-toggle"
+                ]
+              ],
+              "html": "<button type=\"button\" role=\"combobox\" aria-haspopup=\"listbox\" class=\"text-left block w-full border-b border-p-lightest appearance-none text-p-lightest disabled:text-t-border px-sm-forms-padding lg:px-",
+              "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  "
+            }
+          ],
+          "total_nodes": 2
+        },
+        {
+          "page": "https://colourpop.com/",
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "wcag": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "swiper-slide[aria-label=\"2 / 2\"] > .inline-block"
+              ],
+              "html": "<p class=\"inline-block\">\n    Free international shipping $60+ USD\n  </p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 11.9pt (15.8686px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".\\!text-\\[10px\\].leading-normal[variant=\"secondary\"] > .on-sale.group\\/price.gap-x-xs > .gap-x-2xs.inline-flex > .group-\\[\\.on-sale\\]\\/price\\:block.hidden > .text-t-foreground.font-bold:nth-child(3)"
+              ],
+              "html": "<span class=\"font-bold text-t-foreground font-bold\">\n          $9.00\n        </span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.67 (foreground color: #ff1d7c, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".text-p-light.md\\:flex.gap-xs:nth-child(1) > .text-heading-6.mb-6"
+              ],
+              "html": "<h3 class=\"text-heading-6 font-bold mb-6\">help</h3>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 13.5pt (18px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".gap-2xs > .pb-1:nth-child(1) > .\\!no-underline.hover\\:\\!underline-offset-4[href$=\"contact-us\"]"
+              ],
+              "html": "<a class=\"text-heading-5 !no-underline hover:!underline-offset-4 hover:hover:!text-p-light\" href=\"/pages/contact-us\">Contact Us</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".gap-2xs > .pb-1:nth-child(2) > .\\!no-underline.hover\\:\\!underline-offset-4[href$=\"where-to-buy-colourpop\"]"
+              ],
+              "html": "<a class=\"text-heading-5 !no-underline hover:!underline-offset-4 hover:hover:!text-p-light\" href=\"/pages/where-to-buy-colourpop\">Store Locator</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".gap-2xs > .pb-1:nth-child(3) > .\\!no-underline.hover\\:\\!underline-offset-4[href$=\"customerservice\"]"
+              ],
+              "html": "<a class=\"text-heading-5 !no-underline hover:!underline-offset-4 hover:hover:!text-p-light\" href=\"/pages/customerservice\">FAQ</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".text-p-light.md\\:flex.gap-xs:nth-child(1) > .gap-2xs > .pb-1:nth-child(4) > .\\!no-underline.hover\\:\\!underline-offset-4.hover\\:hover\\:\\!text-p-light"
+              ],
+              "html": "<a class=\"text-heading-5 !no-underline hover:!underline-offset-4 hover:hover:!text-p-light\" href=\"https://colourpop.applytojob.com/apply\">Careers Page</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".gap-2xs > .pb-1:nth-child(5) > .\\!no-underline.hover\\:\\!underline-offset-4[href$=\"about-us\"]"
+              ],
+              "html": "<a class=\"text-heading-5 !no-underline hover:!underline-offset-4 hover:hover:!text-p-light\" href=\"/pages/about-us\">About Us</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".text-p-light.md\\:flex.gap-xs:nth-child(3) > .text-heading-6.mb-6"
+              ],
+              "html": "<h3 class=\"text-heading-6 font-bold mb-6\">legal</h3>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 13.5pt (18px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".gap-2xs > .pb-1:nth-child(1) > .\\!no-underline.hover\\:\\!underline-offset-4[href$=\"terms\"]"
+              ],
+              "html": "<a class=\"text-heading-5 !no-underline hover:!underline-offset-4 hover:hover:!text-p-light\" href=\"/pages/terms\">Terms</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "total_nodes": 25
+        },
+        {
+          "page": "https://colourpop.com/",
+          "rule_id": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag244",
+            "wcag412",
+            "section508",
+            "section508.22.a",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.2.4.4",
+            "EN-9.4.1.2",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".uppercase.h6[href=\"/\"]"
+              ],
+              "html": "<a href=\"/\" class=\" h6 uppercase inline-flex py-xs\">",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+            },
+            {
+              "target": [
+                ".relative[href$=\"shadow-palette\"]"
+              ],
+              "html": "<a class=\"relative\" href=\"/collections/shadow-palette\">",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+            },
+            {
+              "target": [
+                ".relative[href$=\"disney-princess\"]"
+              ],
+              "html": "<a class=\"relative\" href=\"/collections/disney-princess\">",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+            },
+            {
+              "target": [
+                ".relative[href$=\"shopall\"]"
+              ],
+              "html": "<a class=\"relative\" href=\"/collections/shopall\">",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+            },
+            {
+              "target": [
+                ".hib__hit"
+              ],
+              "html": "<a class=\"hib__hit absolute inset-0\" href=\"/products/mistle-toe-fresh-kiss-lip-trio\" tabindex=\"-1\"></a>",
+              "failureSummary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ],
+          "total_nodes": 5
+        },
+        {
+          "page": "https://colourpop.com/",
+          "rule_id": "target-size",
+          "impact": "serious",
+          "description": "Ensure touch targets have sufficient size and space",
+          "wcag": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "nodes": [
+            {
+              "target": [
+                [
+                  "swiper-container[navigation=\"true\"]",
+                  ".swiper-pagination-bullet-active"
+                ]
+              ],
+              "html": "<span part=\"bullet-active\" class=\"swiper-pagination-bullet swiper-pagination-bullet-active\" tabindex=\"0\" role=\"button\" aria-label=\"Go to slide 1\" aria-current=\"true\"></span>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (8px by 8px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 8px instead of at least 24px."
+            },
+            {
+              "target": [
+                [
+                  "swiper-container[navigation=\"true\"]",
+                  "span[aria-label=\"Go to slide 2\"]"
+                ]
+              ],
+              "html": "<span part=\"bullet\" class=\"swiper-pagination-bullet\" tabindex=\"0\" role=\"button\" aria-label=\"Go to slide 2\"></span>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (8px by 8px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 8px instead of at least 24px."
+            },
+            {
+              "target": [
+                [
+                  "swiper-container[navigation=\"true\"]",
+                  "span[aria-label=\"Go to slide 3\"]"
+                ]
+              ],
+              "html": "<span part=\"bullet\" class=\"swiper-pagination-bullet\" tabindex=\"0\" role=\"button\" aria-label=\"Go to slide 3\"></span>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (8px by 8px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 8px instead of at least 24px."
+            }
+          ],
+          "total_nodes": 3
+        }
+      ],
+      "passes": 31,
+      "incomplete": 3,
+      "inapplicable": 31,
+      "error": null,
+      "overlays": []
+    },
+    {
+      "url": "https://colourpop.com/cart",
+      "violations": [
+        {
+          "page": "https://colourpop.com/cart",
+          "rule_id": "aria-valid-attr-value",
+          "impact": "critical",
+          "description": "Ensure all ARIA attributes have valid values",
+          "wcag": [
+            "cat.aria",
+            "wcag2a",
+            "wcag412",
+            "EN-301-549",
+            "EN-9.4.1.2"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".swiper-button-prev--announcement"
+              ],
+              "html": "<button class=\"swiper-button-prev swiper-button-prev--announcement left-0 rotate-90 rounded-full p-4 text-primary absolute top-1/2 -translate-y-1/2 bg-arrow-down bg-no-repeat bg-center z-10 flex justi",
+              "failureSummary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"swiper-wrapper-8a8879be82621f7d\""
+            },
+            {
+              "target": [
+                ".swiper-button-next--announcement"
+              ],
+              "html": "<button class=\"swiper-button-next swiper-button-next--announcement right-0 -rotate-90 rounded-full p-4 text-primary absolute top-1/2 -translate-y-1/2 bg-arrow-down bg-no-repeat bg-center z-10 flex jus",
+              "failureSummary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"swiper-wrapper-8a8879be82621f7d\""
+            },
+            {
+              "target": [
+                ".swiper-button-prev--ibc"
+              ],
+              "html": "<button class=\"swiper-button-prev swiper-button-prev--ibc left-0 rotate-90\" aria-label=\"Previous slide\" tabindex=\"0\" aria-controls=\"swiper-wrapper-b74a10bdce4f482b7\">\n  <svg-icon src=\"icon-caret\"></sv",
+              "failureSummary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"swiper-wrapper-b74a10bdce4f482b7\""
+            },
+            {
+              "target": [
+                ".swiper-button-next--ibc"
+              ],
+              "html": "<button class=\"swiper-button-next swiper-button-next--ibc right-0 -rotate-90\" aria-label=\"Next slide\" tabindex=\"0\" aria-controls=\"swiper-wrapper-b74a10bdce4f482b7\">\n  <svg-icon src=\"icon-caret\"></svg-",
+              "failureSummary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"swiper-wrapper-b74a10bdce4f482b7\""
+            }
+          ],
+          "total_nodes": 4
+        },
+        {
+          "page": "https://colourpop.com/cart",
+          "rule_id": "button-name",
+          "impact": "critical",
+          "description": "Ensure buttons have discernible text",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag412",
+            "section508",
+            "section508.22.a",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                [
+                  "#main-headercurrencyForm > country-select",
+                  "#main-headercurrencyForm_country_code-toggle"
+                ]
+              ],
+              "html": "<button type=\"button\" role=\"combobox\" aria-haspopup=\"listbox\" class=\"text-left block w-full border-b border-p-lightest appearance-none text-p-lightest disabled:text-t-border px-sm-forms-padding lg:px-",
+              "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  "
+            },
+            {
+              "target": [
+                [
+                  "#footer-legalcurrencyForm > country-select",
+                  "#footer-legalcurrencyForm_country_code-toggle"
+                ]
+              ],
+              "html": "<button type=\"button\" role=\"combobox\" aria-haspopup=\"listbox\" class=\"text-left block w-full border-b border-p-lightest appearance-none text-p-lightest disabled:text-t-border px-sm-forms-padding lg:px-",
+              "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  "
+            }
+          ],
+          "total_nodes": 2
+        },
+        {
+          "page": "https://colourpop.com/cart",
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "wcag": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "swiper-slide[aria-label=\"1 / 2\"] > .inline-block"
+              ],
+              "html": "<p class=\"inline-block\">\n    $5 expedited U.S. shipping $35+\n  </p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 11.9pt (15.8686px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".\\!text-\\[10px\\].leading-normal[variant=\"secondary\"] > .on-sale.group\\/price.gap-x-xs > .gap-x-2xs.inline-flex > .group-\\[\\.on-sale\\]\\/price\\:block.hidden > .text-t-foreground.font-bold:nth-child(3)"
+              ],
+              "html": "<span class=\"font-bold text-t-foreground font-bold\">\n          $9.00\n        </span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.67 (foreground color: #ff1d7c, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".text-p-light.md\\:flex.gap-xs:nth-child(1) > .text-heading-6.mb-6"
+              ],
+              "html": "<h3 class=\"text-heading-6 font-bold mb-6\">help</h3>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 13.5pt (18px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".gap-2xs > .pb-1:nth-child(1) > .\\!no-underline.hover\\:\\!underline-offset-4[href$=\"contact-us\"]"
+              ],
+              "html": "<a class=\"text-heading-5 !no-underline hover:!underline-offset-4 hover:hover:!text-p-light\" href=\"/pages/contact-us\">Contact Us</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".gap-2xs > .pb-1:nth-child(2) > .\\!no-underline.hover\\:\\!underline-offset-4[href$=\"where-to-buy-colourpop\"]"
+              ],
+              "html": "<a class=\"text-heading-5 !no-underline hover:!underline-offset-4 hover:hover:!text-p-light\" href=\"/pages/where-to-buy-colourpop\">Store Locator</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".gap-2xs > .pb-1:nth-child(3) > .\\!no-underline.hover\\:\\!underline-offset-4[href$=\"customerservice\"]"
+              ],
+              "html": "<a class=\"text-heading-5 !no-underline hover:!underline-offset-4 hover:hover:!text-p-light\" href=\"/pages/customerservice\">FAQ</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".text-p-light.md\\:flex.gap-xs:nth-child(1) > .gap-2xs > .pb-1:nth-child(4) > .\\!no-underline.hover\\:\\!underline-offset-4.hover\\:hover\\:\\!text-p-light"
+              ],
+              "html": "<a class=\"text-heading-5 !no-underline hover:!underline-offset-4 hover:hover:!text-p-light\" href=\"https://colourpop.applytojob.com/apply\">Careers Page</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".gap-2xs > .pb-1:nth-child(5) > .\\!no-underline.hover\\:\\!underline-offset-4[href$=\"about-us\"]"
+              ],
+              "html": "<a class=\"text-heading-5 !no-underline hover:!underline-offset-4 hover:hover:!text-p-light\" href=\"/pages/about-us\">About Us</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".text-p-light.md\\:flex.gap-xs:nth-child(3) > .text-heading-6.mb-6"
+              ],
+              "html": "<h3 class=\"text-heading-6 font-bold mb-6\">legal</h3>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 13.5pt (18px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".gap-2xs > .pb-1:nth-child(1) > .\\!no-underline.hover\\:\\!underline-offset-4[href$=\"terms\"]"
+              ],
+              "html": "<a class=\"text-heading-5 !no-underline hover:!underline-offset-4 hover:hover:!text-p-light\" href=\"/pages/terms\">Terms</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #fdf2e7, background color: #ff849e, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "total_nodes": 25
+        },
+        {
+          "page": "https://colourpop.com/cart",
+          "rule_id": "link-name",
+          "impact": "serious",
+          "description": "Ensure links have discernible text",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag244",
+            "wcag412",
+            "section508",
+            "section508.22.a",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.2.4.4",
+            "EN-9.4.1.2",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".uppercase.h6[href=\"/\"]"
+              ],
+              "html": "<a href=\"/\" class=\" h6 uppercase inline-flex py-xs\">",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+            },
+            {
+              "target": [
+                ".relative[href$=\"shopall\"]"
+              ],
+              "html": "<a class=\"relative\" href=\"/collections/shopall\">",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+            },
+            {
+              "target": [
+                ".relative[href$=\"shadow-palette\"]"
+              ],
+              "html": "<a class=\"relative\" href=\"/collections/shadow-palette\">",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+            },
+            {
+              "target": [
+                ".relative[href$=\"disney-princess\"]"
+              ],
+              "html": "<a class=\"relative\" href=\"/collections/disney-princess\">",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do no"
+            },
+            {
+              "target": [
+                ".hib__hit"
+              ],
+              "html": "<a class=\"hib__hit absolute inset-0\" href=\"/products/mistle-toe-fresh-kiss-lip-trio\" tabindex=\"-1\"></a>",
+              "failureSummary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ],
+          "total_nodes": 5
+        },
+        {
+          "page": "https://colourpop.com/cart",
+          "rule_id": "target-size",
+          "impact": "serious",
+          "description": "Ensure touch targets have sufficient size and space",
+          "wcag": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "nodes": [
+            {
+              "target": [
+                [
+                  "swiper-container[navigation=\"true\"]",
+                  "span[aria-label=\"Go to slide 1\"]"
+                ]
+              ],
+              "html": "<span part=\"bullet\" class=\"swiper-pagination-bullet\" tabindex=\"0\" role=\"button\" aria-label=\"Go to slide 1\"></span>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (8px by 8px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 8px instead of at least 24px."
+            },
+            {
+              "target": [
+                [
+                  "swiper-container[navigation=\"true\"]",
+                  "span[aria-label=\"Go to slide 2\"]"
+                ]
+              ],
+              "html": "<span part=\"bullet-active\" class=\"swiper-pagination-bullet swiper-pagination-bullet-active\" tabindex=\"0\" role=\"button\" aria-label=\"Go to slide 2\" aria-current=\"true\"></span>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (8px by 8px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 8px instead of at least 24px."
+            },
+            {
+              "target": [
+                [
+                  "swiper-container[navigation=\"true\"]",
+                  ".swiper-pagination-bullet-active"
+                ]
+              ],
+              "html": "<span part=\"bullet\" class=\"swiper-pagination-bullet\" tabindex=\"0\" role=\"button\" aria-label=\"Go to slide 3\"></span>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (8px by 8px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 8px instead of at least 24px."
+            }
+          ],
+          "total_nodes": 3
+        },
+        {
+          "page": "https://colourpop.com/cart",
+          "rule_id": "keyboard-trap",
+          "impact": "critical",
+          "description": "Keyboard trap suspected - 319 of 445 tabbable elements unreachable via Tab (WCAG 2.1.2 No Keyboard Trap). Verify with --headed before outreach.",
+          "wcag": [
+            "wcag2a",
+            "wcag212"
+          ],
+          "nodes": [
+            {
+              "target": [],
+              "html": "",
+              "failureSummary": ""
+            }
+          ],
+          "total_nodes": 1
+        }
+      ],
+      "passes": 31,
+      "incomplete": 3,
+      "inapplicable": 31,
+      "error": null,
+      "overlays": []
+    }
+  ]
+}

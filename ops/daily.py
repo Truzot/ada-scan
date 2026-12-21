@@ -21,6 +21,8 @@ Credentials: GMAIL_USER / GMAIL_APP_PASSWORD env vars (same as send.py).
 """
 import argparse
 import csv
+import sys
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 import email
 import imaplib
 import os
@@ -78,10 +80,18 @@ def add_suppression(addr):
                 fh.write(addr + "\n")
 
 
+FIRST_TOUCH_LOGS = [ROOT / "sent.log", ROOT / "sent-all.log",
+                    ROOT / "emails-round3" / "sent.log"]
+
+
 def sent_addresses(log_path=SENT_LOG):
+    """Merge every first-touch send log - early rounds used per-batch logs."""
     out = {}
-    if log_path.exists():
-        for l in log_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+    paths = FIRST_TOUCH_LOGS if log_path == SENT_LOG else [log_path]
+    for lp in paths:
+        if not lp.exists():
+            continue
+        for l in lp.read_text(encoding="utf-8", errors="ignore").splitlines():
             p = l.split(",")
             if p and "@" in p[0]:
                 try:

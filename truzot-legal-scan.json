@@ -1,0 +1,153 @@
+{
+  "summary": {
+    "pages_scanned": 3,
+    "pages_with_errors": 0,
+    "total_violations": 5,
+    "by_impact": {
+      "critical": 0,
+      "serious": 5,
+      "moderate": 0,
+      "minor": 0
+    },
+    "top_rules": [
+      [
+        "color-contrast",
+        5
+      ]
+    ],
+    "overlays_detected": []
+  },
+  "meta": {
+    "scanned_at_utc": "2026-12-18T15:52:59.362622+00:00",
+    "scanner": "truzot-ada-scan 1.0.0",
+    "axe_version": "4.10.2",
+    "standard": "WCAG 2.2 AA (automated subset)",
+    "viewport": "1366x900",
+    "locale": "en-US",
+    "coverage_note": "Automated checks cover roughly 30-50% of WCAG criteria; manual audit required for full coverage."
+  },
+  "pages": [
+    {
+      "url": "https://truzot.com/privacy",
+      "violations": [
+        {
+          "page": "https://truzot.com/privacy",
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "wcag": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".text-\\[var\\(--lime\\)\\]"
+              ],
+              "html": "<a href=\"mailto:hello@truzot.com\" class=\"text-[var(--lime)] hover:underline\">hello@truzot.com</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.5 (foreground color: #a3e635, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "total_nodes": 1
+        }
+      ],
+      "passes": 21,
+      "incomplete": 0,
+      "inapplicable": 41,
+      "error": null,
+      "overlays": []
+    },
+    {
+      "url": "https://truzot.com/terms",
+      "violations": [
+        {
+          "page": "https://truzot.com/terms",
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "wcag": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".text-\\[var\\(--lime\\)\\]"
+              ],
+              "html": "<a href=\"mailto:hello@truzot.com\" class=\"text-[var(--lime)] hover:underline\">hello@truzot.com</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.5 (foreground color: #a3e635, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "total_nodes": 1
+        }
+      ],
+      "passes": 21,
+      "incomplete": 0,
+      "inapplicable": 41,
+      "error": null,
+      "overlays": []
+    },
+    {
+      "url": "https://truzot.com/refund",
+      "violations": [
+        {
+          "page": "https://truzot.com/refund",
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "wcag": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "li:nth-child(3) > .text-lime-400.hover\\:underline[href$=\"mailto:hello@truzot.com\"]"
+              ],
+              "html": "<a href=\"mailto:hello@truzot.com\" class=\"text-lime-400 hover:underline\">hello@truzot.com</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.5 (foreground color: #a3e635, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "a[href$=\"billing\"]"
+              ],
+              "html": "<a href=\"/billing\" class=\"text-lime-400 hover:underline\">Stripe Customer Portal</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.5 (foreground color: #a3e635, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "p:nth-child(13) > .text-lime-400.hover\\:underline[href$=\"mailto:hello@truzot.com\"]"
+              ],
+              "html": "<a href=\"mailto:hello@truzot.com\" class=\"text-lime-400 hover:underline\">hello@truzot.com</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.5 (foreground color: #a3e635, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "total_nodes": 3
+        }
+      ],
+      "passes": 23,
+      "incomplete": 1,
+      "inapplicable": 39,
+      "error": null,
+      "overlays": []
+    }
+  ]
+}

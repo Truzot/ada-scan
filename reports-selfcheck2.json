@@ -1,0 +1,62 @@
+{
+  "summary": {
+    "pages_scanned": 4,
+    "pages_with_errors": 4,
+    "total_violations": 0,
+    "by_impact": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+    },
+    "top_rules": [],
+    "overlays_detected": []
+  },
+  "meta": {
+    "scanned_at_utc": "2026-12-19T07:17:25.700460+00:00",
+    "scanner": "truzot-ada-scan 1.0.0",
+    "axe_version": "4.10.2",
+    "standard": "WCAG 2.2 AA (automated subset)",
+    "viewport": "1366x900",
+    "locale": "en-US",
+    "coverage_note": "Automated checks cover roughly 30-50% of WCAG criteria; manual audit required for full coverage."
+  },
+  "pages": [
+    {
+      "url": "https://truzot.comC:/Program Files/Git/",
+      "violations": [],
+      "passes": 0,
+      "incomplete": 0,
+      "inapplicable": 0,
+      "error": "Page.goto: net::ERR_NAME_NOT_RESOLVED at https://truzot.comc/Program%20Files/Git/\nCall log:\n  - navigating to \"https://truzot.comc/Program%20Files/Git/\", waiting until \"domcontentloaded\"\n",
+      "overlays": []
+    },
+    {
+      "url": "https://truzot.com/legal/privacy",
+      "violations": [],
+      "passes": 0,
+      "incomplete": 0,
+      "inapplicable": 0,
+      "error": "Page.goto: Navigation to \"https://truzot.com/legal/privacy\" is interrupted by another navigation to \"chrome-error://chromewebdata/\"\nCall log:\n  - navigating to \"https://truzot.com/legal/privacy\", waiting until \"domcontentloaded\"\n",
+      "overlays": []
+    },
+    {
+      "url": "https://truzot.com/legal/terms",
+      "violations": [],
+      "passes": 0,
+      "incomplete": 0,
+      "inapplicable": 0,
+      "error": "Page.goto: Navigation to \"https://truzot.com/legal/terms\" is interrupted by another navigation to \"https://www.truzot.com/legal/privacy\"\nCall log:\n  - navigating to \"https://truzot.com/legal/terms\", waiting until \"domcontentloaded\"\n",
+      "overlays": []
+    },
+    {
+      "url": "https://truzot.com/legal/refund",
+      "violations": [],
+      "passes": 0,
+      "incomplete": 0,
+      "inapplicable": 0,
+      "error": "Page.goto: Navigation to \"https://truzot.com/legal/refund\" is interrupted by another navigation to \"https://www.truzot.com/legal/terms\"\nCall log:\n  - navigating to \"https://truzot.com/legal/refund\", waiting until \"domcontentloaded\"\n",
+      "overlays": []
+    }
+  ]
+}

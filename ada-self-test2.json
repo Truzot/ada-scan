@@ -1,0 +1,81 @@
+{
+  "summary": {
+    "pages_scanned": 1,
+    "pages_with_errors": 0,
+    "total_violations": 3,
+    "by_impact": {
+      "critical": 0,
+      "serious": 3,
+      "moderate": 0,
+      "minor": 0
+    },
+    "top_rules": [
+      [
+        "color-contrast",
+        3
+      ]
+    ],
+    "overlays_detected": []
+  },
+  "meta": {
+    "scanned_at_utc": "2026-12-18T14:51:59.441782+00:00",
+    "scanner": "truzot-ada-scan 1.0.0",
+    "axe_version": "4.10.2",
+    "standard": "WCAG 2.2 AA (automated subset)",
+    "viewport": "1366x900",
+    "locale": "en-US",
+    "coverage_note": "Automated checks cover roughly 30-50% of WCAG criteria; manual audit required for full coverage."
+  },
+  "pages": [
+    {
+      "url": "https://www.truzot.com/ada/",
+      "violations": [
+        {
+          "page": "https://www.truzot.com/ada/",
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "wcag": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".items-start.gap-6.p-6:nth-child(1) > .text-\\[\\#a3e635\\]\\/40.w-16.text-4xl"
+              ],
+              "html": "<div aria-hidden=\"true\" class=\"text-4xl font-bold text-[#a3e635]/40 shrink-0 w-16\">01</div>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.85 (foreground color: #47621b, background color: #0a0a0a, font size: 27.0pt (36px), font weight: bold). Expected contrast ratio of 3:1"
+            },
+            {
+              "target": [
+                ".items-start.gap-6.p-6:nth-child(2) > .text-\\[\\#a3e635\\]\\/40.w-16.text-4xl"
+              ],
+              "html": "<div aria-hidden=\"true\" class=\"text-4xl font-bold text-[#a3e635]/40 shrink-0 w-16\">02</div>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.85 (foreground color: #47621b, background color: #0a0a0a, font size: 27.0pt (36px), font weight: bold). Expected contrast ratio of 3:1"
+            },
+            {
+              "target": [
+                ".items-start.gap-6.p-6:nth-child(3) > .text-\\[\\#a3e635\\]\\/40.w-16.text-4xl"
+              ],
+              "html": "<div aria-hidden=\"true\" class=\"text-4xl font-bold text-[#a3e635]/40 shrink-0 w-16\">03</div>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.85 (foreground color: #47621b, background color: #0a0a0a, font size: 27.0pt (36px), font weight: bold). Expected contrast ratio of 3:1"
+            }
+          ],
+          "total_nodes": 3
+        }
+      ],
+      "passes": 31,
+      "incomplete": 3,
+      "inapplicable": 30,
+      "error": null,
+      "overlays": []
+    }
+  ]
+}

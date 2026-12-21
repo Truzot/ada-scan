@@ -1,0 +1,63 @@
+to,store,subject,subject_alt,report_link,followup_subject,followup_body,body
+john@gymshark.com,Gymshark,388 WCAG issues on gymshark.com,WCAG check on gymshark.com cart flow,https://truzot.com/ada-report/gymshark-com.html,Follow-up: Gymshark WCAG scan,"Hi John,
+
+Following up on the WCAG scan I ran on Gymshark (388 issues flagged,
+report: https://truzot.com/ada-report/gymshark-com.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi John,
+
+I ran a free WCAG 2.2 AA scan on Gymshark - the same automated checks
+plaintiffs' lawyers run first. It flagged 388 instances (32 critical, 356 serious), mostly 283 color-contrast failures; 32 undersized tap targets; 30 focusable elements hidden from screen readers; 20 broken ARIA structure.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/gymshark-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, unlabeled buttons, links, and form fields, missing image alt text) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+jane@colourpop.com,ColourPop,184 WCAG issues on colourpop.com,WCAG check on colourpop.com cart flow,https://truzot.com/ada-report/colourpop-com.html,Follow-up: ColourPop WCAG scan,"Hi Jane,
+
+Following up on the WCAG scan I ran on ColourPop (184 issues flagged,
+report: https://truzot.com/ada-report/colourpop-com.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Jane,
+
+I ran a free WCAG 2.2 AA scan on ColourPop - the same automated checks
+plaintiffs' lawyers run first. It flagged 184 instances (28 critical, 156 serious), mostly 130 color-contrast failures; 16 invalid ARIA attributes; 14 undersized tap targets; 12 unlabeled links.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/colourpop-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, unlabeled buttons, links, and form fields) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."

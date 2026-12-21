@@ -11,6 +11,7 @@ Usage:
 import argparse
 import html as html_mod
 import json
+import random
 import re
 import sys
 import time
@@ -126,6 +127,7 @@ class PageResult:
     passes: int = 0
     incomplete: int = 0
     inapplicable: int = 0
+    incomplete_rules: list = field(default_factory=list)
     error: str | None = None
     overlays: list = field(default_factory=list)
 
@@ -478,7 +480,17 @@ def _looks_like_bot_challenge(page) -> bool:
         return False
 
 
-def scan_url(page, url: str) -> PageResult:
+_TRANSIENT_MARKERS = ("timeout", "timed out", "net::err", "target closed",
+                      "execution context", "navigation", "crash", "socket",
+                      "econnrefused", "econnreset", "disconnected")
+
+
+def _is_transient(error: str) -> bool:
+    e = error.lower()
+    return any(m in e for m in _TRANSIENT_MARKERS)
+
+
+def scan_url(page, url: str, _retried: bool = False) -> PageResult:
     result = PageResult(url=url)
     try:
         response = page.goto(url, wait_until="domcontentloaded", timeout=45000)
@@ -552,6 +564,15 @@ def scan_url(page, url: str) -> PageResult:
         result.passes = len(axe.get("passes", []))
         result.incomplete = len(axe.get("incomplete", []))
         result.inapplicable = len(axe.get("inapplicable", []))
+        # axe "incomplete" = could not decide pass/fail (needs human review).
+        # Keep the rule ids so the report can flag them instead of hiding
+        # the blind spot - color-contrast over images is the classic case.
+        result.incomplete_rules = [
+            {"rule_id": v.get("id", ""), "impact": v.get("impact") or "unknown",
+             "description": (v.get("description") or "")[:160],
+             "nodes": len(v.get("nodes", []))}
+            for v in axe.get("incomplete", [])
+        ][:20]
 
         if any(k in urlparse(url).path for k in ("cart", "checkout")):
             kt = keyboard_trap_check(page)
@@ -573,6 +594,12 @@ def scan_url(page, url: str) -> PageResult:
                 )
     except Exception as e:
         result.error = str(e)[:300]
+    # One retry on transient failures (timeouts, dropped connections,
+    # renderer crashes). HTTP errors and bot/password pages return early
+    # above and are never retried - retrying those just wastes time.
+    if result.error and not _retried and _is_transient(result.error):
+        page.wait_for_timeout(2000)
+        return scan_url(page, url, _retried=True)
     return result
 
 
@@ -586,6 +613,22 @@ def summarize(results: list) -> dict:
             by_impact[v.impact if v.impact in by_impact else "minor"] += count
             by_rule[v.rule_id] = by_rule.get(v.rule_id, 0) + count
             total_nodes += count
+    # Aggregate axe "needs review" rules across pages - these are the
+    # automated blind spots a paid audit must cover manually.
+    review = {}
+    for r in results:
+        for ir in r.incomplete_rules:
+            rid = ir["rule_id"]
+            if rid not in review:
+                review[rid] = {"rule_id": rid, "impact": ir["impact"],
+                               "description": ir["description"],
+                               "nodes": 0, "pages": set()}
+            review[rid]["nodes"] += ir["nodes"]
+            review[rid]["pages"].add(r.url)
+    needs_review = sorted(
+        ({**v, "pages": len(v["pages"])} for v in review.values()),
+        key=lambda x: -x["nodes"])[:15]
+
     return {
         "pages_scanned": len(results),
         "pages_with_errors": sum(1 for r in results if r.error),
@@ -593,6 +636,7 @@ def summarize(results: list) -> dict:
         "by_impact": by_impact,
         "top_rules": sorted(by_rule.items(), key=lambda x: -x[1])[:15],
         "overlays_detected": sorted({o for r in results for o in r.overlays}),
+        "needs_review": needs_review,
     }
 
 
@@ -649,9 +693,32 @@ def write_html_report(results: list, summary: dict, out: Path,
         for rid, cnt in sorted(rule_totals.items(), key=lambda x: -x[1])
     )
 
+    # axe "incomplete" items: the engine could not decide pass/fail. These
+    # are real blind spots (color-contrast over images/gradients is the
+    # classic case) - surface them so the report doesn't overclaim coverage.
+    review_rows = "".join(
+        f"<tr><td><code>{esc(ir['rule_id'])}</code></td>"
+        f"<td>{esc(ir['impact'])}</td>"
+        f"<td>{esc(ir['description'])}</td>"
+        f"<td class=num>{ir['nodes']}</td>"
+        f"<td class=num>{ir['pages']}</td></tr>"
+        for ir in summary.get("needs_review", [])
+    )
+    review_section = (
+        f"<h2>Needs manual review</h2>"
+        f"<p class=meta>axe-core could not automatically determine pass/fail "
+        f"for these rules - they are <b>not counted</b> in the violation "
+        f"totals above but may contain real issues. A paid audit covers them "
+        f"with manual keyboard and screen-reader testing.</p>"
+        f"<table><tr><th>Rule</th><th>Impact</th><th>Description</th>"
+        f"<th>Instances</th><th>Pages</th></tr>{review_rows}</table>"
+        if review_rows else ""
+    )
+
     title_store = f" - {store_name}" if store_name else ""
     ref_qs = f"?client_reference_id={ref}" if ref else ""
     html_doc = f"""<!doctype html><html><head><meta charset=utf-8>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Accessibility scan{esc(title_store)}</title><style>
 body{{font-family:system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}}
@@ -702,6 +769,7 @@ overlays detected: {esc(', '.join(summary['overlays_detected']) or 'none')}</p>
 <table><tr><th>Rule</th><th>Total instances</th></tr>
 {totals_rows}
 </table>
+{review_section}
 <h2>Example elements (first 5 per rule)</h2>
 <table><tr><th>Impact</th><th>Rule</th><th>Description</th><th>Example element</th><th>Page</th></tr>
 {''.join(rows)}
@@ -740,6 +808,9 @@ def scan_store(browser, store: dict, out_dir: Path) -> dict:
         user_agent=DESKTOP_UA,
     )
     page = context.new_page()
+    # Bound every protocol call (evaluate, click, wait) so one pathological
+    # page cannot hang a whole batch run indefinitely.
+    page.set_default_timeout(30000)
     try:
         urls = build_url_list(store["url"], "auto", page)
         # Add a product so /cart reflects a real shopper session, not an
@@ -850,32 +921,45 @@ def batch_main(args):
     if skipped_resume:
         print(f"Resuming: {skipped_resume} already scanned, {len(todo)} to go")
 
-    with sync_playwright() as p:
-        launch_kwargs = {"headless": True}
-        if getattr(args, "proxy", None):
-            launch_kwargs["proxy"] = proxy_config(args.proxy)
-        browser = p.chromium.launch(**launch_kwargs)
-        try:
-            for i, store in enumerate(todo, 1):
-                url = store["url"] if store["url"].startswith("http") else "https://" + store["url"]
-                store["url"] = url
-                print(f"[{i}/{len(todo)}] {url} ...", flush=True)
-                try:
-                    results.append(scan_store(browser, store, out_dir))
-                except Exception as e:
-                    results.append({**store, "scan_error": ("TOTAL FAILURE: " + str(e))[:200]})
-                time.sleep(2)
-        finally:
-            browser.close()
-
     fields = ["url", "name", "email", "store", "pages", "pages_with_errors",
               "violations", "critical", "serious", "overlays",
               "report_html", "report_json", "scan_error", "partial_errors"]
-    with open(out_dir / "batch-summary.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
-        w.writeheader()
-        for r in sorted(results, key=lambda x: -(x.get("violations") or 0)):
-            w.writerow(r)
+
+    def write_summary():
+        # Always write whatever completed - a crashed/killed run must not
+        # lose hours of finished scans. Safe to call more than once.
+        try:
+            with open(out_dir / "batch-summary.csv", "w", newline="",
+                      encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+                w.writeheader()
+                for r in sorted(results, key=lambda x: -(x.get("violations") or 0)):
+                    w.writerow(r)
+        except Exception as e:
+            print(f"WARNING: could not write batch-summary.csv: {e}")
+
+    try:
+        with sync_playwright() as p:
+            launch_kwargs = {"headless": True}
+            if getattr(args, "proxy", None):
+                launch_kwargs["proxy"] = proxy_config(args.proxy)
+            browser = p.chromium.launch(**launch_kwargs)
+            try:
+                for i, store in enumerate(todo, 1):
+                    url = store["url"] if store["url"].startswith("http") else "https://" + store["url"]
+                    store["url"] = url
+                    print(f"[{i}/{len(todo)}] {url} ...", flush=True)
+                    try:
+                        results.append(scan_store(browser, store, out_dir))
+                    except Exception as e:
+                        results.append({**store, "scan_error": ("TOTAL FAILURE: " + str(e))[:200]})
+                    # Jittered pacing - a metronomic 2s interval is itself a
+                    # bot signature for Shopify's edge protection.
+                    time.sleep(random.uniform(1.5, 3.5))
+            finally:
+                browser.close()
+    finally:
+        write_summary()
 
     ok = [r for r in results if not r.get("scan_error")]
     print(f"\nDone: {len(ok)}/{len(results)} scanned, "

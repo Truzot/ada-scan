@@ -1,0 +1,466 @@
+to,store,subject,subject_alt,report_link,followup_subject,followup_body,body
+partnerships@byoma.com,Byoma,506 WCAG issues on byoma.com (even with UserWay),WCAG check on byoma.com cart flow,https://truzot.com/ada-report/byoma-com.html,Follow-up: Byoma WCAG scan,"Hi Byoma,
+
+Following up on the WCAG scan I ran on Byoma (506 issues flagged,
+report: https://truzot.com/ada-report/byoma-com.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Byoma,
+
+I ran a free WCAG 2.2 AA scan on Byoma - the same automated checks
+plaintiffs' lawyers run first. I noticed Byoma is running UserWay. It flagged 506 instances (2 critical, 504 serious), mostly 479 color-contrast failures; 10 nested interactive; 6 scrollable region focusable; 5 role img alt.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/byoma-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, unlabeled buttons, links, and form fields) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+care@bulletproof.com,Bulletproof,378 WCAG issues on bulletproof.com,WCAG check on bulletproof.com cart flow,https://truzot.com/ada-report/bulletproof-com.html,Follow-up: Bulletproof WCAG scan,"Hi Bulletproof,
+
+Following up on the WCAG scan I ran on Bulletproof (378 issues flagged,
+report: https://truzot.com/ada-report/bulletproof-com.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Bulletproof,
+
+I ran a free WCAG 2.2 AA scan on Bulletproof - the same automated checks
+plaintiffs' lawyers run first. It flagged 378 instances (0 critical, 378 serious), mostly 229 undersized tap targets; 147 color-contrast failures; 2 summary name.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/bulletproof-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+hello@medicube.us,Medicube,369 WCAG issues on medicube.us (even with AccessiBe),WCAG check on medicube.us cart flow,https://truzot.com/ada-report/medicube-us.html,Follow-up: Medicube WCAG scan,"Hi Medicube,
+
+Following up on the WCAG scan I ran on Medicube (369 issues flagged,
+report: https://truzot.com/ada-report/medicube-us.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Medicube,
+
+I ran a free WCAG 2.2 AA scan on Medicube - the same automated checks
+plaintiffs' lawyers run first. I noticed Medicube is running AccessiBe. It flagged 369 instances (60 critical, 309 serious), mostly 306 color-contrast failures; 54 unlabeled dropdowns; 5 form fields missing labels; 3 unlabeled links.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/medicube-us.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, unlabeled buttons, links, and form fields, missing image alt text) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+clientservices@frame-store.com,Frame,355 WCAG issues on frame-store.com,WCAG check on frame-store.com cart flow,https://truzot.com/ada-report/frame-store-com.html,Follow-up: Frame WCAG scan,"Hi Frame,
+
+Following up on the WCAG scan I ran on Frame (355 issues flagged,
+report: https://truzot.com/ada-report/frame-store-com.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Frame,
+
+I ran a free WCAG 2.2 AA scan on Frame - the same automated checks
+plaintiffs' lawyers run first. It flagged 355 instances (22 critical, 333 serious), mostly 227 unlabeled links; 45 undersized tap targets; 31 color-contrast failures; 30 focusable elements hidden from screen readers.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/frame-store-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, unlabeled buttons, links, and form fields, missing image alt text) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+contact@bornprimitive.com,Born Primitive,233 WCAG issues on bornprimitive.com,WCAG check on bornprimitive.com cart flow,https://truzot.com/ada-report/bornprimitive-com.html,Follow-up: Born Primitive WCAG scan,"Hi Born,
+
+Following up on the WCAG scan I ran on Born Primitive (233 issues flagged,
+report: https://truzot.com/ada-report/bornprimitive-com.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Born,
+
+I ran a free WCAG 2.2 AA scan on Born Primitive - the same automated checks
+plaintiffs' lawyers run first. It flagged 233 instances (2 critical, 231 serious), mostly 227 color-contrast failures; 4 scrollable region focusable; missing image alt text.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/bornprimitive-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, missing image alt text) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+press@firstday.com,First Day,208 WCAG issues on firstday.com,WCAG check on firstday.com cart flow,https://truzot.com/ada-report/firstday-com.html,Follow-up: First Day WCAG scan,"Hi First,
+
+Following up on the WCAG scan I ran on First Day (208 issues flagged,
+report: https://truzot.com/ada-report/firstday-com.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi First,
+
+I ran a free WCAG 2.2 AA scan on First Day - the same automated checks
+plaintiffs' lawyers run first. It flagged 208 instances (27 critical, 181 serious), mostly 74 color-contrast failures; 26 unlabeled links; 24 definition list; 20 missing image alt text.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/firstday-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, unlabeled buttons, links, and form fields, missing image alt text) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+press@wildone.com,Wild One,202 WCAG issues on wildone.com,WCAG check on wildone.com cart flow,https://truzot.com/ada-report/wildone-com.html,Follow-up: Wild One WCAG scan,"Hi Wild,
+
+Following up on the WCAG scan I ran on Wild One (202 issues flagged,
+report: https://truzot.com/ada-report/wildone-com.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Wild,
+
+I ran a free WCAG 2.2 AA scan on Wild One - the same automated checks
+plaintiffs' lawyers run first. It flagged 202 instances (1 critical, 201 serious), mostly 174 color-contrast failures; 12 nested interactive; 12 undersized tap targets; 3 unlabeled links.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/wildone-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, unlabeled buttons, links, and form fields) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+hello@madhappy.com,Madhappy,202 WCAG issues on madhappy.com (even with UserWay),WCAG check on madhappy.com cart flow,https://truzot.com/ada-report/madhappy-com.html,Follow-up: Madhappy WCAG scan,"Hi Madhappy,
+
+Following up on the WCAG scan I ran on Madhappy (202 issues flagged,
+report: https://truzot.com/ada-report/madhappy-com.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Madhappy,
+
+I ran a free WCAG 2.2 AA scan on Madhappy - the same automated checks
+plaintiffs' lawyers run first. I noticed Madhappy is running UserWay. It flagged 202 instances (15 critical, 187 serious), mostly 133 undersized tap targets; 40 color-contrast failures; 15 missing image alt text; 12 unlabeled links.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/madhappy-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, unlabeled buttons, links, and form fields, missing image alt text) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+shop@missoma.com,Missoma,181 WCAG issues on missoma.com,WCAG check on missoma.com cart flow,https://truzot.com/ada-report/missoma-com.html,Follow-up: Missoma WCAG scan,"Hi Missoma,
+
+Following up on the WCAG scan I ran on Missoma (181 issues flagged,
+report: https://truzot.com/ada-report/missoma-com.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Missoma,
+
+I ran a free WCAG 2.2 AA scan on Missoma - the same automated checks
+plaintiffs' lawyers run first. It flagged 181 instances (36 critical, 145 serious), mostly 73 unlabeled links; 40 undersized tap targets; 30 nested interactive; 12 missing image alt text.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/missoma-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (unlabeled buttons, links, and form fields, missing image alt text) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+support@organifi.com,Organifi,175 WCAG issues on organifi.com,WCAG check on organifi.com cart flow,https://truzot.com/ada-report/organifi-com.html,Follow-up: Organifi WCAG scan,"Hi Organifi,
+
+Following up on the WCAG scan I ran on Organifi (175 issues flagged,
+report: https://truzot.com/ada-report/organifi-com.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Organifi,
+
+I ran a free WCAG 2.2 AA scan on Organifi - the same automated checks
+plaintiffs' lawyers run first. It flagged 175 instances (12 critical, 163 serious), mostly 158 color-contrast failures; 9 missing image alt text; 2 aria required children; 2 aria prohibited attr.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/organifi-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, missing image alt text) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+hi@jenny-bird.com,Jenny Bird,149 WCAG issues on jenny-bird.com,WCAG check on jenny-bird.com cart flow,https://truzot.com/ada-report/jenny-bird-com.html,Follow-up: Jenny Bird WCAG scan,"Hi Jenny,
+
+Following up on the WCAG scan I ran on Jenny Bird (149 issues flagged,
+report: https://truzot.com/ada-report/jenny-bird-com.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Jenny,
+
+I ran a free WCAG 2.2 AA scan on Jenny Bird - the same automated checks
+plaintiffs' lawyers run first. It flagged 149 instances (28 critical, 121 serious), mostly 38 undersized tap targets; 32 focusable elements hidden from screen readers; 24 listitem; 19 unlabeled links.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/jenny-bird-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, unlabeled buttons, links, and form fields, missing image alt text) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+customerservice@loveshackfancy.com,LoveShackFancy,143 WCAG issues on loveshackfancy.com (even with AudioEye),WCAG check on loveshackfancy.com cart flow,https://truzot.com/ada-report/loveshackfancy-com.html,Follow-up: LoveShackFancy WCAG scan,"Hi LoveShackFancy,
+
+Following up on the WCAG scan I ran on LoveShackFancy (143 issues flagged,
+report: https://truzot.com/ada-report/loveshackfancy-com.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi LoveShackFancy,
+
+I ran a free WCAG 2.2 AA scan on LoveShackFancy - the same automated checks
+plaintiffs' lawyers run first. I noticed LoveShackFancy is running AudioEye. It flagged 143 instances (20 critical, 123 serious), mostly 101 scrollable region focusable; 22 color-contrast failures; 20 missing image alt text.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/loveshackfancy-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, missing image alt text) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+hello@schoolhouse.com,Schoolhouse,126 WCAG issues on schoolhouse.com,WCAG check on schoolhouse.com cart flow,https://truzot.com/ada-report/schoolhouse-com.html,Follow-up: Schoolhouse WCAG scan,"Hi Schoolhouse,
+
+Following up on the WCAG scan I ran on Schoolhouse (126 issues flagged,
+report: https://truzot.com/ada-report/schoolhouse-com.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Schoolhouse,
+
+I ran a free WCAG 2.2 AA scan on Schoolhouse - the same automated checks
+plaintiffs' lawyers run first. It flagged 126 instances (2 critical, 124 serious), mostly 113 color-contrast failures; 6 undersized tap targets; 4 listitem; missing image alt text.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/schoolhouse-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, missing image alt text) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+customerservice@olehenriksen.com,OLEHENRIKSEN,119 WCAG issues on olehenriksen.com,WCAG check on olehenriksen.com cart flow,https://truzot.com/ada-report/olehenriksen-com.html,Follow-up: OLEHENRIKSEN WCAG scan,"Hi OLEHENRIKSEN,
+
+Following up on the WCAG scan I ran on OLEHENRIKSEN (119 issues flagged,
+report: https://truzot.com/ada-report/olehenriksen-com.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi OLEHENRIKSEN,
+
+I ran a free WCAG 2.2 AA scan on OLEHENRIKSEN - the same automated checks
+plaintiffs' lawyers run first. It flagged 119 instances (60 critical, 59 serious), mostly 54 unlabeled buttons; 21 color-contrast failures; 18 undersized tap targets; 8 unlabeled links.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/olehenriksen-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (color-contrast failures, unlabeled buttons, links, and form fields) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+order@hostdefense.com,Host Defense,82 WCAG issues on hostdefense.com,WCAG check on hostdefense.com cart flow,https://truzot.com/ada-report/hostdefense-com.html,Follow-up: Host Defense WCAG scan,"Hi Host,
+
+Following up on the WCAG scan I ran on Host Defense (82 issues flagged,
+report: https://truzot.com/ada-report/hostdefense-com.html).
+
+Context worth knowing: federal ADA website lawsuits hit 3,117 filings in
+2025 (+27% YoY), and over 1,400 companies sued in 2025 already had an
+overlay widget installed. The FTC fined AccessiBe $1M in April 2025 over
+compliance claims. In March 2026, documented ongoing remediation supported
+a mootness dismissal in Jones v. Moscot.com (S.D.N.Y.) - it supports a
+defense, not a guarantee, but it's the playbook that works.
+
+If you want the fixes done on a duplicate preview theme (live store never
+touched), I can quote the top cart-flow items at a flat price.
+
+Milan Sharma | Truzot Accessibility | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Host,
+
+I ran a free WCAG 2.2 AA scan on Host Defense - the same automated checks
+plaintiffs' lawyers run first. It flagged 82 instances (1 critical, 81 serious), mostly 75 undersized tap targets; 6 unlabeled links.
+
+Your report (flagged elements, plain English, no signup): https://truzot.com/ada-report/hostdefense-com.html
+
+If it's useful: I fix the actual theme code - not an overlay - on a
+duplicate preview theme, so your live store is never touched. Happy to
+quote the top cart-flow fixes (unlabeled buttons, links, and form fields) at a flat price.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."

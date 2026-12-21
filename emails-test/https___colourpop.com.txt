@@ -1,0 +1,18 @@
+To: jane@colourpop.com
+Subject: 114 WCAG issues on colourpop.com
+
+Hi Jane,
+
+I ran an automated WCAG 2.2 AA scan on ColourPop's shopping pages
+(home, collection, cart, search, accessibility page) - no reason to worry, this is a free check I do for online
+stores, not a demand letter. It flagged 114 instances (29 critical, 85 serious), mostly 60 color-contrast failures; 15 invalid ARIA attributes; 13 unlabeled links; 12 unlabeled buttons.
+
+Full report with the flagged elements, no signup: https://truzot.com/ada-report/https-colourpop-com.html
+
+If it's useful: I fix the underlying theme code (not an overlay widget) on a
+duplicate preview theme, so your live store is never touched. I can quote the
+top cart-flow fixes (color-contrast failures, unlabeled buttons, links, and form fields) at a flat price - want me to?
+
+Milan Sharma | Truzot Accessibility | truzot.com/ada
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply "no" and I won't follow up.

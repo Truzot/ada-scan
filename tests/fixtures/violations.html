@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Violations fixture</title></head>
+<body>
+  <h1>Store</h1>
+  <!-- no alt text -> image-alt violation -->
+  <img src="pixel.png">
+  <!-- empty button -> button-name violation -->
+  <button><span aria-hidden="true">&nbsp;</span></button>
+  <!-- link with no accessible name -> link-name violation -->
+  <a href="/cart"><span style="display:none">x</span></a>
+</body>
+</html>

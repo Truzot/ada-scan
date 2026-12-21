@@ -1,0 +1,1144 @@
+{
+  "summary": {
+    "pages_scanned": 5,
+    "pages_with_errors": 0,
+    "total_violations": 103,
+    "by_impact": {
+      "critical": 22,
+      "serious": 81,
+      "moderate": 0,
+      "minor": 0
+    },
+    "top_rules": [
+      [
+        "aria-hidden-focus",
+        30
+      ],
+      [
+        "color-contrast",
+        30
+      ],
+      [
+        "aria-required-parent",
+        10
+      ],
+      [
+        "target-size",
+        10
+      ],
+      [
+        "image-alt",
+        9
+      ],
+      [
+        "aria-input-field-name",
+        6
+      ],
+      [
+        "list",
+        5
+      ],
+      [
+        "button-name",
+        3
+      ]
+    ],
+    "overlays_detected": []
+  },
+  "pages": [
+    {
+      "url": "https://www.gymshark.com/",
+      "violations": [
+        {
+          "page": "https://www.gymshark.com/",
+          "rule_id": "aria-hidden-focus",
+          "impact": "serious",
+          "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag412",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "div[data-index=\"-1\"]"
+              ],
+              "html": "<div data-index=\"-1\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                ".slick-active"
+              ],
+              "html": "<div data-index=\"1\" class=\"slick-slide\" tabindex=\"-1\" aria-hidden=\"true\" style=\"outline: none; width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"2\"]"
+              ],
+              "html": "<div data-index=\"2\" class=\"slick-slide\" tabindex=\"-1\" aria-hidden=\"true\" style=\"outline: none; width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"3\"]"
+              ],
+              "html": "<div data-index=\"3\" class=\"slick-slide\" tabindex=\"-1\" aria-hidden=\"true\" style=\"outline: none; width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"4\"]"
+              ],
+              "html": "<div data-index=\"4\" class=\"slick-slide\" tabindex=\"-1\" aria-hidden=\"true\" style=\"outline: none; width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"5\"]"
+              ],
+              "html": "<div data-index=\"5\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"6\"]"
+              ],
+              "html": "<div data-index=\"6\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"7\"]"
+              ],
+              "html": "<div data-index=\"7\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"8\"]"
+              ],
+              "html": "<div data-index=\"8\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"9\"]"
+              ],
+              "html": "<div data-index=\"9\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            }
+          ]
+        },
+        {
+          "page": "https://www.gymshark.com/",
+          "rule_id": "aria-input-field-name",
+          "impact": "serious",
+          "description": "Ensure every ARIA input field has an accessible name",
+          "wcag": [
+            "cat.aria",
+            "wcag2a",
+            "wcag412",
+            "TTv5",
+            "TT5.c",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#dropdown-\\:r0\\:"
+              ],
+              "html": "<div id=\"dropdown-:r0:\" data-testid=\"footer-storeSelector-select\" class=\"dropdown_select__gtDIt store-selector_select__lTgwi store-selector_select--footer__PulPy\" role=\"combobox\" aria-labelledby=\"drop",
+              "failureSummary": "Fix any of the following:\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            },
+            {
+              "target": [
+                "#dropdown-\\:r1\\:"
+              ],
+              "html": "<div id=\"dropdown-:r1:\" data-testid=\"footer-languageSelector-select\" class=\"dropdown_select__gtDIt language-selector_select___G1gq language-selector_select--footer___oxj6\" role=\"combobox\" aria-labelle",
+              "failureSummary": "Fix any of the following:\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        {
+          "page": "https://www.gymshark.com/",
+          "rule_id": "aria-required-parent",
+          "impact": "critical",
+          "description": "Ensure elements with an ARIA role that require parent roles are contained by them",
+          "wcag": [
+            "cat.aria",
+            "wcag2a",
+            "wcag131",
+            "EN-301-549",
+            "EN-9.1.3.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 1 of 10\"][data-is-active=\"true\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]"
+              ],
+              "html": "<article class=\"product-card_product-card__1T7k9\" data-testid=\"plp-productCard-6806726410442-select\" aria-label=\"product\" role=\"listitem\">",
+              "failureSummary": "Fix any of the following:\n  Required ARIA parent role not present: list"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 2 of 10\"][data-is-active=\"false\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]"
+              ],
+              "html": "<article class=\"product-card_product-card__1T7k9\" data-testid=\"plp-productCard-6806975348938-select\" aria-label=\"product\" role=\"listitem\">",
+              "failureSummary": "Fix any of the following:\n  Required ARIA parent role not present: list"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 3 of 10\"][data-is-active=\"false\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]"
+              ],
+              "html": "<article class=\"product-card_product-card__1T7k9\" data-testid=\"plp-productCard-6806477996234-select\" aria-label=\"product\" role=\"listitem\">",
+              "failureSummary": "Fix any of the following:\n  Required ARIA parent role not present: list"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 4 of 10\"][data-is-active=\"false\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]"
+              ],
+              "html": "<article class=\"product-card_product-card__1T7k9\" data-testid=\"plp-productCard-6806489661642-select\" aria-label=\"product\" role=\"listitem\">",
+              "failureSummary": "Fix any of the following:\n  Required ARIA parent role not present: list"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 5 of 10\"][data-is-active=\"false\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]"
+              ],
+              "html": "<article class=\"product-card_product-card__1T7k9\" data-testid=\"plp-productCard-6806479601866-select\" aria-label=\"product\" role=\"listitem\">",
+              "failureSummary": "Fix any of the following:\n  Required ARIA parent role not present: list"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 6 of 10\"][data-is-active=\"false\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]"
+              ],
+              "html": "<article class=\"product-card_product-card__1T7k9\" data-testid=\"plp-productCard-6806477209802-select\" aria-label=\"product\" role=\"listitem\">",
+              "failureSummary": "Fix any of the following:\n  Required ARIA parent role not present: list"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 7 of 10\"][data-is-active=\"false\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]"
+              ],
+              "html": "<article class=\"product-card_product-card__1T7k9\" data-testid=\"plp-productCard-6806486319306-select\" aria-label=\"product\" role=\"listitem\">",
+              "failureSummary": "Fix any of the following:\n  Required ARIA parent role not present: list"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 8 of 10\"][data-is-active=\"false\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]"
+              ],
+              "html": "<article class=\"product-card_product-card__1T7k9\" data-testid=\"plp-productCard-6806974988490-select\" aria-label=\"product\" role=\"listitem\">",
+              "failureSummary": "Fix any of the following:\n  Required ARIA parent role not present: list"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 9 of 10\"][data-is-active=\"false\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]"
+              ],
+              "html": "<article class=\"product-card_product-card__1T7k9\" data-testid=\"plp-productCard-6806975283402-select\" aria-label=\"product\" role=\"listitem\">",
+              "failureSummary": "Fix any of the following:\n  Required ARIA parent role not present: list"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 10 of 10\"][data-is-active=\"false\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]"
+              ],
+              "html": "<article class=\"product-card_product-card__1T7k9\" data-testid=\"plp-productCard-6806975152330-select\" aria-label=\"product\" role=\"listitem\">",
+              "failureSummary": "Fix any of the following:\n  Required ARIA parent role not present: list"
+            }
+          ]
+        },
+        {
+          "page": "https://www.gymshark.com/",
+          "rule_id": "button-name",
+          "impact": "critical",
+          "description": "Ensure buttons have discernible text",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag412",
+            "section508",
+            "section508.22.a",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".geolocation-region-selector_close__XRF6A"
+              ],
+              "html": "<button class=\"geolocation-region-selector_close__XRF6A\" data-testid=\"storeSelector-close-select\"><i class=\"icon-close\"></i></button>",
+              "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  "
+            }
+          ]
+        },
+        {
+          "page": "https://www.gymshark.com/",
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "wcag": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_header__bBIgq.undefined > div:nth-child(1) > a[data-testid=\"carousel-link\"]"
+              ],
+              "html": "<a data-testid=\"carousel-link\" href=\"https://www.gymshark.com/collections/subject-6\">view all</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 1 of 10\"][data-is-active=\"true\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"] > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-fit__Pe02x > .product-card_product-fit-text__PQ7CJ"
+              ],
+              "html": "<span class=\"product-card_product-fit-text__PQ7CJ\">muscle fit</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 1 of 10\"][data-is-active=\"true\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"] > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-colour__8R7vq"
+              ],
+              "html": "<p class=\"product-card_product-colour__8R7vq\" data-testid=\"plp-productColour-6806726410442-read\">White/Mist Grey/Light Grey</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 2 of 10\"][data-is-active=\"false\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"] > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-colour__8R7vq"
+              ],
+              "html": "<p class=\"product-card_product-colour__8R7vq\" data-testid=\"plp-productColour-6806975348938-read\">White/Mist Grey/Light Grey</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "li[aria-label=\"Slide 3 of 10\"][data-is-active=\"false\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"] > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-fit__Pe02x > .product-card_product-fit-text__PQ7CJ"
+              ],
+              "html": "<span class=\"product-card_product-fit-text__PQ7CJ\">muscle fit</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 3 of 10\"][data-is-active=\"false\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"] > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-colour__8R7vq"
+              ],
+              "html": "<p class=\"product-card_product-colour__8R7vq\" data-testid=\"plp-productColour-6806477996234-read\">Black/Active Green</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "li[aria-label=\"Slide 4 of 10\"][data-is-active=\"false\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"] > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-fit__Pe02x > .product-card_product-fit-text__PQ7CJ"
+              ],
+              "html": "<span class=\"product-card_product-fit-text__PQ7CJ\">muscle fit</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 4 of 10\"][data-is-active=\"false\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"] > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-colour__8R7vq"
+              ],
+              "html": "<p class=\"product-card_product-colour__8R7vq\" data-testid=\"plp-productColour-6806489661642-read\">Dark Grey/Zesty Red</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 5 of 10\"][data-is-active=\"false\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"] > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-fit__Pe02x > .product-card_product-fit-text__PQ7CJ"
+              ],
+              "html": "<span class=\"product-card_product-fit-text__PQ7CJ\">muscle fit</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"] > li[aria-label=\"Slide 5 of 10\"][data-is-active=\"false\"][role=\"group\"] > .product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"] > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-colour__8R7vq"
+              ],
+              "html": "<p class=\"product-card_product-colour__8R7vq\" data-testid=\"plp-productColour-6806479601866-read\">Black/Active Green</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "page": "https://www.gymshark.com/",
+          "rule_id": "image-alt",
+          "impact": "critical",
+          "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+          "wcag": [
+            "cat.text-alternatives",
+            "wcag2a",
+            "wcag111",
+            "section508",
+            "section508.22.a",
+            "TTv5",
+            "TT7.a",
+            "TT7.b",
+            "EN-301-549",
+            "EN-9.1.1.1",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".button_button--white__RxQb0 > img[loading=\"lazy\"]"
+              ],
+              "html": "<img src=\"/_next/static/media/row.dcf5b72d.svg\" loading=\"lazy\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics "
+            },
+            {
+              "target": [
+                ".button_button--secondary___0oSB > img[loading=\"lazy\"]"
+              ],
+              "html": "<img src=\"/_next/static/media/us.bc5e2f3b.svg\" loading=\"lazy\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics "
+            },
+            {
+              "target": [
+                "#dropdown-\\:r0\\: > span > .store-selector_default-option--footer__RjLph.store-selector_option___JsM_ > img[loading=\"lazy\"]"
+              ],
+              "html": "<img src=\"/_next/static/media/us.bc5e2f3b.svg\" loading=\"lazy\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics "
+            }
+          ]
+        },
+        {
+          "page": "https://www.gymshark.com/",
+          "rule_id": "list",
+          "impact": "serious",
+          "description": "Ensure that lists are structured correctly",
+          "wcag": [
+            "cat.structure",
+            "wcag2a",
+            "wcag131",
+            "EN-301-549",
+            "EN-9.1.3.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(2) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"]"
+              ],
+              "html": "<ul class=\"carousel_carousel__mgqi_\" data-children-to-show=\"5\" style=\"--childrenToShow:5\">",
+              "failureSummary": "Fix all of the following:\n  List element has direct children that are not allowed: [role=group]"
+            },
+            {
+              "target": [
+                "section[data-testid=\"productDisplay-component\"]:nth-child(3) > .product-carousel-block_section__5fbVd[data-testid=\"home product-display-carousel\"] > .product-carousel_product-wrapper__IH_6k > div > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"5\"]"
+              ],
+              "html": "<ul class=\"carousel_carousel__mgqi_\" data-children-to-show=\"5\" style=\"--childrenToShow:5\">",
+              "failureSummary": "Fix all of the following:\n  List element has direct children that are not allowed: [role=group]"
+            },
+            {
+              "target": [
+                "#\\35 m2mD5UHtgGCaH8IQjfNuD-tabpanel-0 > .content-carousel_hidden-on-mobile__fvVaK > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"4\"]"
+              ],
+              "html": "<ul class=\"carousel_carousel__mgqi_\" data-children-to-show=\"4\" style=\"--childrenToShow:4\">",
+              "failureSummary": "Fix all of the following:\n  List element has direct children that are not allowed: [role=group]"
+            },
+            {
+              "target": [
+                "#\\37 KEKIJSKdCnsrqXusWI65z-tabpanel-0 > .content-carousel_hidden-on-mobile__fvVaK > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"4\"]"
+              ],
+              "html": "<ul class=\"carousel_carousel__mgqi_\" data-children-to-show=\"4\" style=\"--childrenToShow:4\">",
+              "failureSummary": "Fix all of the following:\n  List element has direct children that are not allowed: [role=group]"
+            },
+            {
+              "target": [
+                "#\\35 HoB0fkgSFhP0KRMKktzu5-tabpanel-0 > .content-carousel_hidden-on-mobile__fvVaK > .carousel_section__aQkWM[data-carousel-container=\"true\"] > .carousel_carousel__mgqi_[data-children-to-show=\"4\"]"
+              ],
+              "html": "<ul class=\"carousel_carousel__mgqi_\" data-children-to-show=\"4\" style=\"--childrenToShow:4\">",
+              "failureSummary": "Fix all of the following:\n  List element has direct children that are not allowed: [role=group]"
+            }
+          ]
+        },
+        {
+          "page": "https://www.gymshark.com/",
+          "rule_id": "target-size",
+          "impact": "serious",
+          "description": "Ensure touch targets have sufficient size and space",
+          "wcag": [
+            "cat.sensory-and-visual-cues",
+            "wcag22aa",
+            "wcag258"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".seo-block_section__nzPbn > ul > li:nth-child(1) > ul > li:nth-child(1) > a"
+              ],
+              "html": "<a href=\"https://www.gymshark.com/collections/leggings/womens\">Gym Leggings</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (303.5px by 19.6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".seo-block_section__nzPbn > ul > li:nth-child(1) > ul > li:nth-child(2) > a"
+              ],
+              "html": "<a href=\"https://www.gymshark.com/collections/leggings-with-pockets/womens\">Leggings With Pockets</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (303.5px by 19.6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".seo-block_section__nzPbn > ul > li:nth-child(1) > ul > li:nth-child(3) > a"
+              ],
+              "html": "<a href=\"https://www.gymshark.com/collections/high-waisted-leggings/womens\">High Waisted Leggings</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (303.5px by 19.6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".seo-block_section__nzPbn > ul > li:nth-child(1) > ul > li:nth-child(4) > a"
+              ],
+              "html": "<a href=\"https://www.gymshark.com/collections/ruched-bum/womens\">Scrunch Bum Leggings</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (303.5px by 19.6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".seo-block_section__nzPbn > ul > li:nth-child(1) > ul > li:nth-child(5) > a"
+              ],
+              "html": "<a href=\"https://www.gymshark.com/collections/black-leggings/womens\">Black Leggings</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (303.5px by 19.6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".seo-block_section__nzPbn > ul > li:nth-child(1) > ul > li:nth-child(6) > a"
+              ],
+              "html": "<a href=\"https://www.gymshark.com/collections/flared-leggings/womens\">Flared Leggings</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (303.5px by 19.6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".seo-block_section__nzPbn > ul > li:nth-child(1) > ul > li:nth-child(7) > a"
+              ],
+              "html": "<a href=\"https://www.gymshark.com/collections/seamless-leggings/womens\">Seamless Leggings</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (303.5px by 19.6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".seo-block_section__nzPbn > ul > li:nth-child(1) > ul > li:nth-child(8) > a"
+              ],
+              "html": "<a href=\"https://www.gymshark.com/collections/petite-leggings/womens\">Petite Gym Leggings</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (303.5px by 19.6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".seo-block_section__nzPbn > ul > li:nth-child(2) > ul > li:nth-child(1) > a"
+              ],
+              "html": "<a href=\"https://www.gymshark.com/pages/shop-women\">Women's Gym Wear</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (303.5px by 19.6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.2px instead of at least 24px."
+            },
+            {
+              "target": [
+                ".seo-block_section__nzPbn > ul > li:nth-child(2) > ul > li:nth-child(2) > a"
+              ],
+              "html": "<a href=\"https://www.gymshark.com/collections/shorts/womens\">Womens Gym Shorts</a>",
+              "failureSummary": "Fix any of the following:\n  Target has insufficient size (303.5px by 19.6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.2px instead of at least 24px."
+            }
+          ]
+        }
+      ],
+      "passes": 29,
+      "incomplete": 3,
+      "inapplicable": 32,
+      "error": null,
+      "overlays": []
+    },
+    {
+      "url": "https://www.gymshark.com/collections/all",
+      "violations": [],
+      "passes": 19,
+      "incomplete": 1,
+      "inapplicable": 43,
+      "error": null,
+      "overlays": []
+    },
+    {
+      "url": "https://www.gymshark.com/cart",
+      "violations": [
+        {
+          "page": "https://www.gymshark.com/cart",
+          "rule_id": "aria-hidden-focus",
+          "impact": "serious",
+          "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag412",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "div[data-index=\"-1\"]"
+              ],
+              "html": "<div data-index=\"-1\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"1\"]"
+              ],
+              "html": "<div data-index=\"1\" class=\"slick-slide\" tabindex=\"-1\" aria-hidden=\"true\" style=\"outline: none; width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"2\"]"
+              ],
+              "html": "<div data-index=\"2\" class=\"slick-slide\" tabindex=\"-1\" aria-hidden=\"true\" style=\"outline: none; width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"3\"]"
+              ],
+              "html": "<div data-index=\"3\" class=\"slick-slide\" tabindex=\"-1\" aria-hidden=\"true\" style=\"outline: none; width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"4\"]"
+              ],
+              "html": "<div data-index=\"4\" class=\"slick-slide\" tabindex=\"-1\" aria-hidden=\"true\" style=\"outline: none; width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"5\"]"
+              ],
+              "html": "<div data-index=\"5\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"6\"]"
+              ],
+              "html": "<div data-index=\"6\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"7\"]"
+              ],
+              "html": "<div data-index=\"7\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"8\"]"
+              ],
+              "html": "<div data-index=\"8\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"9\"]"
+              ],
+              "html": "<div data-index=\"9\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            }
+          ]
+        },
+        {
+          "page": "https://www.gymshark.com/cart",
+          "rule_id": "aria-input-field-name",
+          "impact": "serious",
+          "description": "Ensure every ARIA input field has an accessible name",
+          "wcag": [
+            "cat.aria",
+            "wcag2a",
+            "wcag412",
+            "TTv5",
+            "TT5.c",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#dropdown-\\:r0\\:"
+              ],
+              "html": "<div id=\"dropdown-:r0:\" data-testid=\"footer-storeSelector-select\" class=\"dropdown_select__gtDIt store-selector_select__lTgwi store-selector_select--footer__PulPy\" role=\"combobox\" aria-labelledby=\"drop",
+              "failureSummary": "Fix any of the following:\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            },
+            {
+              "target": [
+                "#dropdown-\\:r1\\:"
+              ],
+              "html": "<div id=\"dropdown-:r1:\" data-testid=\"footer-languageSelector-select\" class=\"dropdown_select__gtDIt language-selector_select___G1gq language-selector_select--footer___oxj6\" role=\"combobox\" aria-labelle",
+              "failureSummary": "Fix any of the following:\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        {
+          "page": "https://www.gymshark.com/cart",
+          "rule_id": "button-name",
+          "impact": "critical",
+          "description": "Ensure buttons have discernible text",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag412",
+            "section508",
+            "section508.22.a",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".geolocation-region-selector_close__XRF6A"
+              ],
+              "html": "<button class=\"geolocation-region-selector_close__XRF6A\" data-testid=\"storeSelector-close-select\"><i class=\"icon-close\"></i></button>",
+              "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  "
+            }
+          ]
+        },
+        {
+          "page": "https://www.gymshark.com/cart",
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "wcag": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".empty-view_subtitle__jHOzT"
+              ],
+              "html": "<p class=\"empty-view_subtitle__jHOzT\">There are no products in your bag</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.53 (foreground color: #9fa3a8, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "div[data-variant=\"accordion\"]:nth-child(1) > .navigation_link-block__9KIPi[aria-labelledby=\"heading-help\"] > .navigation_link__fD9xJ[target=\"_self\"]:nth-child(1)"
+              ],
+              "html": "<a class=\"navigation_link__fD9xJ\" data-testid=\"footer-navigationPanelLink-read\" href=\"https://support.gymshark.com/en-US\" target=\"_self\">FAQ</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "div[data-variant=\"accordion\"]:nth-child(1) > .navigation_link-block__9KIPi[aria-labelledby=\"heading-help\"] > .navigation_link__fD9xJ[href$=\"track.gymshark.com/\"][target=\"_self\"]"
+              ],
+              "html": "<a class=\"navigation_link__fD9xJ\" data-testid=\"footer-navigationPanelLink-read\" href=\"https://track.gymshark.com/\" target=\"_self\">Track Your Order</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "div[data-variant=\"accordion\"]:nth-child(1) > .navigation_link-block__9KIPi[aria-labelledby=\"heading-help\"] > .navigation_link__fD9xJ[target=\"_self\"]:nth-child(3)"
+              ],
+              "html": "<a class=\"navigation_link__fD9xJ\" data-testid=\"footer-navigationPanelLink-read\" href=\"https://support.gymshark.com/en-US/article/delivery-information\" target=\"_self\">Delivery Information</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "div[data-variant=\"accordion\"]:nth-child(1) > .navigation_link-block__9KIPi[aria-labelledby=\"heading-help\"] > .navigation_link__fD9xJ[target=\"_self\"]:nth-child(4)"
+              ],
+              "html": "<a class=\"navigation_link__fD9xJ\" data-testid=\"footer-navigationPanelLink-read\" href=\"https://support.gymshark.com/en-US/article/returns-policy\" target=\"_self\">Returns Policy</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "div[data-variant=\"accordion\"]:nth-child(1) > .navigation_link-block__9KIPi[aria-labelledby=\"heading-help\"] > .navigation_link__fD9xJ[target=\"_self\"]:nth-child(5)"
+              ],
+              "html": "<a class=\"navigation_link__fD9xJ\" data-testid=\"footer-navigationPanelLink-read\" href=\"https://us-gymshark.loopreturns.com/#/\" target=\"_self\">Make A Return </a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "div[data-variant=\"accordion\"]:nth-child(1) > .navigation_link-block__9KIPi[aria-labelledby=\"heading-help\"] > .navigation_link__fD9xJ[target=\"_self\"]:nth-child(6)"
+              ],
+              "html": "<a class=\"navigation_link__fD9xJ\" data-testid=\"footer-navigationPanelLink-read\" href=\"https://support.gymshark.com/en-US/category/orders-and-delivery\" target=\"_self\">Orders</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "div[data-variant=\"accordion\"]:nth-child(1) > .navigation_link-block__9KIPi[aria-labelledby=\"heading-help\"] > .navigation_link__fD9xJ[target=\"_self\"]:nth-child(7)"
+              ],
+              "html": "<a class=\"navigation_link__fD9xJ\" data-testid=\"footer-navigationPanelLink-read\" href=\"https://www.gymshark.com/pages/submit-a-fake\" target=\"_self\">Submit a Fake</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "div[data-variant=\"accordion\"]:nth-child(1) > .navigation_link-block__9KIPi[aria-labelledby=\"heading-help\"] > .navigation_link__fD9xJ[href$=\"reviews-policy\"][target=\"_self\"]"
+              ],
+              "html": "<a class=\"navigation_link__fD9xJ\" data-testid=\"footer-navigationPanelLink-read\" href=\"/pages/reviews-policy\" target=\"_self\">Reviews Policy</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "div[data-variant=\"accordion\"]:nth-child(2) > .navigation_link-block__9KIPi[aria-labelledby=\"heading-my-account\"] > .navigation_link__fD9xJ[href$=\"login\"][target=\"_self\"]"
+              ],
+              "html": "<a class=\"navigation_link__fD9xJ\" data-testid=\"footer-navigationPanelLink-read\" href=\"/account/login\" target=\"_self\">Login</a>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "page": "https://www.gymshark.com/cart",
+          "rule_id": "image-alt",
+          "impact": "critical",
+          "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+          "wcag": [
+            "cat.text-alternatives",
+            "wcag2a",
+            "wcag111",
+            "section508",
+            "section508.22.a",
+            "TTv5",
+            "TT7.a",
+            "TT7.b",
+            "EN-301-549",
+            "EN-9.1.1.1",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".button_button--white__RxQb0 > img[loading=\"lazy\"]"
+              ],
+              "html": "<img src=\"/_next/static/media/row.dcf5b72d.svg\" loading=\"lazy\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics "
+            },
+            {
+              "target": [
+                ".button_button--secondary___0oSB > img[loading=\"lazy\"]"
+              ],
+              "html": "<img src=\"/_next/static/media/us.bc5e2f3b.svg\" loading=\"lazy\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics "
+            },
+            {
+              "target": [
+                "#dropdown-\\:r0\\: > span > .store-selector_default-option--footer__RjLph.store-selector_option___JsM_ > img[loading=\"lazy\"]"
+              ],
+              "html": "<img src=\"/_next/static/media/us.bc5e2f3b.svg\" loading=\"lazy\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics "
+            }
+          ]
+        }
+      ],
+      "passes": 25,
+      "incomplete": 3,
+      "inapplicable": 36,
+      "error": null,
+      "overlays": []
+    },
+    {
+      "url": "https://www.gymshark.com/search?q=a",
+      "violations": [
+        {
+          "page": "https://www.gymshark.com/search?q=a",
+          "rule_id": "aria-hidden-focus",
+          "impact": "serious",
+          "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag412",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "div[data-index=\"-1\"]"
+              ],
+              "html": "<div data-index=\"-1\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"1\"]"
+              ],
+              "html": "<div data-index=\"1\" class=\"slick-slide\" tabindex=\"-1\" aria-hidden=\"true\" style=\"outline: none; width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"2\"]"
+              ],
+              "html": "<div data-index=\"2\" class=\"slick-slide\" tabindex=\"-1\" aria-hidden=\"true\" style=\"outline: none; width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"3\"]"
+              ],
+              "html": "<div data-index=\"3\" class=\"slick-slide\" tabindex=\"-1\" aria-hidden=\"true\" style=\"outline: none; width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"4\"]"
+              ],
+              "html": "<div data-index=\"4\" class=\"slick-slide\" tabindex=\"-1\" aria-hidden=\"true\" style=\"outline: none; width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"5\"]"
+              ],
+              "html": "<div data-index=\"5\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"6\"]"
+              ],
+              "html": "<div data-index=\"6\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"7\"]"
+              ],
+              "html": "<div data-index=\"7\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"8\"]"
+              ],
+              "html": "<div data-index=\"8\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            },
+            {
+              "target": [
+                "div[data-index=\"9\"]"
+              ],
+              "html": "<div data-index=\"9\" tabindex=\"-1\" class=\"slick-slide slick-cloned\" aria-hidden=\"true\" style=\"width: 820px;\">",
+              "failureSummary": "Fix all of the following:\n  Focusable content should have tabindex=\"-1\" or be removed from the DOM"
+            }
+          ]
+        },
+        {
+          "page": "https://www.gymshark.com/search?q=a",
+          "rule_id": "aria-input-field-name",
+          "impact": "serious",
+          "description": "Ensure every ARIA input field has an accessible name",
+          "wcag": [
+            "cat.aria",
+            "wcag2a",
+            "wcag412",
+            "TTv5",
+            "TT5.c",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#dropdown-\\:r0\\:"
+              ],
+              "html": "<div id=\"dropdown-:r0:\" data-testid=\"footer-storeSelector-select\" class=\"dropdown_select__gtDIt store-selector_select__lTgwi store-selector_select--footer__PulPy\" role=\"combobox\" aria-labelledby=\"drop",
+              "failureSummary": "Fix any of the following:\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            },
+            {
+              "target": [
+                "#dropdown-\\:r1\\:"
+              ],
+              "html": "<div id=\"dropdown-:r1:\" data-testid=\"footer-languageSelector-select\" class=\"dropdown_select__gtDIt language-selector_select___G1gq language-selector_select--footer___oxj6\" role=\"combobox\" aria-labelle",
+              "failureSummary": "Fix any of the following:\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        {
+          "page": "https://www.gymshark.com/search?q=a",
+          "rule_id": "button-name",
+          "impact": "critical",
+          "description": "Ensure buttons have discernible text",
+          "wcag": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag412",
+            "section508",
+            "section508.22.a",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".geolocation-region-selector_close__XRF6A"
+              ],
+              "html": "<button class=\"geolocation-region-selector_close__XRF6A\" data-testid=\"storeSelector-close-select\"><i class=\"icon-close\"></i></button>",
+              "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  "
+            }
+          ]
+        },
+        {
+          "page": "https://www.gymshark.com/search?q=a",
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "wcag": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".search-results-glow-up_subheading__9jGKN"
+              ],
+              "html": "<span class=\"search-results-glow-up_subheading__9jGKN\">Search results for</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".search-results-glow-up_count__pA9HF"
+              ],
+              "html": "<span class=\"search-results-glow-up_count__pA9HF\" data-testid=\"plp-productCount-read\">2898 Products</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]:nth-child(1) > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-colour__8R7vq"
+              ],
+              "html": "<p class=\"product-card_product-colour__8R7vq\" data-testid=\"plp-productColour-6806297247946-read\">Black</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]:nth-child(2) > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-fit__Pe02x > .product-card_product-fit-text__PQ7CJ"
+              ],
+              "html": "<span class=\"product-card_product-fit-text__PQ7CJ\">regular</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]:nth-child(2) > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-colour__8R7vq"
+              ],
+              "html": "<p class=\"product-card_product-colour__8R7vq\" data-testid=\"plp-productColour-6806288531658-read\">Black</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]:nth-child(3) > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-fit__Pe02x > .product-card_product-fit-text__PQ7CJ"
+              ],
+              "html": "<span class=\"product-card_product-fit-text__PQ7CJ\">oversized fit</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]:nth-child(3) > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-colour__8R7vq"
+              ],
+              "html": "<p class=\"product-card_product-colour__8R7vq\" data-testid=\"plp-productColour-6805481717962-read\">Light Grey Marl</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]:nth-child(4) > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-fit__Pe02x > .product-card_product-fit-text__PQ7CJ"
+              ],
+              "html": "<span class=\"product-card_product-fit-text__PQ7CJ\">regular</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]:nth-child(4) > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-colour__8R7vq"
+              ],
+              "html": "<p class=\"product-card_product-colour__8R7vq\" data-testid=\"plp-productColour-6805281210570-read\">Black</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".product-card_product-card__1T7k9[aria-label=\"product\"][role=\"listitem\"]:nth-child(5) > .product-card_card-wrapper__eXXBl[role=\"group\"] > .product-card_details-wrap__LCmCj > .product-card_product-information__U467p > .product-card_meta-container__7tTL1 > .product-card_product-fit__Pe02x > .product-card_product-fit-text__PQ7CJ"
+              ],
+              "html": "<span class=\"product-card_product-fit-text__PQ7CJ\">slim fit</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.32 (foreground color: #767a7f, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "page": "https://www.gymshark.com/search?q=a",
+          "rule_id": "image-alt",
+          "impact": "critical",
+          "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+          "wcag": [
+            "cat.text-alternatives",
+            "wcag2a",
+            "wcag111",
+            "section508",
+            "section508.22.a",
+            "TTv5",
+            "TT7.a",
+            "TT7.b",
+            "EN-301-549",
+            "EN-9.1.1.1",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".button_button--white__RxQb0 > img[loading=\"lazy\"]"
+              ],
+              "html": "<img src=\"/_next/static/media/row.dcf5b72d.svg\" loading=\"lazy\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics "
+            },
+            {
+              "target": [
+                ".button_button--secondary___0oSB > img[loading=\"lazy\"]"
+              ],
+              "html": "<img src=\"/_next/static/media/us.bc5e2f3b.svg\" loading=\"lazy\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics "
+            },
+            {
+              "target": [
+                "#dropdown-\\:r0\\: > span > .store-selector_default-option--footer__RjLph.store-selector_option___JsM_ > img[loading=\"lazy\"]"
+              ],
+              "html": "<img src=\"/_next/static/media/us.bc5e2f3b.svg\" loading=\"lazy\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics "
+            }
+          ]
+        }
+      ],
+      "passes": 29,
+      "incomplete": 3,
+      "inapplicable": 32,
+      "error": null,
+      "overlays": []
+    },
+    {
+      "url": "https://www.gymshark.com/pages/accessibility",
+      "violations": [],
+      "passes": 19,
+      "incomplete": 1,
+      "inapplicable": 43,
+      "error": null,
+      "overlays": []
+    }
+  ]
+}

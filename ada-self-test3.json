@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "pages_scanned": 1,
+    "pages_with_errors": 0,
+    "total_violations": 0,
+    "by_impact": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+    },
+    "top_rules": [],
+    "overlays_detected": []
+  },
+  "meta": {
+    "scanned_at_utc": "2026-12-18T14:54:03.624988+00:00",
+    "scanner": "truzot-ada-scan 1.0.0",
+    "axe_version": "4.10.2",
+    "standard": "WCAG 2.2 AA (automated subset)",
+    "viewport": "1366x900",
+    "locale": "en-US",
+    "coverage_note": "Automated checks cover roughly 30-50% of WCAG criteria; manual audit required for full coverage."
+  },
+  "pages": [
+    {
+      "url": "https://www.truzot.com/ada/",
+      "violations": [],
+      "passes": 31,
+      "incomplete": 3,
+      "inapplicable": 30,
+      "error": null,
+      "overlays": []
+    }
+  ]
+}

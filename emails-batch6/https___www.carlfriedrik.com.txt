@@ -1,0 +1,26 @@
+To: press@carlfriedrik.com
+Subject: 48 WCAG issues on carlfriedrik.com
+
+Hi Carl,
+
+I ran the same WCAG 2.2 AA scan plaintiffs' lawyers run first on Carl Friedrik
+(home, collection, cart, search, product). It flagged 48 issues - 7 critical,
+41 serious: 22 color-contrast failures; 13 scrollable region focusable; 5 unlabeled links; 5 unlabeled dropdowns.
+
+
+Report - flagged elements, plain English, no signup: https://truzot.com/ada-report/carlfriedrik-com.html
+
+If you want it handled: the audit is $497 flat (credited 100% if you
+continue), and the report ends with a one-click fix button. I remediate
+the actual theme code on a duplicate preview theme - live store never
+touched - and you get a dated conformance log, the documented
+remediation record that carried a mootness dismissal in Jones v.
+Moscot.com this year.
+
+For scale: one ADA demand letter costs $15-25k to defend. The audit is
+~3% of that, and if it finds nothing actionable the refund is in
+writing.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply "no" and I won't follow up.

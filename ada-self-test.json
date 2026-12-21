@@ -1,0 +1,124 @@
+{
+  "summary": {
+    "pages_scanned": 1,
+    "pages_with_errors": 0,
+    "total_violations": 6,
+    "by_impact": {
+      "critical": 0,
+      "serious": 6,
+      "moderate": 0,
+      "minor": 0
+    },
+    "top_rules": [
+      [
+        "color-contrast",
+        5
+      ],
+      [
+        "link-in-text-block",
+        1
+      ]
+    ],
+    "overlays_detected": []
+  },
+  "meta": {
+    "scanned_at_utc": "2026-12-18T14:49:34.237910+00:00",
+    "scanner": "truzot-ada-scan 1.0.0",
+    "axe_version": "4.10.2",
+    "standard": "WCAG 2.2 AA (automated subset)",
+    "viewport": "1366x900",
+    "locale": "en-US",
+    "coverage_note": "Automated checks cover roughly 30-50% of WCAG criteria; manual audit required for full coverage."
+  },
+  "pages": [
+    {
+      "url": "https://www.truzot.com/ada/",
+      "violations": [
+        {
+          "page": "https://www.truzot.com/ada/",
+          "rule_id": "color-contrast",
+          "impact": "serious",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "wcag": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "th:nth-child(1)"
+              ],
+              "html": "<th class=\"py-2 pr-4 font-medium\">Rule</th>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.81 (foreground color: #71717a, background color: #141414, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "th:nth-child(2)"
+              ],
+              "html": "<th class=\"py-2 font-medium text-right\">Instances</th>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.81 (foreground color: #71717a, background color: #141414, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".items-start.gap-6.p-6:nth-child(1) > .text-\\[\\#a3e635\\]\\/30.w-16.text-4xl"
+              ],
+              "html": "<div aria-hidden=\"true\" class=\"text-4xl font-bold text-[#a3e635]/30 shrink-0 w-16\">01</div>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.08 (foreground color: #384c17, background color: #0a0a0a, font size: 27.0pt (36px), font weight: bold). Expected contrast ratio of 3:1"
+            },
+            {
+              "target": [
+                ".items-start.gap-6.p-6:nth-child(2) > .text-\\[\\#a3e635\\]\\/30.w-16.text-4xl"
+              ],
+              "html": "<div aria-hidden=\"true\" class=\"text-4xl font-bold text-[#a3e635]/30 shrink-0 w-16\">02</div>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.08 (foreground color: #384c17, background color: #0a0a0a, font size: 27.0pt (36px), font weight: bold). Expected contrast ratio of 3:1"
+            },
+            {
+              "target": [
+                ".items-start.gap-6.p-6:nth-child(3) > .text-\\[\\#a3e635\\]\\/30.w-16.text-4xl"
+              ],
+              "html": "<div aria-hidden=\"true\" class=\"text-4xl font-bold text-[#a3e635]/30 shrink-0 w-16\">03</div>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.08 (foreground color: #384c17, background color: #0a0a0a, font size: 27.0pt (36px), font weight: bold). Expected contrast ratio of 3:1"
+            }
+          ],
+          "total_nodes": 5
+        },
+        {
+          "page": "https://www.truzot.com/ada/",
+          "rule_id": "link-in-text-block",
+          "impact": "serious",
+          "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+          "wcag": [
+            "cat.color",
+            "wcag2a",
+            "wcag141",
+            "TTv5",
+            "TT13.a",
+            "EN-301-549",
+            "EN-9.1.4.1"
+          ],
+          "nodes": [
+            {
+              "target": [
+                ".mt-10.text-center > .hover\\:underline.rounded"
+              ],
+              "html": "<a class=\"text-[#a3e635] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3e635] rounded\" href=\"mailto:hello@truzot.com?subject=ADA",
+              "failureSummary": "Fix any of the following:\n  The link has insufficient color contrast of 1.69:1 with the surrounding text. (Minimum contrast is 3:1, link text: #a3e635, surrounding text: #a1a1aa)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+            }
+          ],
+          "total_nodes": 1
+        }
+      ],
+      "passes": 31,
+      "incomplete": 3,
+      "inapplicable": 30,
+      "error": null,
+      "overlays": []
+    }
+  ]
+}
