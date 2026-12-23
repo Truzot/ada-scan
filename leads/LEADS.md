@@ -53,3 +53,15 @@ python emails/send.py --csv emails-batchN/emails.csv --limit 50
 Death Wish Coffee, Hill House Home, Cuts, HiSmile, Brightland, Glow Recipe, Wildbird, Immortals, True Classic, Spanx, Tentree, Vuori, Negative Underwear, Avocado, Buffy, Burrow, Casper, DreamCloud, Parachute, SKIMS, SNOWE, Stussy (no email found), Medley (no email), Tuft & Needle (no email), Fashion Nova (clean store).
 
 Sent via `reports-sourced`, `reports-round2`, `reports-round3` batches — see `emails*/sent.log`.
+
+## Email verification (added Dec 23)
+
+Scraped emails bounce ~3%+ if unverified - above the 2% sender-reputation
+danger line. Before any send batch:
+
+    python leads/verify_emails.py leads/outreach-queue.csv
+
+It SMTP-probes every unsent address (MX + RCPT TO) and writes dead ones to
+leads/bad-emails.txt. Remove BAD rows from the queue and add them to
+suppression so rebuilds never re-add them. UNKNOWN = catch-all server,
+keep them.
