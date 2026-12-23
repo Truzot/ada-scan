@@ -98,7 +98,13 @@ def sent_addresses(log_path=SENT_LOG):
                     ts = datetime.fromisoformat(p[1]) if len(p) > 1 else None
                 except Exception:
                     ts = None
-                out[p[0].strip().lower()] = ts
+                # Keep the EARLIEST timestamp: follow-up sends also land in
+                # sent-all.log and must not reset the first-touch clock used
+                # for min_age_days eligibility.
+                if p[0].strip().lower() not in out or (
+                        ts and (out.get(p[0].strip().lower()) is None
+                                or ts < out[p[0].strip().lower()])):
+                    out[p[0].strip().lower()] = ts
     return out
 
 
@@ -154,14 +160,15 @@ def load_queue(csv_path, followup=False):
     return [r for r in rows if r.get("to")]
 
 
-def send_rows(rows, limit, delay, followup, log_path, min_age_days=None):
+def send_rows(rows, limit, delay, followup, log_path, min_age_days=None,
+              fu_log_path=None):
     user = os.environ.get("GMAIL_USER")
     password = os.environ.get("GMAIL_APP_PASSWORD")
     if not user or not password:
         sys.exit("Set GMAIL_USER and GMAIL_APP_PASSWORD env vars first.")
 
     first_touch = sent_addresses(SENT_LOG)
-    fu_log = ROOT / "followup-sent.log"
+    fu_log = Path(fu_log_path) if fu_log_path else ROOT / "followup-sent.log"
     fu_sent = sent_addresses(fu_log)
 
     todo = []
@@ -225,6 +232,9 @@ def main():
     ap.add_argument("--delay", type=float, default=45.0)
     ap.add_argument("--min-age", type=int, default=3,
                     help="Follow-ups only to first touches >= N days old")
+    ap.add_argument("--fu-log", default=None,
+                    help="Dedup log for follow-ups (default: "
+                         "followup-sent.log in repo root)")
     ap.add_argument("--triage-only", action="store_true")
     ap.add_argument("--days", type=int, default=3, help="Inbox lookback days")
     args = ap.parse_args()
@@ -246,7 +256,8 @@ def main():
                   log_path=SENT_LOG)
     if args.followup:
         send_rows(rows, args.followup, args.delay, followup=True,
-                  log_path=SENT_LOG, min_age_days=args.min_age)
+                  log_path=SENT_LOG, min_age_days=args.min_age,
+                  fu_log_path=args.fu_log)
 
 
 if __name__ == "__main__":

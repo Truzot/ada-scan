@@ -64,3 +64,23 @@ not just the report). Requires Shopify Collaborator access.
 - Don't promise lawsuit outcomes — "engineers, not lawyers" is on every page
 - Don't touch a live theme without written approval
 - Don't skip the Conformance Log — it's the thing they actually pay monthly for
+
+## Outreach sequence (3 touches)
+
+Touch 1 = first-touch cold email (`ops/daily.py --send N`, logs to `sent-all.log`).
+Touch 2 = day-3 bump (`--followup N`, dedup `followup-sent.log`).
+Touch 3 = day-7 new-angle bump and Touch 4 = day-14 break-up:
+
+```
+python emails/make_followups.py     # regenerates emails-fu2/, emails-fu3/ CSVs
+python ops/daily.py --followup 15 --min-age 7  --fu-log emails-fu2/sent.log
+python ops/daily.py --followup 15 --min-age 14 --fu-log emails-fu3/sent.log
+```
+
+NOTE: send fu2/fu3 CSVs via `emails/send.py --csv <dir>/emails.csv --followup`
+directly, or via daily.py pointing --fu-log at each stage's sent.log — do NOT
+mix stages in followup-sent.log or day-3 bumps will crowd out later touches.
+
+Eligibility: fu2 = first touch >=7d old, fu3 = >=14d. Oldest send 2026-12-18,
+so fu2 starts ~Dec 25, fu3 ~Jan 1. make_followups.py skips suppressed/bounced
+addresses and anyone already sent that stage.
