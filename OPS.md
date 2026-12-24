@@ -84,3 +84,12 @@ mix stages in followup-sent.log or day-3 bumps will crowd out later touches.
 Eligibility: fu2 = first touch >=7d old, fu3 = >=14d. Oldest send 2026-12-18,
 so fu2 starts ~Dec 25, fu3 ~Jan 1. make_followups.py skips suppressed/bounced
 addresses and anyone already sent that stage.
+
+## Send-ops rule (learned Dec 24): never run two senders concurrently
+
+send.py logs to ./sent.log by default while daily.py logs to
+sent-all.log. Two parallel send jobs read the logs BEFORE either
+writes, so overlapping lists double-send (5 overlay stores got generic
++ overlay pitch minutes apart on Dec 24). daily.py dedupes across both
+logs, but ad-hoc send.py runs do not - always check sent-all.log AND
+sent.log before launching, and run one sender at a time.
