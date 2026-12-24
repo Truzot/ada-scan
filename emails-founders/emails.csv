@@ -1,0 +1,401 @@
+to,store,subject,subject_alt,report_link,followup_subject,followup_body,body
+sean@displaygeek.com,"Display Geek, Inc.","Sean, 652 WCAG issues on Display Geek, Inc.'s site","Display Geek, Inc.'s accessibility scan - plain English, no pitch",https://truzot.com/ada-report/displaygeek-com.html,"Re: Display Geek, Inc.'s accessibility scan","Hi Sean,
+
+One follow-up - the 652 issues in Display Geek, Inc.'s scan
+(https://truzot.com/ada-report/displaygeek-com.html) are the kind plaintiffs' experts screenshot first:
+keyboard traps, unlabeled forms, contrast failures.
+
+The founding-customer offer stands: free $497 audit for a published
+case study (logo + quote + 30 min). First 3 brands only.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Sean,
+
+I'll keep this short - I'm Milan, founder of Truzot. I ran the WCAG 2.2
+AA scan that plaintiffs' experts run first on Display Geek, Inc. (home, collection, cart, search, product).
+It flagged 652 issues - 440 critical, 212 serious:
+429 aria required attr; 161 color-contrast failures; 40 listitem; 10 focusable elements hidden from screen readers.
+
+Plain-English report, no signup: https://truzot.com/ada-report/displaygeek-com.html
+
+Two things worth knowing as a founder:
+
+1. If Display Geek, Inc. runs an overlay widget (AccessiBe/UserWay/etc.), it isn't
+   fixing these - overlays patch the page for bots, not the code. The
+   violations are still live; I checked.
+
+2. The fix is code-level and bounded: alt text, labels, contrast,
+   keyboard traps in the theme. Not a rebuild.
+
+Founding-customer offer: I'm taking 3 brands for a published
+before/after case study. The $497 audit is free in exchange for your
+logo, a quote, and 30 minutes on a call - you get the full remediation
+plan plus the dated conformance log that supported a mootness
+dismissal in Jones v. Moscot.com this year.
+
+If it's not for you, no hard feelings - the report is yours either way.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+shivam@aceblend.com,Ace Blend,"Shivam, 352 WCAG issues on Ace Blend's site","Ace Blend's accessibility scan - plain English, no pitch",https://truzot.com/ada-report/aceblend-com.html,Re: Ace Blend's accessibility scan,"Hi Shivam,
+
+One follow-up - the 352 issues in Ace Blend's scan
+(https://truzot.com/ada-report/aceblend-com.html) are the kind plaintiffs' experts screenshot first:
+keyboard traps, unlabeled forms, contrast failures.
+
+The founding-customer offer stands: free $497 audit for a published
+case study (logo + quote + 30 min). First 3 brands only.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Shivam,
+
+I'll keep this short - I'm Milan, founder of Truzot. I ran the WCAG 2.2
+AA scan that plaintiffs' experts run first on Ace Blend (home, collection, cart, search, product).
+It flagged 352 issues - 1 critical, 351 serious:
+335 color-contrast failures; 12 undersized tap targets; 4 scrollable region focusable.
+
+Plain-English report, no signup: https://truzot.com/ada-report/aceblend-com.html
+
+Two things worth knowing as a founder:
+
+1. If Ace Blend runs an overlay widget (AccessiBe/UserWay/etc.), it isn't
+   fixing these - overlays patch the page for bots, not the code. The
+   violations are still live; I checked.
+
+2. The fix is code-level and bounded: alt text, labels, contrast,
+   keyboard traps in the theme. Not a rebuild.
+
+Founding-customer offer: I'm taking 3 brands for a published
+before/after case study. The $497 audit is free in exchange for your
+logo, a quote, and 30 minutes on a call - you get the full remediation
+plan plus the dated conformance log that supported a mootness
+dismissal in Jones v. Moscot.com this year.
+
+If it's not for you, no hard feelings - the report is yours either way.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+arthur@havenshop.com,HAVEN,"Arthur, 331 WCAG issues on HAVEN's site","HAVEN's accessibility scan - plain English, no pitch",https://truzot.com/ada-report/havenshop-com.html,Re: HAVEN's accessibility scan,"Hi Arthur,
+
+One follow-up - the 331 issues in HAVEN's scan
+(https://truzot.com/ada-report/havenshop-com.html) are the kind plaintiffs' experts screenshot first:
+keyboard traps, unlabeled forms, contrast failures.
+
+The founding-customer offer stands: free $497 audit for a published
+case study (logo + quote + 30 min). First 3 brands only.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Arthur,
+
+I'll keep this short - I'm Milan, founder of Truzot. I ran the WCAG 2.2
+AA scan that plaintiffs' experts run first on HAVEN (home, collection, cart, search, product).
+It flagged 331 issues - 194 critical, 137 serious:
+158 unlabeled dropdowns; 110 color-contrast failures; 25 unlabeled links; 22 unlabeled buttons.
+
+Plain-English report, no signup: https://truzot.com/ada-report/havenshop-com.html
+
+Two things worth knowing as a founder:
+
+1. If HAVEN runs an overlay widget (AccessiBe/UserWay/etc.), it isn't
+   fixing these - overlays patch the page for bots, not the code. The
+   violations are still live; I checked.
+
+2. The fix is code-level and bounded: alt text, labels, contrast,
+   keyboard traps in the theme. Not a rebuild.
+
+Founding-customer offer: I'm taking 3 brands for a published
+before/after case study. The $497 audit is free in exchange for your
+logo, a quote, and 30 minutes on a call - you get the full remediation
+plan plus the dated conformance log that supported a mootness
+dismissal in Jones v. Moscot.com this year.
+
+If it's not for you, no hard feelings - the report is yours either way.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+rashi@headsupfortails.com,Heads Up For Tails,"Rashi, 276 WCAG issues on Heads Up For Tails's site","Heads Up For Tails's accessibility scan - plain English, no pitch",https://truzot.com/ada-report/headsupfortails-com.html,Re: Heads Up For Tails's accessibility scan,"Hi Rashi,
+
+One follow-up - the 276 issues in Heads Up For Tails's scan
+(https://truzot.com/ada-report/headsupfortails-com.html) are the kind plaintiffs' experts screenshot first:
+keyboard traps, unlabeled forms, contrast failures.
+
+The founding-customer offer stands: free $497 audit for a published
+case study (logo + quote + 30 min). First 3 brands only.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Rashi,
+
+I'll keep this short - I'm Milan, founder of Truzot. I ran the WCAG 2.2
+AA scan that plaintiffs' experts run first on Heads Up For Tails (home, collection, cart, search, product).
+It flagged 276 issues - 33 critical, 243 serious:
+153 color-contrast failures; 69 unlabeled links; 17 meta viewport; 16 undersized tap targets.
+
+Plain-English report, no signup: https://truzot.com/ada-report/headsupfortails-com.html
+
+Two things worth knowing as a founder:
+
+1. If Heads Up For Tails runs an overlay widget (AccessiBe/UserWay/etc.), it isn't
+   fixing these - overlays patch the page for bots, not the code. The
+   violations are still live; I checked.
+
+2. The fix is code-level and bounded: alt text, labels, contrast,
+   keyboard traps in the theme. Not a rebuild.
+
+Founding-customer offer: I'm taking 3 brands for a published
+before/after case study. The $497 audit is free in exchange for your
+logo, a quote, and 30 minutes on a call - you get the full remediation
+plan plus the dated conformance log that supported a mootness
+dismissal in Jones v. Moscot.com this year.
+
+If it's not for you, no hard feelings - the report is yours either way.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+matt@thefeed.com,The Feed,"Matt, 254 WCAG issues on The Feed's site","The Feed's accessibility scan - plain English, no pitch",https://truzot.com/ada-report/thefeed-com.html,Re: The Feed's accessibility scan,"Hi Matt,
+
+One follow-up - the 254 issues in The Feed's scan
+(https://truzot.com/ada-report/thefeed-com.html) are the kind plaintiffs' experts screenshot first:
+keyboard traps, unlabeled forms, contrast failures.
+
+The founding-customer offer stands: free $497 audit for a published
+case study (logo + quote + 30 min). First 3 brands only.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Matt,
+
+I'll keep this short - I'm Milan, founder of Truzot. I ran the WCAG 2.2
+AA scan that plaintiffs' experts run first on The Feed (home, collection, cart, search, product).
+It flagged 254 issues - 46 critical, 208 serious:
+194 color-contrast failures; 34 missing image alt text; 11 unlabeled buttons; 5 list structure violations.
+
+Plain-English report, no signup: https://truzot.com/ada-report/thefeed-com.html
+
+Two things worth knowing as a founder:
+
+1. If The Feed runs an overlay widget (AccessiBe/UserWay/etc.), it isn't
+   fixing these - overlays patch the page for bots, not the code. The
+   violations are still live; I checked.
+
+2. The fix is code-level and bounded: alt text, labels, contrast,
+   keyboard traps in the theme. Not a rebuild.
+
+Founding-customer offer: I'm taking 3 brands for a published
+before/after case study. The $497 audit is free in exchange for your
+logo, a quote, and 30 minutes on a call - you get the full remediation
+plan plus the dated conformance log that supported a mootness
+dismissal in Jones v. Moscot.com this year.
+
+If it's not for you, no hard feelings - the report is yours either way.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+james@ipitaka.com,PITAKA,"James, 203 WCAG issues on PITAKA's site","PITAKA's accessibility scan - plain English, no pitch",https://truzot.com/ada-report/ipitaka-com.html,Re: PITAKA's accessibility scan,"Hi James,
+
+One follow-up - the 203 issues in PITAKA's scan
+(https://truzot.com/ada-report/ipitaka-com.html) are the kind plaintiffs' experts screenshot first:
+keyboard traps, unlabeled forms, contrast failures.
+
+The founding-customer offer stands: free $497 audit for a published
+case study (logo + quote + 30 min). First 3 brands only.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi James,
+
+I'll keep this short - I'm Milan, founder of Truzot. I ran the WCAG 2.2
+AA scan that plaintiffs' experts run first on PITAKA (home, collection, cart, search, accessibility page).
+It flagged 203 issues - 0 critical, 203 serious:
+203 color-contrast failures.
+
+Plain-English report, no signup: https://truzot.com/ada-report/ipitaka-com.html
+
+Two things worth knowing as a founder:
+
+1. If PITAKA runs an overlay widget (AccessiBe/UserWay/etc.), it isn't
+   fixing these - overlays patch the page for bots, not the code. The
+   violations are still live; I checked.
+
+2. The fix is code-level and bounded: alt text, labels, contrast,
+   keyboard traps in the theme. Not a rebuild.
+
+Founding-customer offer: I'm taking 3 brands for a published
+before/after case study. The $497 audit is free in exchange for your
+logo, a quote, and 30 minutes on a call - you get the full remediation
+plan plus the dated conformance log that supported a mootness
+dismissal in Jones v. Moscot.com this year.
+
+If it's not for you, no hard feelings - the report is yours either way.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+val@moxielash.com,MoxieLash®,"Val, 173 WCAG issues on MoxieLash®'s site","MoxieLash®'s accessibility scan - plain English, no pitch",https://truzot.com/ada-report/moxielash-com.html,Re: MoxieLash®'s accessibility scan,"Hi Val,
+
+One follow-up - the 173 issues in MoxieLash®'s scan
+(https://truzot.com/ada-report/moxielash-com.html) are the kind plaintiffs' experts screenshot first:
+keyboard traps, unlabeled forms, contrast failures.
+
+The founding-customer offer stands: free $497 audit for a published
+case study (logo + quote + 30 min). First 3 brands only.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Val,
+
+I'll keep this short - I'm Milan, founder of Truzot. I ran the WCAG 2.2
+AA scan that plaintiffs' experts run first on MoxieLash® (home, collection, cart, product).
+It flagged 173 issues - 4 critical, 169 serious:
+106 color-contrast failures; 63 undersized tap targets; 4 meta viewport.
+
+Plain-English report, no signup: https://truzot.com/ada-report/moxielash-com.html
+
+Two things worth knowing as a founder:
+
+1. If MoxieLash® runs an overlay widget (AccessiBe/UserWay/etc.), it isn't
+   fixing these - overlays patch the page for bots, not the code. The
+   violations are still live; I checked.
+
+2. The fix is code-level and bounded: alt text, labels, contrast,
+   keyboard traps in the theme. Not a rebuild.
+
+Founding-customer offer: I'm taking 3 brands for a published
+before/after case study. The $497 audit is free in exchange for your
+logo, a quote, and 30 minutes on a call - you get the full remediation
+plan plus the dated conformance log that supported a mootness
+dismissal in Jones v. Moscot.com this year.
+
+If it's not for you, no hard feelings - the report is yours either way.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+peter@birddogs.com,birddogs,"Peter, 173 WCAG issues on birddogs's site","birddogs's accessibility scan - plain English, no pitch",https://truzot.com/ada-report/birddogs-com.html,Re: birddogs's accessibility scan,"Hi Peter,
+
+One follow-up - the 173 issues in birddogs's scan
+(https://truzot.com/ada-report/birddogs-com.html) are the kind plaintiffs' experts screenshot first:
+keyboard traps, unlabeled forms, contrast failures.
+
+The founding-customer offer stands: free $497 audit for a published
+case study (logo + quote + 30 min). First 3 brands only.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Peter,
+
+I'll keep this short - I'm Milan, founder of Truzot. I ran the WCAG 2.2
+AA scan that plaintiffs' experts run first on birddogs (home, collection, cart, search, product).
+It flagged 173 issues - 0 critical, 173 serious:
+173 color-contrast failures.
+
+Plain-English report, no signup: https://truzot.com/ada-report/birddogs-com.html
+
+Two things worth knowing as a founder:
+
+1. If birddogs runs an overlay widget (AccessiBe/UserWay/etc.), it isn't
+   fixing these - overlays patch the page for bots, not the code. The
+   violations are still live; I checked.
+
+2. The fix is code-level and bounded: alt text, labels, contrast,
+   keyboard traps in the theme. Not a rebuild.
+
+Founding-customer offer: I'm taking 3 brands for a published
+before/after case study. The $497 audit is free in exchange for your
+logo, a quote, and 30 minutes on a call - you get the full remediation
+plan plus the dated conformance log that supported a mootness
+dismissal in Jones v. Moscot.com this year.
+
+If it's not for you, no hard feelings - the report is yours either way.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+hayley@sheetsociety.com,Sheet Society,"Hayley, 161 WCAG issues on Sheet Society's site","Sheet Society's accessibility scan - plain English, no pitch",https://truzot.com/ada-report/sheetsociety-com.html,Re: Sheet Society's accessibility scan,"Hi Hayley,
+
+One follow-up - the 161 issues in Sheet Society's scan
+(https://truzot.com/ada-report/sheetsociety-com.html) are the kind plaintiffs' experts screenshot first:
+keyboard traps, unlabeled forms, contrast failures.
+
+The founding-customer offer stands: free $497 audit for a published
+case study (logo + quote + 30 min). First 3 brands only.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Hayley,
+
+I'll keep this short - I'm Milan, founder of Truzot. I ran the WCAG 2.2
+AA scan that plaintiffs' experts run first on Sheet Society (home, collection, cart, search, product).
+It flagged 161 issues - 117 critical, 44 serious:
+112 unlabeled buttons; 16 focusable elements hidden from screen readers; 14 color-contrast failures; 14 undersized tap targets.
+
+Plain-English report, no signup: https://truzot.com/ada-report/sheetsociety-com.html
+
+Two things worth knowing as a founder:
+
+1. If Sheet Society runs an overlay widget (AccessiBe/UserWay/etc.), it isn't
+   fixing these - overlays patch the page for bots, not the code. The
+   violations are still live; I checked.
+
+2. The fix is code-level and bounded: alt text, labels, contrast,
+   keyboard traps in the theme. Not a rebuild.
+
+Founding-customer offer: I'm taking 3 brands for a published
+before/after case study. The $497 audit is free in exchange for your
+logo, a quote, and 30 minutes on a call - you get the full remediation
+plan plus the dated conformance log that supported a mootness
+dismissal in Jones v. Moscot.com this year.
+
+If it's not for you, no hard feelings - the report is yours either way.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
+bobby@opositiv.com,O Positiv,"Bobby, 148 WCAG issues on O Positiv's site","O Positiv's accessibility scan - plain English, no pitch",https://truzot.com/ada-report/opositiv-com.html,Re: O Positiv's accessibility scan,"Hi Bobby,
+
+One follow-up - the 148 issues in O Positiv's scan
+(https://truzot.com/ada-report/opositiv-com.html) are the kind plaintiffs' experts screenshot first:
+keyboard traps, unlabeled forms, contrast failures.
+
+The founding-customer offer stands: free $497 audit for a published
+case study (logo + quote + 30 min). First 3 brands only.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up.","Hi Bobby,
+
+I'll keep this short - I'm Milan, founder of Truzot. I ran the WCAG 2.2
+AA scan that plaintiffs' experts run first on O Positiv (home, collection, cart, product).
+It flagged 148 issues - 16 critical, 132 serious:
+99 color-contrast failures; 16 unlabeled buttons; 14 undersized tap targets; 11 unlabeled links.
+
+Plain-English report, no signup: https://truzot.com/ada-report/opositiv-com.html
+
+Two things worth knowing as a founder:
+
+1. If O Positiv runs an overlay widget (AccessiBe/UserWay/etc.), it isn't
+   fixing these - overlays patch the page for bots, not the code. The
+   violations are still live; I checked.
+
+2. The fix is code-level and bounded: alt text, labels, contrast,
+   keyboard traps in the theme. Not a rebuild.
+
+Founding-customer offer: I'm taking 3 brands for a published
+before/after case study. The $497 audit is free in exchange for your
+logo, a quote, and 30 minutes on a call - you get the full remediation
+plan plus the dated conformance log that supported a mootness
+dismissal in Jones v. Moscot.com this year.
+
+If it's not for you, no hard feelings - the report is yours either way.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply ""no"" and I won't follow up."
