@@ -113,3 +113,18 @@ letters. Add "EAA" to outreach copy for EU stores.
   keywords; informational terms must feed the free scan, not the audit
 - 10 customers/mo ≈ $6–9k/mo new + protection tail → **$15–25k/mo run-rate
   by month 4–6** if channels hit benchmark-low performance
+
+## Channel 6 (added Dec 24): Overlay-replacement campaign
+
+92 profiled stores already pay for an accessibility overlay
+(UserWay/accessiBe/EqualWeb/AudioEye - detected by the scanner's
+'overlays' field) yet still carry violations. These are the warmest
+cold leads possible: budget already allocated, pain already felt,
+claims already false. Pitch: overlays don't remediate code and don't
+prevent suits (accessiBe FTC $1M fine, 1,416 sued-with-overlay in 2025).
+
+- `overlay-stores.json` - the 92-store list
+- `emails/make_overlay_campaign.py` -> `emails-overlay/emails.csv`
+- Day-1 send: 16 verified emails (rest were already contacted/suppressed)
+- Follow-on: overlay angle should replace the generic day-7/14 bump
+  copy for these stores - it's a stronger reason to reply
