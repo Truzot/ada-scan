@@ -1,0 +1,12 @@
+ryze.com|Ryze Inc.|sued-defendant
+sweetstreet.com|Sweet Street Desserts|sued-defendant
+alyssasbakery.com|Alyssas Bakery LLC|sued-defendant
+fun-galsnacks.com|Fun-Gal Snacks LLC|sued-defendant
+cutleryandmore.com|Cutlery And More LLC|sued-defendant
+esmart.com|Esmart LLC|sued-defendant
+wobbleworks.com|Wobbleworks Inc.|sued-defendant
+cubios.com|Cubios Inc.|sued-defendant
+quten.com|Quten Research Institute|sued-defendant
+velcera.com|Velcera LLC|sued-defendant
+secretcharm.com|Secret Charm LLC|sued-defendant
+protectanimalswithsatellites.com|Protect Animals With Satellites|sued-defendant

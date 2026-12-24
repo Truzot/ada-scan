@@ -128,3 +128,29 @@ prevent suits (accessiBe FTC $1M fine, 1,416 sued-with-overlay in 2025).
 - Day-1 send: 16 verified emails (rest were already contacted/suppressed)
 - Follow-on: overlay angle should replace the generic day-7/14 bump
   copy for these stores - it's a stronger reason to reply
+
+## Channel 7 (added Dec 24): Freshly-sued defendants - HIGHEST INTENT
+
+ADA Title III web complaints are public record and being filed ~daily
+in SDNY (Joseph & Norinsberg and Gottlieb & Associates are serial
+filers - 872 cases tracked by thesamuellawfirm.com). A company named in
+a filed complaint MUST remediate - settlement agreements require it,
+and defense counsel looks for documented remediation records.
+
+Pipeline:
+1. leads/sued-companies.csv - defendant, domain, docket, filing date
+   (source: samuellawfirm tracker + suitcast.com + openclassactions.com)
+2. leads/probe_leads.py candidates-sued.txt -> prospects-sued.csv
+   (platform check + published emails)
+3. scanner batch -> reports-sued/ (fresh violation data for the pitch)
+4. leads/verify_emails.py -> SMTP check (Spamhaus IP-blocks give false
+   BADs - scraped-real addresses still worth sending)
+5. emails/make_sued_campaign.py -> emails-sued/emails.csv
+   (copy cites the actual case: name + docket + filing date)
+
+v1: 10 Shopify defendants scanned (motherlove, fioranaturals, iceshaker,
+gymshark, snarkytea, thehonestcompany, poggers, ziwipets, biogaia,
+joyva). Iterate weekly - tracker updates daily.
+
+CAVEAT: never promise legal outcomes. Copy says 'documented remediation
+record' - the artifact counsel wants - not 'we'll win your case.'
