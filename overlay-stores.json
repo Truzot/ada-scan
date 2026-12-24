@@ -1,0 +1,922 @@
+{
+ "athleticgreens-com": {
+  "name": "Athletic Greens",
+  "domain": "https://athleticgreens.com",
+  "email": "support@drinkag1.com",
+  "violations": 1,
+  "overlays": [
+   "equalweb"
+  ],
+  "report": "reports/athleticgreens-com.html"
+ },
+ "cymbiotika-com": {
+  "name": "Cymbiotika",
+  "domain": "https://cymbiotika.com",
+  "email": "info@cymbiotika.com",
+  "violations": 0,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/cymbiotika-com.html"
+ },
+ "drinkag1-com": {
+  "name": "AG1",
+  "domain": "https://drinkag1.com",
+  "email": "support@drinkag1.com",
+  "violations": 1,
+  "overlays": [
+   "equalweb"
+  ],
+  "report": "reports/drinkag1-com.html"
+ },
+ "girlfriend-com": {
+  "name": "Girlfriend Collective",
+  "domain": "https://girlfriend.com",
+  "email": "hello@girlfriend.com",
+  "violations": 315,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/girlfriend-com.html"
+ },
+ "gorjana-com": {
+  "name": "Gorjana",
+  "domain": "https://gorjana.com",
+  "email": "customercare@gorjana.com",
+  "violations": 106,
+  "overlays": [
+   "audioeye"
+  ],
+  "report": "reports/gorjana-com.html"
+ },
+ "greats-com": {
+  "name": "Greats",
+  "domain": "https://greats.com",
+  "email": "partners@greatsbrand.com",
+  "violations": 168,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/greats-com.html"
+ },
+ "ledbury-com": {
+  "name": "Ledbury",
+  "domain": "https://ledbury.com",
+  "email": "customer-service@ledbury.com",
+  "violations": 27,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/ledbury-com.html"
+ },
+ "outerknown-com": {
+  "name": "Outerknown",
+  "domain": "https://outerknown.com",
+  "email": "press@outerknown.com",
+  "violations": 20,
+  "overlays": [
+   "equalweb"
+  ],
+  "report": "reports/outerknown-com.html"
+ },
+ "petalandpup-com": {
+  "name": "Petal & Pup",
+  "domain": "https://petalandpup.com",
+  "email": "contactus@petalandpup.com",
+  "violations": 148,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/petalandpup-com.html"
+ },
+ "saiehello-com": {
+  "name": "Saie",
+  "domain": "https://saiehello.com",
+  "email": "hi@saiehello.com",
+  "violations": 135,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/saiehello-com.html"
+ },
+ "stateandliberty-com": {
+  "name": "State and Liberty",
+  "domain": "https://stateandliberty.com",
+  "email": "support@stateandliberty.com",
+  "violations": 128,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/stateandliberty-com.html"
+ },
+ "westmanatelier-com": {
+  "name": "Westman Atelier",
+  "domain": "https://westmanatelier.com",
+  "email": "care@westman-atelier.com",
+  "violations": 546,
+  "overlays": [
+   "audioeye"
+  ],
+  "report": "reports/westmanatelier-com.html"
+ },
+ "beachriot-com": {
+  "name": "Beach Riot",
+  "domain": "https://beachriot.com",
+  "email": "info@beachriot.com",
+  "violations": 27,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/beachriot-com.html"
+ },
+ "byoma-com": {
+  "name": "Byoma",
+  "domain": "https://byoma.com",
+  "email": "partnerships@byoma.com",
+  "violations": 506,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/byoma-com.html"
+ },
+ "chamberlaincoffee-com": {
+  "name": "Chamberlain",
+  "domain": "https://chamberlaincoffee.com",
+  "email": "hi@chamberlaincoffee.com",
+  "violations": 2,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/chamberlaincoffee-com.html"
+ },
+ "cotopaxi-com": {
+  "name": "Cotopaxi",
+  "domain": "https://cotopaxi.com",
+  "email": "llamas@cotopaxi.com",
+  "violations": 18,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/cotopaxi-com.html"
+ },
+ "dl1961-com": {
+  "name": "DL1961",
+  "domain": "https://dl1961.com",
+  "email": "hello@dl1961.com",
+  "violations": 169,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/dl1961-com.html"
+ },
+ "everlane-com": {
+  "name": "Everlane",
+  "domain": "https://everlane.com",
+  "email": "support@everlane.com",
+  "violations": 55,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/everlane-com.html"
+ },
+ "food52-com": {
+  "name": "Food52",
+  "domain": "https://food52.com",
+  "email": "help@food52.com",
+  "violations": 50,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/food52-com.html"
+ },
+ "loveshackfancy-com": {
+  "name": "LoveShackFancy",
+  "domain": "https://loveshackfancy.com",
+  "email": "customerservice@loveshackfancy.com",
+  "violations": 143,
+  "overlays": [
+   "audioeye"
+  ],
+  "report": "reports/loveshackfancy-com.html"
+ },
+ "lovevery-com": {
+  "name": "Lovevery",
+  "domain": "https://lovevery.com",
+  "email": "press@lovevery.com",
+  "violations": 9,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/lovevery-com.html"
+ },
+ "primary-com": {
+  "name": "Primary",
+  "domain": "https://primary.com",
+  "email": "help@primary.com",
+  "violations": 17,
+  "overlays": [
+   "equalweb"
+  ],
+  "report": "reports/primary-com.html"
+ },
+ "roark-com": {
+  "name": "Roark",
+  "domain": "https://roark.com",
+  "email": "info@roark.com",
+  "violations": 27,
+  "overlays": [
+   "equalweb"
+  ],
+  "report": "reports/roark-com.html"
+ },
+ "summerfridays-com": {
+  "name": "Summer Fridays",
+  "domain": "https://summerfridays.com",
+  "email": "influencers@summerfridays.com",
+  "violations": 32,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/summerfridays-com.html"
+ },
+ "madhappy-com": {
+  "name": "Madhappy",
+  "domain": "https://madhappy.com",
+  "email": "hello@madhappy.com",
+  "violations": 202,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/madhappy-com.html"
+ },
+ "medicube-us": {
+  "name": "Medicube",
+  "domain": "https://medicube.us",
+  "email": "hello@medicube.us",
+  "violations": 369,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/medicube-us.html"
+ },
+ "withclarity-com": {
+  "name": "WithClarity",
+  "domain": "https://withclarity.com",
+  "email": "service@withclarity.com",
+  "violations": 60,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/withclarity-com.html"
+ },
+ "aventon-com": {
+  "name": "Apparel",
+  "domain": "https://aventon.com",
+  "email": "media@aventon.com",
+  "violations": 239,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/aventon-com.html"
+ },
+ "avocadogreenmattress-com": {
+  "name": "Home",
+  "domain": "https://avocadogreenmattress.com",
+  "email": "support@avocadogreenmattress.com",
+  "violations": 18,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/avocadogreenmattress-com.html"
+ },
+ "bdgastore-com": {
+  "name": "Apparel",
+  "domain": "https://bdgastore.com",
+  "email": "info@bdgastore.com",
+  "violations": 162,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/bdgastore-com.html"
+ },
+ "beistravel-com": {
+  "name": "Travel",
+  "domain": "https://beistravel.com",
+  "email": "hello@beistravel.com",
+  "violations": 241,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/beistravel-com.html"
+ },
+ "ecoflow-com": {
+  "name": "Home",
+  "domain": "https://ecoflow.com",
+  "email": "support@ecoflow.com",
+  "violations": 408,
+  "overlays": [
+   "equalweb"
+  ],
+  "report": "reports/ecoflow-com.html"
+ },
+ "goruck-com": {
+  "name": "Apparel",
+  "domain": "https://goruck.com",
+  "email": "team@goruck.com",
+  "violations": 44,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/goruck-com.html"
+ },
+ "orthofeet-com": {
+  "name": "Apparel",
+  "domain": "https://orthofeet.com",
+  "email": "customerservice@orthofeet.com",
+  "violations": 47,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/orthofeet-com.html"
+ },
+ "tableclothsfactory-com": {
+  "name": "Home",
+  "domain": "https://tableclothsfactory.com",
+  "email": "sales@tableclothsfactory.com",
+  "violations": 5,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/tableclothsfactory-com.html"
+ },
+ "thirdlove-com": {
+  "name": "Apparel",
+  "domain": "https://thirdlove.com",
+  "email": "hello@thirdlove.com",
+  "violations": 239,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/thirdlove-com.html"
+ },
+ "blueland-com": {
+  "name": "Home",
+  "domain": "https://blueland.com",
+  "email": "help@blueland.com",
+  "violations": 5,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/blueland-com.html"
+ },
+ "fatty15-com": {
+  "name": "Supplements",
+  "domain": "https://fatty15.com",
+  "email": "info@fatty15.com",
+  "violations": 10,
+  "overlays": [
+   "audioeye"
+  ],
+  "report": "reports/fatty15-com.html"
+ },
+ "frankandoak-com": {
+  "name": "Men's",
+  "domain": "https://frankandoak.com",
+  "email": "memberservices@frankandoak.com",
+  "violations": 91,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/frankandoak-com.html"
+ },
+ "garmentory-com": {
+  "name": "Apparel",
+  "domain": "https://garmentory.com",
+  "email": "support@garmentory.com",
+  "violations": 57,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/garmentory-com.html"
+ },
+ "gfuel-com": {
+  "name": "Supplements",
+  "domain": "https://gfuel.com",
+  "email": "info@gfuel.com",
+  "violations": 175,
+  "overlays": [
+   "audioeye"
+  ],
+  "report": "reports/gfuel-com.html"
+ },
+ "kinderbeauty-com": {
+  "name": "Beauty",
+  "domain": "https://kinderbeauty.com",
+  "email": "help@blincinc.com",
+  "violations": 153,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/kinderbeauty-com.html"
+ },
+ "magnatiles-com": {
+  "name": "Toys",
+  "domain": "https://magnatiles.com",
+  "email": "info@magnatiles.com",
+  "violations": 46,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/magnatiles-com.html"
+ },
+ "makari-com": {
+  "name": "Beauty",
+  "domain": "https://makari.com",
+  "email": "hello@shopmakari.com",
+  "violations": 48,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/makari-com.html"
+ },
+ "markcross-com": {
+  "name": "Bags",
+  "domain": "https://markcross.com",
+  "email": "press@markcross.com",
+  "violations": 87,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/markcross-com.html"
+ },
+ "phlur-com": {
+  "name": "Beauty",
+  "domain": "https://phlur.com",
+  "email": "support@phlur.com",
+  "violations": 281,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/phlur-com.html"
+ },
+ "proactiv-com": {
+  "name": "Beauty",
+  "domain": "https://proactiv.com",
+  "email": "info@proactiv.com",
+  "violations": 113,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/proactiv-com.html"
+ },
+ "thesill-com": {
+  "name": "Apparel",
+  "domain": "https://thesill.com",
+  "email": "info@thesill.com",
+  "violations": 215,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/thesill-com.html"
+ },
+ "volcom-com": {
+  "name": "Apparel",
+  "domain": "https://volcom.com",
+  "email": "support@volcom.com",
+  "violations": 17,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/volcom-com.html"
+ },
+ "12matcha-com": {
+  "name": "12 Matcha",
+  "domain": "https://www.12matcha.com",
+  "email": "info@12matcha.com",
+  "violations": 0,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/12matcha-com.html"
+ },
+ "7diamonds-com": {
+  "name": "7Diamonds",
+  "domain": "https://www.7diamonds.com",
+  "email": "customerservice@7diamonds.com",
+  "violations": 178,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/7diamonds-com.html"
+ },
+ "aloha-collection-com": {
+  "name": "ALOHA Collection",
+  "domain": "https://aloha-collection.com",
+  "email": "sales@aloha-collection.com",
+  "violations": 81,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/aloha-collection-com.html"
+ },
+ "bigfigmattress-com": {
+  "name": "www.bigfigmattress.com",
+  "domain": "https://www.bigfigmattress.com",
+  "email": "press@bigfigmattress.com",
+  "violations": 2,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/bigfigmattress-com.html"
+ },
+ "bovedainc-com": {
+  "name": "Boveda\u00ae Official Site",
+  "domain": "https://bovedainc.com",
+  "email": "info@bovedainc.com",
+  "violations": 101,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/bovedainc-com.html"
+ },
+ "brighterblooms-com": {
+  "name": "BrighterBlooms.com",
+  "domain": "https://www.brighterblooms.com",
+  "email": "support@brighterblooms.com",
+  "violations": 69,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/brighterblooms-com.html"
+ },
+ "briogeohair-com": {
+  "name": "Briogeo",
+  "domain": "https://www.briogeohair.com",
+  "email": "support@briogeohair.com",
+  "violations": 22,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/briogeohair-com.html"
+ },
+ "drkilligans-com": {
+  "name": "Dr. Killigan's",
+  "domain": "https://drkilligans.com",
+  "email": "support@drkilligans.com",
+  "violations": 25,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/drkilligans-com.html"
+ },
+ "fireworks-com": {
+  "name": "Phantom Fireworks",
+  "domain": "https://fireworks.com",
+  "email": "erie@fireworks.com",
+  "violations": 46,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/fireworks-com.html"
+ },
+ "forloveandlemons-com": {
+  "name": "For Love & Lemons",
+  "domain": "https://forloveandlemons.com",
+  "email": "info@forloveandlemons.com",
+  "violations": 9,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/forloveandlemons-com.html"
+ },
+ "hayabusafight-com": {
+  "name": "Hayabusa Fightwear, Inc.",
+  "domain": "https://www.hayabusafight.com",
+  "email": "customerservice@hayabusafight.com",
+  "violations": 205,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/hayabusafight-com.html"
+ },
+ "hhbagels-com": {
+  "name": "H&H Bagels",
+  "domain": "https://www.hhbagels.com",
+  "email": "careers@hhbagels.com",
+  "violations": 0,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/hhbagels-com.html"
+ },
+ "islesurfandsup-com": {
+  "name": "ISLE USA",
+  "domain": "https://islesurfandsup.com",
+  "email": "info@islesurfandsup.com",
+  "violations": 455,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/islesurfandsup-com.html"
+ },
+ "jaxxon-com": {
+  "name": "JAXXON",
+  "domain": "https://jaxxon.com",
+  "email": "contact@jaxxon.com",
+  "violations": 44,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/jaxxon-com.html"
+ },
+ "jmclaughlin-com": {
+  "name": "J.McLaughlin",
+  "domain": "https://www.jmclaughlin.com",
+  "email": "customerservice@jmclaughlin.com",
+  "violations": 164,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/jmclaughlin-com.html"
+ },
+ "luxome-com": {
+  "name": "LUXOME",
+  "domain": "https://luxome.com",
+  "email": "support@luxome.com",
+  "violations": 61,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/luxome-com.html"
+ },
+ "orukayak-com": {
+  "name": "Oru Kayak",
+  "domain": "https://www.orukayak.com",
+  "email": "info@orukayak.com",
+  "violations": 488,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/orukayak-com.html"
+ },
+ "pivotcycles-com": {
+  "name": "Pivot Cycles",
+  "domain": "https://www.pivotcycles.com",
+  "email": "erikh@pivotcycles.com",
+  "violations": 35,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/pivotcycles-com.html"
+ },
+ "puffy-com": {
+  "name": "Official Puffy Mattress",
+  "domain": "https://puffy.com",
+  "email": "support@puffy.com",
+  "violations": 83,
+  "overlays": [
+   "equalweb"
+  ],
+  "report": "reports/puffy-com.html"
+ },
+ "rbxactive-com": {
+  "name": "RBX Active",
+  "domain": "https://www.rbxactive.com",
+  "email": "info@rbxactive.com",
+  "violations": 204,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/rbxactive-com.html"
+ },
+ "riterug-com": {
+  "name": "RiteRug Flooring",
+  "domain": "https://www.riterug.com",
+  "email": "customercare@riterug.com",
+  "violations": 0,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/riterug-com.html"
+ },
+ "sarahojewelry-com": {
+  "name": "Sarah O. Jewelry",
+  "domain": "https://www.sarahojewelry.com",
+  "email": "hello@sarahojewelry.com",
+  "violations": 134,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/sarahojewelry-com.html"
+ },
+ "scalesgear-com": {
+  "name": "Scalesgear.com",
+  "domain": "https://www.scalesgear.com",
+  "email": "info@scalesgear.com",
+  "violations": 179,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/scalesgear-com.html"
+ },
+ "scanlantheodore-com": {
+  "name": "Scanlan Theodore",
+  "domain": "https://www.scanlantheodore.com",
+  "email": "customercare@scanlantheodore.com",
+  "violations": 12,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/scanlantheodore-com.html"
+ },
+ "skinlaundry-com": {
+  "name": "SKIN LAUNDRY",
+  "domain": "https://www.skinlaundry.com",
+  "email": "hello@skinlaundry.com",
+  "violations": 45,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/skinlaundry-com.html"
+ },
+ "skylar-com": {
+  "name": "Skylar",
+  "domain": "https://skylar.com",
+  "email": "hello@skylar.com",
+  "violations": 2,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/skylar-com.html"
+ },
+ "sukhis-com": {
+  "name": "Sukhi's",
+  "domain": "https://sukhis.com",
+  "email": "info@sukhis.com",
+  "violations": 7,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/sukhis-com.html"
+ },
+ "tankair-com": {
+  "name": "Tank Air",
+  "domain": "https://tankair.com",
+  "email": "info@tankair.com",
+  "violations": 38,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/tankair-com.html"
+ },
+ "threebirdnest-com": {
+  "name": "Women's Clothing, Free",
+  "domain": "https://www.threebirdnest.com",
+  "email": "hello@threebirdnest.com",
+  "violations": 27,
+  "overlays": [
+   "audioeye"
+  ],
+  "report": "reports/threebirdnest-com.html"
+ },
+ "toadandco-com": {
+  "name": "Toad&Co",
+  "domain": "https://www.toadandco.com",
+  "email": "info@toadandco.com",
+  "violations": 299,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/toadandco-com.html"
+ },
+ "truetimber-com": {
+  "name": "TrueTimber\u00ae",
+  "domain": "https://truetimber.com",
+  "email": "customerservice@truetimber.com",
+  "violations": 43,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/truetimber-com.html"
+ },
+ "truff-com": {
+  "name": "TRUFF",
+  "domain": "https://www.truff.com",
+  "email": "press@truff.com",
+  "violations": 11,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/truff-com.html"
+ },
+ "windmillair-com": {
+  "name": "Windmill Air",
+  "domain": "https://windmillair.com",
+  "email": "support@windmillair.com",
+  "violations": 179,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/windmillair-com.html"
+ },
+ "avocadogreen-com": {
+  "name": "Avocado Green",
+  "domain": "https://avocadogreen.com",
+  "email": "",
+  "violations": 19,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/avocadogreen-com.html"
+ },
+ "buffy-co": {
+  "name": "Buffy",
+  "domain": "https://buffy.co",
+  "email": "",
+  "violations": 171,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/buffy-co.html"
+ },
+ "dreamcloudsleep-com": {
+  "name": "DreamCloud",
+  "domain": "https://Dreamcloudsleep.com",
+  "email": "",
+  "violations": 105,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/dreamcloudsleep-com.html"
+ },
+ "snowehome-com": {
+  "name": "SNOWE",
+  "domain": "https://snowehome.com",
+  "email": "",
+  "violations": 194,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/snowehome-com.html"
+ },
+ "brightland-co": {
+  "name": "Brightland",
+  "domain": "https://brightland.co",
+  "email": "",
+  "violations": 54,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/brightland-co.html"
+ },
+ "cutsclothing-com": {
+  "name": "Cuts Clothing",
+  "domain": "https://cutsclothing.com",
+  "email": "",
+  "violations": 122,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/cutsclothing-com.html"
+ },
+ "glowrecipe-com": {
+  "name": "Glow Recipe",
+  "domain": "https://glowrecipe.com",
+  "email": "",
+  "violations": 49,
+  "overlays": [
+   "accessibe"
+  ],
+  "report": "reports/glowrecipe-com.html"
+ },
+ "meundies-com": {
+  "name": "MeUndies",
+  "domain": "https://meundies.com",
+  "email": "",
+  "violations": 35,
+  "overlays": [
+   "audioeye"
+  ],
+  "report": "reports/meundies-com.html"
+ },
+ "spanx-com": {
+  "name": "Spanx",
+  "domain": "https://spanx.com",
+  "email": "",
+  "violations": 1,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/spanx-com.html"
+ },
+ "trueclassictees-com": {
+  "name": "True Classic",
+  "domain": "https://trueclassictees.com",
+  "email": "",
+  "violations": 8,
+  "overlays": [
+   "userway"
+  ],
+  "report": "reports/trueclassictees-com.html"
+ }
+}
