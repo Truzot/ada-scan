@@ -42,6 +42,23 @@ AUTO_ACK = re.compile(
     r"thank you for (reaching out|contacting)|we('ve| have) received your|"
     r"ticket #|request.*received|we will (get back|respond)|business days|"
     r"unsubscribe|view in browser|notification)", re.I)
+# Phrases that are ~always automated even when the subject is a plain "Re: ..."
+AUTO_ACK_STRONG = re.compile(
+    r"(we('ve| have) received your|thank you for (reaching out|contacting)|"
+    r"your request.{0,30}(has been|been updated)|how satisfied are you|"
+    r"rate your conversation|satisfaction-survey|we suspend email replies|"
+    r"wandered into areas|out of office|automatic reply|this is an auto|"
+    r"auto-?reply|happy holidays.{0,80}received|received your (message|email|inquiry|request)|"
+    r"logged it under ticket|get back to you (within|as soon|shortly)|"
+    r"happy to help you|customer (care|service|experience) team)", re.I)
+# If any of these appear in the fresh (unquoted) reply, a human is engaging -
+# never auto-filter it, even if ack phrases are present.
+BUY_SIGNAL = re.compile(
+    r"\b(interested|pricing|price|quote[ds]?|send (me|us|the|over|pricing)|"
+    r"yes[,.! ]|let's (talk|chat|connect|schedule)|schedule a|book a|"
+    r"call me|jump on|demo|meeting|how much|cost|budget|purchase|sign up|"
+    r"move forward|next steps|invoice|proposal)\b", re.I)
+QUOTE_CUT = re.compile(r"(\nOn .{0,120}wrote:|\nFrom: |\n>+ |original message)", re.I)
 BOUNCE_FROM = re.compile(r"(mailer-daemon|postmaster@|delivery.*status|undeliverable)", re.I)
 
 
@@ -144,9 +161,15 @@ def triage(days=3):
         if not any(a.split("@")[-1] == dom or a == saddr for a in known):
             continue
         text = body_text(msg)[:3000]
-        if AUTO_ACK.search(subj) and AUTO_ACK.search(text[:400]):
+        # Fresh reply = text before any quoted history, so BUY_SIGNAL and
+        # AUTO_ACK_STRONG judge what the sender actually wrote.
+        fresh = QUOTE_CUT.split(text, maxsplit=1)[0]
+        auto = (AUTO_ACK.search(subj) and AUTO_ACK.search(text[:400])) \
+            or bool(AUTO_ACK_STRONG.search(fresh[:500]))
+        if auto and not BUY_SIGNAL.search(fresh[:1200]):
             continue
-        replies.append((saddr, subj, text[:600].replace("\n", " ")))
+        replies.append((saddr, subj, fresh[:600].replace("\n", " ")
+                        if fresh else text[:600].replace("\n", " ")))
     m.logout()
     for b in set(bounced):
         add_suppression(b)
