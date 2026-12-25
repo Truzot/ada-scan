@@ -93,3 +93,12 @@ writes, so overlapping lists double-send (5 overlay stores got generic
 + overlay pitch minutes apart on Dec 24). daily.py dedupes across both
 logs, but ad-hoc send.py runs do not - always check sent-all.log AND
 sent.log before launching, and run one sender at a time.
+
+## send.py dedup hazard (learned Dec 25)
+
+send.py dedupes ONLY against its --log file (default ./sent.log).
+NEVER run it on leads/outreach-queue.csv - that file contains hundreds
+of already-emailed addresses and send.py would resend them all. Use it
+only on per-campaign CSVs (emails-*/emails.csv), or always pass
+--log sent-all.log when the CSV may contain previously-contacted rows.
+For queue sends use ops/daily.py which merges all logs.

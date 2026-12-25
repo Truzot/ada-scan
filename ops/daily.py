@@ -71,13 +71,27 @@ def imap_connect():
 
 def body_text(msg):
     parts = msg.walk() if msg.is_multipart() else [msg]
-    out = []
+    out, html = [], []
     for p in parts:
-        if p.get_content_type() == "text/plain":
+        ct = p.get_content_type()
+        if ct == "text/plain":
             pl = p.get_payload(decode=True)
             if pl:
                 out.append(pl.decode("utf-8", "ignore"))
-    return "\n".join(out) or ""
+        elif ct == "text/html":
+            pl = p.get_payload(decode=True)
+            if pl:
+                html.append(pl.decode("utf-8", "ignore"))
+    if out:
+        return "\n".join(out)
+    # HTML-only replies (common for support desk auto-acks): strip tags so
+    # ack patterns can still match instead of surfacing as "human".
+    if html:
+        t = re.sub(r"<style.*?</style>|<script.*?</script>", " ",
+                   html[0], flags=re.S | re.I)
+        t = re.sub(r"<[^>]+>", " ", t)
+        return re.sub(r"\s+", " ", t)
+    return ""
 
 
 def suppression_files():
