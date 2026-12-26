@@ -50,14 +50,15 @@ AUTO_ACK_STRONG = re.compile(
     r"wandered into areas|out of office|automatic reply|this is an auto|"
     r"auto-?reply|happy holidays.{0,80}received|received your (message|email|inquiry|request)|"
     r"logged it under ticket|get back to you (within|as soon|shortly)|"
-    r"happy to help you|customer (care|service|experience) team)", re.I)
+    r"happy to help you|customer (care|service|experience) team|"
+    r"automated (response|reply|message)|this is an auto)", re.I)
 # If any of these appear in the fresh (unquoted) reply, a human is engaging -
 # never auto-filter it, even if ack phrases are present.
 BUY_SIGNAL = re.compile(
     r"\b(interested|pricing|price|quote[ds]?|send (me|us|the|over|pricing)|"
     r"yes[,.! ]|let's (talk|chat|connect|schedule)|schedule a|book a|"
     r"call me|jump on|demo|meeting|how much|cost|budget|purchase|sign up|"
-    r"move forward|next steps|invoice|proposal)\b", re.I)
+    r"move forward|next steps|proposal)\b", re.I)
 QUOTE_CUT = re.compile(r"(\nOn .{0,120}wrote:|\nFrom: |\n>+ |original message)", re.I)
 BOUNCE_FROM = re.compile(r"(mailer-daemon|postmaster@|delivery.*status|undeliverable)", re.I)
 
