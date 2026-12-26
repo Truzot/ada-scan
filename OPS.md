@@ -94,6 +94,12 @@ writes, so overlapping lists double-send (5 overlay stores got generic
 logs, but ad-hoc send.py runs do not - always check sent-all.log AND
 sent.log before launching, and run one sender at a time.
 
+Update (Dec 26): a leftover background send.py from a previous session
+kept running across a context break and double-sent 8 fu2 follow-ups
+minutes apart. Before launching ANY sender, check for live senders:
+`Get-CimInstance Win32_Process -Filter "Name='python.exe'" | ?
+CommandLine -like '*send.py*'` and kill strays first.
+
 ## send.py dedup hazard (learned Dec 25)
 
 send.py dedupes ONLY against its --log file (default ./sent.log).
