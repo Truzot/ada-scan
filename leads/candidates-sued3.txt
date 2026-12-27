@@ -1,0 +1,6 @@
+eriksbikeshop.com|Eriks Bike Shop Inc.|sued-defendant
+leafshave.com|Leaf Shave Co. LLC|sued-defendant
+shavenation.com|Shave Nation Inc.|sued-defendant
+westernrazor.com|Western Razor LLC|sued-defendant
+digitalroom.com|Digital Room LLC|sued-defendant
+cardosystems.com|Cardo Systems Inc.|sued-defendant

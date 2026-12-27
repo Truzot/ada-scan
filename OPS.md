@@ -100,6 +100,20 @@ minutes apart. Before launching ANY sender, check for live senders:
 `Get-CimInstance Win32_Process -Filter "Name='python.exe'" | ?
 CommandLine -like '*send.py*'` and kill strays first.
 
+## Campaign-CSV send rule (learned Dec 27, costly)
+
+send.py --log sent-all.log does NOT dedup against sent.log or
+per-campaign sent.log files. The Dec-24 sued batch logged to
+./sent.log, so a send.py --log sent-all.log run on emails-sued/
+re-sent 3 already-contacted defendants before being killed.
+
+RULE: for ANY csv that might contain previously-contacted rows,
+use `ops/daily.py --csv <file> --send N` - its dedup merges
+sent.log + sent-all.log + emails-round3/sent.log. Only use
+send.py --log for CSVs you know are 100% fresh, and always with
+the union in mind. After every send, verify no address appears in
+two logs within the same hour.
+
 ## send.py dedup hazard (learned Dec 25)
 
 send.py dedupes ONLY against its --log file (default ./sent.log).
