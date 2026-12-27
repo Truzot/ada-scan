@@ -52,6 +52,13 @@ AUTO_ACK_STRONG = re.compile(
     r"logged it under ticket|get back to you (within|as soon|shortly)|"
     r"happy to help you|customer (care|service|experience) team|"
     r"automated (response|reply|message)|this is an auto)", re.I)
+# Scraped/junk recipient patterns - never send to placeholders or
+# platform/vendor addresses that aren't the store's own contact.
+BAD_RECIPIENT = re.compile(
+    r"(@test\.|@example\.|email@address\.com|contact@exemple\.com|"
+    r"notifyboost\.net|afterpay\.com|storefront\.com|simprosys\.com|"
+    r"noreply@|no-?reply@|donotreply@|mailer-daemon|postmaster@|"
+    r"@sentry\.|@wixpress\.|@shopify\.com$|u003e)", re.I)
 # If any of these appear in the fresh (unquoted) reply, a human is engaging -
 # never auto-filter it, even if ack phrases are present.
 BUY_SIGNAL = re.compile(
@@ -210,8 +217,12 @@ def send_rows(rows, limit, delay, followup, log_path, min_age_days=None,
     fu_sent = sent_addresses(fu_log)
 
     todo = []
+    seen = set()
     for r in rows:
         to = r["to"].strip().lower()
+        if to in seen or BAD_RECIPIENT.search(to):
+            continue
+        seen.add(to)
         if followup:
             if to in fu_sent:
                 continue
