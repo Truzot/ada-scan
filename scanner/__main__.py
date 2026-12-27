@@ -717,6 +717,15 @@ def write_html_report(results: list, summary: dict, out: Path,
 
     title_store = f" - {store_name}" if store_name else ""
     ref_qs = f"?client_reference_id={ref}" if ref else ""
+    sued = (store or {}).get("case") or ""
+    sued_html = (
+        f'<div class=sued-banner><b>ADA complaint on file:</b> {esc(sued)}.'
+        f' The remediation path courts recognize is documented code fixes'
+        f' plus a dated conformance log - the $497 audit produces exactly'
+        f' that record, on a duplicate preview theme (your live store is'
+        f' never touched).</div>'
+        if sued else ""
+    )
     html_doc = f"""<!doctype html><html><head><meta charset=utf-8>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -734,10 +743,25 @@ border-radius:.5rem;font-size:.85rem;margin:1rem 0}}
 border-radius:.5rem;margin:1rem 0}}
 .cta{{display:inline-block;background:#65a30d;color:#fff;padding:.7rem 1.4rem;
 border-radius:.5rem;text-decoration:none;font-weight:600;margin:.5rem 0}}
+.cta-top{{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:.6rem;
+padding:.9rem 1.1rem;margin:1rem 0}}
+.cta-top p{{margin:.15rem 0}}
+.steps{{display:flex;gap:.75rem;flex-wrap:wrap;margin:.75rem 0}}
+.step{{flex:1;min-width:140px;background:#fafafa;border:1px solid #e5e5e5;
+border-radius:.5rem;padding:.6rem .8rem;font-size:.82rem}}
+.step b{{display:block;font-size:.85rem;margin-bottom:.15rem}}
+.sued-banner{{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;
+border-radius:.6rem;padding:.8rem 1rem;font-size:.88rem;margin:1rem 0}}
+.stickybar{{position:fixed;left:0;right:0;bottom:0;background:#fff;
+border-top:1px solid #ddd;padding:.6rem 1rem;text-align:center;
+font-size:.85rem;z-index:99;box-shadow:0 -2px 8px rgba(0,0,0,.08)}}
+.stickybar a{{display:inline-block;background:#65a30d;color:#fff;padding:.5rem 1.1rem;
+border-radius:.4rem;text-decoration:none;font-weight:600;margin-left:.5rem}}
 .brand{{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #ddd;
 font-size:.8rem;color:#888}}
 </style></head><body>
 <h1>Accessibility scan{title_store}</h1>
+{sued_html}
 <p class=meta>
 {store_name}{' - ' if store_name and store_url else ''}{store_url} &middot;
 Prepared by <b>Truzot Accessibility</b> &middot; {esc(scanned_date)} &middot;
@@ -751,6 +775,21 @@ Top issues: {esc(top_txt)}.
 For a screen-reader shopper, issues like missing alt text and unlabeled
 buttons mean product names and prices may be announced as "image" or skipped
 entirely.
+</div>
+<div class=cta-top>
+<p><b>Want the fix list?</b> The $497 flat audit maps every issue to your
+theme code and delivers a dated conformance log - the remediation record
+that matters if a complaint lands. Fixed price, no hourly billing.</p>
+<p><a class=cta href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02{ref_qs}">Get my fix list — $497</a>
+<a class=cta href="https://buy.stripe.com/7sYaEYgeoaAvavGdufcQU03{ref_qs}" style="background:#27272a;color:#a3e635">Protect ongoing — $299/mo</a></p>
+<p class=meta>$497 credited 100% toward Protection month 1 · full refund if the
+audit finds nothing to fix · founding customers: first 3 brands get the audit
+free for a logo + quote.</p>
+</div>
+<div class=steps>
+<div class=step><b>1 · Audit</b>$497 flat - we remediate on a duplicate preview theme, your live store is never touched.</div>
+<div class=step><b>2 · Fix list</b>Every violation mapped to the exact theme file and line, verified before publish.</div>
+<div class=step><b>3 · Conformance log</b>Dated remediation record + $299/mo Protection keeps new violations from creeping back.</div>
 </div>
 <div class=notice>{esc(meta['coverage_note'])} Counts are violation
 <b>instances across {len(scanned_pages)} pages</b> - the same site-wide issue
@@ -774,8 +813,8 @@ overlays detected: {esc(', '.join(summary['overlays_detected']) or 'none')}</p>
 <table><tr><th>Impact</th><th>Rule</th><th>Description</th><th>Example element</th><th>Page</th></tr>
 {''.join(rows)}
 </table>
-<p><a class=cta href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02{ref_qs}">Fix my site — $497 flat</a>
-<a class=cta href="https://buy.stripe.com/7sYaEYgeoaAvavGdufcQU03{ref_qs}" style="background:#27272a;color:#a3e635">Protect my site — $299/mo</a>
+<p><a class=cta href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02{ref_qs}">Get my fix list — $497</a>
+<a class=cta href="https://buy.stripe.com/7sYaEYgeoaAvavGdufcQU03{ref_qs}" style="background:#27272a;color:#a3e635">Protect ongoing — $299/mo</a>
 <a class=cta href="mailto:hello@truzot.com?subject=ADA%20remediation%20quote" style="background:#fff;color:#27272a;border:1px solid #ccc">Questions? Email us</a></p>
 <p class=meta>Was this report forwarded to you? Run the same free scan on
 your own store - <a href="https://truzot.com/#get-scan">truzot.com</a> -
@@ -786,6 +825,8 @@ WooCommerce. This automated report covers ~30-50% of WCAG criteria; a full
 audit includes manual keyboard and screen-reader testing. We are engineers,
 not lawyers - this is not legal advice.
 </div>
+<div class=stickybar>$497 flat audit - fix list + dated conformance log
+<a href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02{ref_qs}">Get my fix list</a></div>
 </body></html>"""
     out.write_text(html_doc, encoding="utf-8")
 
