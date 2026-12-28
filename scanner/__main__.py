@@ -827,6 +827,15 @@ not lawyers - this is not legal advice.
 </div>
 <div class=stickybar>$497 flat audit - fix list + dated conformance log
 <a href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02{ref_qs}">Get my fix list</a></div>
+<script>
+(function(){{
+var sid='';try{{sid=sessionStorage.getItem('tz-fn');if(!sid){{sid=(crypto.randomUUID?crypto.randomUUID():(Date.now()+'-'+Math.random()));sessionStorage.setItem('tz-fn',sid);}}}}catch(e){{sid='x'+Date.now()+Math.random();}}
+var slug=location.pathname.split('/').pop().replace('.html','');
+function ev(e){{try{{var p=JSON.stringify({{event:e,sessionId:sid,metadata:{{slug:slug}}}});if(navigator.sendBeacon){{navigator.sendBeacon('/api/track-funnel',new Blob([p],{{type:'application/json'}}));}}else{{fetch('/api/track-funnel',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:p,keepalive:true}});}}}}catch(_){{}}}}
+ev('ada_report_view');
+document.addEventListener('click',function(e){{var a=e.target&&e.target.closest?e.target.closest('a.cta'):null;if(a)ev('ada_report_cta_click');}},true);
+}})();
+</script>
 </body></html>"""
     out.write_text(html_doc, encoding="utf-8")
 
