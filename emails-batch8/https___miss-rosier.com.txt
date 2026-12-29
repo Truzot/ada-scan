@@ -1,0 +1,26 @@
+To: hello@missrosier.com
+Subject: 467 WCAG issues on miss-rosier.com
+
+Hi Miss,
+
+I ran the same WCAG 2.2 AA scan plaintiffs' lawyers run first on Miss Rosier - Women's Online Boutique
+(home, collection, cart, search, accessibility page). It flagged 467 issues - 58 critical,
+409 serious: 202 unlabeled links; 104 summary name; 86 color-contrast failures; 50 unlabeled buttons.
+
+
+Report - flagged elements, plain English, no signup: https://truzot.com/ada-report/miss-rosier-com.html
+
+If you want it handled: the audit is $497 flat (credited 100% if you
+continue), and the report ends with a one-click fix button. I remediate
+the actual theme code on a duplicate preview theme - live store never
+touched - and you get a dated conformance log, the documented
+remediation record that carried a mootness dismissal in Jones v.
+Moscot.com this year.
+
+For scale: one ADA demand letter costs $15-25k to defend. The audit is
+~3% of that, and if it finds nothing actionable the refund is in
+writing.
+
+Milan | Truzot | truzot.com
+Truzot · S Jentilly Ln · Tempe, AZ 85281
+Reply "no" and I won't follow up.
