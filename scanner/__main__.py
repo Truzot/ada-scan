@@ -844,7 +844,7 @@ audit includes manual keyboard and screen-reader testing. We are engineers,
 not lawyers - this is not legal advice.
 </div>
 <div class=stickybar>$497 flat audit - fix list + dated conformance log
-<a href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02{ref_qs}">Get my fix list</a></div>
+<a class=cta href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02{ref_qs}">Get my fix list</a></div>
 <script>
 (function(){{
 var sid='';try{{sid=sessionStorage.getItem('tz-fn');if(!sid){{sid=(crypto.randomUUID?crypto.randomUUID():(Date.now()+'-'+Math.random()));sessionStorage.setItem('tz-fn',sid);}}}}catch(e){{sid='x'+Date.now()+Math.random();}}
