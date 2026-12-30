@@ -56,7 +56,7 @@ AUTO_ACK_STRONG = re.compile(
 # platform/vendor addresses that aren't the store's own contact.
 BAD_RECIPIENT = re.compile(
     r"(@test\.|@example\.|email@address\.com|contact@exemple\.com|"
-    r"notifyboost\.net|afterpay\.com|storefront\.com|simprosys\.com|"
+    r"notifyboost\.net|afterpay\.com|storefront\.com|simprosys\.com|xyz\.com|"
     r"noreply@|no-?reply@|donotreply@|mailer-daemon|postmaster@|"
     r"@sentry\.|@wixpress\.|@shopify\.com$|u003e)", re.I)
 # If any of these appear in the fresh (unquoted) reply, a human is engaging -

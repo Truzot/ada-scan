@@ -716,6 +716,24 @@ def write_html_report(results: list, summary: dict, out: Path,
     )
 
     title_store = f" - {store_name}" if store_name else ""
+    og_name = (store or {}).get("store") or "your store"
+    og_count = f"{summary['total_violations']:,}" if summary.get("total_violations") else None
+    og_desc = (
+        f"{og_count} WCAG 2.2 violations found on {og_name}. Plain-English "
+        f"report + $497 flat fix audit - truzot.com"
+        if og_count else
+        f"WCAG 2.2 accessibility scan of {og_name}. Plain-English report + "
+        f"fix audit - truzot.com"
+    )
+    og_meta = (
+        f'<meta property="og:title" content="{esc(og_name)} accessibility scan">\n'
+        f'<meta property="og:description" content="{esc(og_desc)}">\n'
+        f'<meta property="og:url" content="https://www.truzot.com/ada-report/{out.stem}.html">\n'
+        f'<meta property="og:image" content="https://www.truzot.com/og-ada.png">\n'
+        f'<meta name="twitter:card" content="summary_large_image">\n'
+        f'<meta name="twitter:title" content="{esc(og_name)} accessibility scan">\n'
+        f'<meta name="twitter:description" content="{esc(og_desc)}">\n'
+    )
     ref_qs = f"?client_reference_id={ref}" if ref else ""
     sued = (store or {}).get("case") or ""
     sued_html = (
@@ -728,7 +746,7 @@ def write_html_report(results: list, summary: dict, out: Path,
     )
     html_doc = f"""<!doctype html><html><head><meta charset=utf-8>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+{og_meta}<meta name="robots" content="noindex, nofollow">
 <title>Accessibility scan{esc(title_store)}</title><style>
 body{{font-family:system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}}
 table{{border-collapse:collapse;width:100%;font-size:13px}}
