@@ -154,3 +154,22 @@ joyva). Iterate weekly - tracker updates daily.
 
 CAVEAT: never promise legal outcomes. Copy says 'documented remediation
 record' - the artifact counsel wants - not 'we'll win your case.'
+
+v2 (Dec 30): Mizrahi Kroub LLP is now the dominant filer - 587 cases,
+serial plaintiffs filing 20-50/week in NY State Supreme Court (Bronx,
+Queens, Kings) against DTC/e-comm brands. Tracker:
+thesamuellawfirm.com/ada-lawsuit-tracker/mizrahi-kroub/
+
+leads/sued-mk-dec.csv = 100 Dec-2026 cases parsed from tracker.
+leads/sued-mk-domains.csv = defendant->domain guesses (manual overrides
+for known brands + slugify fallback). leads/candidates-sued4.txt ->
+probe_leads.py -> prospects-sued4.csv -> scan-sued4*.csv -> reports-sued4*/
+
+Reality check: ~85% of slug-guessed domains are wrong/dead. ~10-15%
+yield reachable sites with emails. Still the best intent channel -
+these companies were named in filed complaints THIS MONTH.
+
+Email pattern for state-court cases: cite plaintiff + court + index
+no. (e.g. "Ana Jimenez v. Marine Layer PBC, Sup. Ct. Bronx 825176/2026E,
+filed Dec 18"). Verify emails via leads/verify_emails.py but treat
+Spamhaus-blocked BADs as unreliable - "no MX" and 5.1.1 are real.
