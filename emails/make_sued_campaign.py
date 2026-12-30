@@ -25,9 +25,9 @@ from generate import (  # noqa: E402
 )
 
 ROOT = Path(__file__).parent.parent
-SCAN_CSV = ROOT / "leads" / "scan-sued.csv"
-REPORTS_DIR = ROOT / "reports-sued"
-OUT_DIR = ROOT / "emails-sued"
+SCAN_CSV = Path(sys.argv[1]) if len(sys.argv)>1 else ROOT / "leads" / "scan-sued.csv"
+REPORTS_DIR = Path(sys.argv[2]) if len(sys.argv)>2 else ROOT / "reports-sued"
+OUT_DIR = Path(sys.argv[3]) if len(sys.argv)>3 else ROOT / "emails-sued"
 MIN_VIOLATIONS = 5
 
 
