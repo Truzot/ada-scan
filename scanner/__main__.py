@@ -803,6 +803,7 @@ that matters if a complaint lands. Fixed price, no hourly billing.</p>
 <p class=meta>$497 credited 100% toward Protection month 1 · full refund if the
 audit finds nothing to fix · founding customers: first 3 brands get the audit
 free for a logo + quote.</p>
+<p class=meta>Not ready for the full audit? <a class=cta href="https://buy.stripe.com/8x26oI4vG6kfdHS61NcQU05{ref_qs}" style="background:#fff;color:#65a30d;border:1px solid #65a30d;padding:.4rem .9rem;font-size:.85rem">$97 Priority Fix List</a> - your top-10 fixes in plain English within 48h, credited 100% toward the audit.</p>
 </div>
 <div class=steps>
 <div class=step><b>1 · Audit</b>$497 flat - we remediate on a duplicate preview theme, your live store is never touched.</div>
