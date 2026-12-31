@@ -1,18 +1,25 @@
-# Cold Email Infrastructure Spec — execute in ~1 hour
+# Cold Email Infrastructure Spec — UPDATED for human-in-the-loop GTM
 
-Goal: 100–150 cold sends/day without touching truzot.partners@gmail.com reputation.
+> **Dec 31, 2026 reset:** volume target is now **10–15 deeply researched,
+> human-approved emails/day** — not 100–150 blasts. Infrastructure below
+> still applies but is needed for *trusted-domain* sending (deliverability
+> + credibility), not volume. `sendguard.py` hard-refuses any `@gmail.com`
+> or other free-webmail sender; Workspace/M365 on a custom domain is
+> REQUIRED before any send.py/daily.py send is possible.
+
+Goal: trustworthy sending from a real business domain for personalized
+outreach (Loom packets, warm replies, follow-ups).
 Sources: Skief Labs, Instantly, SalesHive, Gmail bulk-sender rules (Feb 2024 / Nov 2025 enforcement).
 
 ## Architecture
 
 | Piece | Spec |
 |---|---|
-| Primary domain | truzot.partners@gmail.com — **never send cold email from it again** except replies. It's our "brand" address. |
-| Cold domain 1 | `truzot.co` or `gettruzot.com` (~$12/yr) |
-| Cold domain 2 | `truzothq.com` or `trytruzot.com` (~$12/yr) |
-| Mailboxes | 2 per cold domain → 4 total cold inboxes |
-| Capacity | 30–40 sends/inbox/day = **120–160/day ceiling** |
-| Sending tool | Instantly.ai or Smartlead (~$30–37/mo) — rotation, warmup, unsubscribe headers built in. Manual Gmail SMTP cannot rotate safely. |
+| Primary domain | truzot.partners@gmail.com — **read/reply only, never cold-send** (sendguard.py refuses it) |
+| Sending domain | NEW dedicated domain decision pending (Milan) — candidates: truzot.co / gettruzot.com / dedicated ADA brand domain if the business moves off truzot.com |
+| Mailboxes | 1–2 on the sending domain (Google Workspace or M365) |
+| Capacity | 10–15 sends/day is the GTM cap — warmup to ~20/day is plenty |
+| Sending | `emails/send.py` / `ops/daily.py` with `SMTP_HOST` env (smtp.gmail.com for Workspace) — or manual for <=15/day |
 
 ## Setup checklist (per domain)
 
@@ -30,16 +37,15 @@ Sources: Skief Labs, Instantly, SalesHive, Gmail bulk-sender rules (Feb 2024 / N
    in the inbox we already monitor
 5. Google Postmaster Tools: verify each domain, watch spam rate weekly
 
-## Warmup schedule (non-negotiable — 21 days minimum)
+## Warmup schedule (still applies — 14 days minimum at low volume)
 
 | Days | Action |
 |---|---|
-| 1–7 | Warmup only: 5→15 emails/day to real contacts (tool handles it). No campaigns. |
-| 8–14 | 15→30/day warmup + first campaign at 10/day per inbox |
-| 15–21 | Ramp campaigns to 20–25/day per inbox |
-| 22+ | Full 30–40/day per inbox, monitor bounce <2%, complaints <0.1% |
+| 1–7 | Warmup: 3→10 real emails/day to contacts, no campaigns |
+| 8–14 | Up to ~15/day; begin human-approved sends |
+| 15+ | Hold at 10–15/day — the GTM cap is deliberate, not technical |
 
-If spam complaints exceed 0.1% or bounces exceed 3%: cut volume 50% for a week.
+If spam complaints exceed 0.1% or bounces exceed 3%: pause sends, fix list.
 
 ## Copy rules that protect reputation
 
@@ -63,11 +69,9 @@ If spam complaints exceed 0.1% or bounces exceed 3%: cut volume 50% for a week.
 
 | Item | Cost |
 |---|---|
-| 2 domains | ~$24/yr |
-| Google Workspace ×4 | ~$28/mo |
-| Instantly/Smartlead | ~$30–37/mo |
-| **Total** | **~$60/mo for 120–160 sends/day** |
+| 1 sending domain | ~$12/yr |
+| Google Workspace ×1–2 | ~$7–14/mo |
+| **Total** | **~$15–25/mo** |
 
-At 0.3–0.5% close rate that's ~1 customer per 200–330 sends →
-**1–2 customers/week** at full volume. First expected sale within days of
-reaching 100+/day.
+At human-in-the-loop volumes the economics are calls booked, not sends:
+30–50 packets/mo → 3–5 calls → 1+ pilot/agency partner.

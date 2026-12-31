@@ -36,6 +36,9 @@ from email.utils import format_datetime, formataddr, make_msgid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from sendguard import (check_recipient, check_sender,  # noqa: E402
+                       require_human_approved)
 SENT_LOG = ROOT / "sent-all.log"
 AUTO_ACK = re.compile(
     r"(auto|automated|do not reply|noreply|donotreply|mailer-daemon|postmaster|"
@@ -206,11 +209,13 @@ def load_queue(csv_path, followup=False):
 
 
 def send_rows(rows, limit, delay, followup, log_path, min_age_days=None,
-              fu_log_path=None):
+              fu_log_path=None, allow_role_inboxes=False):
+    require_human_approved(True, "email send")  # main() gates on the flag
     user = os.environ.get("GMAIL_USER")
     password = os.environ.get("GMAIL_APP_PASSWORD")
     if not user or not password:
         sys.exit("Set GMAIL_USER and GMAIL_APP_PASSWORD env vars first.")
+    check_sender(user)
 
     first_touch = sent_addresses(SENT_LOG)
     fu_log = Path(fu_log_path) if fu_log_path else ROOT / "followup-sent.log"
@@ -218,9 +223,13 @@ def send_rows(rows, limit, delay, followup, log_path, min_age_days=None,
 
     todo = []
     seen = set()
+    skipped_role = 0
     for r in rows:
         to = r["to"].strip().lower()
         if to in seen or BAD_RECIPIENT.search(to):
+            continue
+        if not allow_role_inboxes and check_recipient(to):
+            skipped_role += 1
             continue
         seen.add(to)
         if followup:
@@ -236,6 +245,8 @@ def send_rows(rows, limit, delay, followup, log_path, min_age_days=None,
         todo.append(r)
         if len(todo) >= limit:
             break
+    if skipped_role:
+        print(f"role-inbox block: skipped {skipped_role} recipients")
     print(f"{len(todo)} to send")
     if not todo:
         return 0
@@ -286,7 +297,16 @@ def main():
                          "followup-sent.log in repo root)")
     ap.add_argument("--triage-only", action="store_true")
     ap.add_argument("--days", type=int, default=3, help="Inbox lookback days")
+    ap.add_argument("--confirm-human-approved", action="store_true",
+                    help="REQUIRED to send anything. A human reviewed and "
+                         "approved this exact send.")
+    ap.add_argument("--allow-role-inboxes", action="store_true",
+                    help="Override the role-inbox block for sends.")
     args = ap.parse_args()
+
+    sending = bool(args.send or args.followup)
+    if sending:
+        require_human_approved(args.confirm_human_approved, "email send")
 
     bounced, replies = triage(args.days)
     print(f"triage: {len(bounced)} bounces suppressed, {len(replies)} human replies")
@@ -302,11 +322,13 @@ def main():
         sys.exit(f"No rows in {args.csv} - build the queue first")
     if args.send:
         send_rows(rows, args.send, args.delay, followup=False,
-                  log_path=SENT_LOG)
+                  log_path=SENT_LOG,
+                  allow_role_inboxes=args.allow_role_inboxes)
     if args.followup:
         send_rows(rows, args.followup, args.delay, followup=True,
                   log_path=SENT_LOG, min_age_days=args.min_age,
-                  fu_log_path=args.fu_log)
+                  fu_log_path=args.fu_log,
+                  allow_role_inboxes=args.allow_role_inboxes)
 
 
 if __name__ == "__main__":

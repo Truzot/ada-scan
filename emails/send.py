@@ -25,6 +25,11 @@ import time
 from datetime import datetime, timezone
 from email.message import EmailMessage
 from email.utils import format_datetime, formataddr, make_msgid
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from sendguard import (check_recipient, check_sender,  # noqa: E402
+                       require_human_approved)
 
 SENT_LOG = "sent.log"
 
@@ -54,16 +59,37 @@ def main():
     ap.add_argument("--fu-log", default=None,
                     help="Separate dedup log for follow-ups "
                          "(default: <csv dir>/followup-sent.log)")
+    ap.add_argument("--confirm-human-approved", action="store_true",
+                    help="REQUIRED. A human has reviewed and approved "
+                         "this exact recipient list and copy.")
+    ap.add_argument("--allow-role-inboxes", action="store_true",
+                    help="Override the role-inbox block (info@/support@/"
+                         "hello@ ...). Only for deliberate exceptions.")
     args = ap.parse_args()
+
+    require_human_approved(args.confirm_human_approved, "email send")
 
     user = os.environ.get("GMAIL_USER")
     password = os.environ.get("GMAIL_APP_PASSWORD")
     if not user or not password:
         sys.exit("Set GMAIL_USER and GMAIL_APP_PASSWORD env vars first.")
+    check_sender(user)
 
     rows = [r for r in csv.DictReader(open(args.csv, newline="",
                                           encoding="utf-8"))
             if r.get("to")]
+    if not args.allow_role_inboxes:
+        kept, blocked = [], 0
+        for r in rows:
+            why = check_recipient(r["to"])
+            if why:
+                blocked += 1
+                continue
+            kept.append(r)
+        rows = kept
+        if blocked:
+            print(f"role-inbox block: skipped {blocked} recipients "
+                  f"(use --allow-role-inboxes to override)")
     if args.followup:
         args.log = args.fu_log or os.path.join(
             os.path.dirname(os.path.abspath(args.csv)),
@@ -75,7 +101,8 @@ def main():
         return
 
     sent = 0
-    with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as smtp:
+    smtp_host = os.environ.get("SMTP_HOST", "smtp.gmail.com")
+    with smtplib.SMTP(smtp_host, 587, timeout=30) as smtp:
         smtp.ehlo()
         smtp.starttls()
         smtp.ehlo()

@@ -131,6 +131,8 @@ def test_report_escapes_store_name_and_has_ctas(tmp_path):
     doc = out.read_text(encoding="utf-8")
     assert "<img src=x" not in doc
     assert "&lt;img" in doc
-    assert "client_reference_id=evil-example-com" in doc
-    assert "book.stripe.com" in doc and "buy.stripe.com" in doc
+    assert "evil-example-com" in doc
+    assert "mailto:hello@truzot.com" in doc
+    assert "stripe.com" not in doc
     assert 'name="viewport"' in doc
+    assert "noindex, nofollow, noarchive" in doc

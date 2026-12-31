@@ -648,8 +648,13 @@ def report_meta(page=None) -> dict:
         "standard": "WCAG 2.2 AA (automated subset)",
         "viewport": "1366x900",
         "locale": "en-US",
-        "coverage_note": ("Automated checks cover roughly 30-50% of WCAG criteria; "
-                          "manual audit required for full coverage."),
+        "coverage_note": ("How this scan works: automated axe-core WCAG 2.2 "
+                          "checks plus keyboard-trap detection on the pages "
+                          "listed below. What automation misses: roughly "
+                          "50-70% of WCAG criteria need manual keyboard and "
+                          "screen-reader testing - we flag that honestly "
+                          "instead of overclaiming coverage like overlay "
+                          "widgets do."),
     }
 
 
@@ -680,9 +685,23 @@ def write_html_report(results: list, summary: dict, out: Path,
                     f"<td>{esc(r.url)}</td></tr>"
                 )
 
-    # Plain-English top issues for a merchant reader.
+    # Plain-English top issues for a merchant reader, with the shopper
+    # impact spelled out for the rules that block real purchases.
+    IMPACT = {
+        "button-name": "screen readers announce these buttons as nothing",
+        "label": "checkout/signup forms are unusable for screen-reader shoppers",
+        "keyboard-trap": "keyboard users can get trapped and can't check out",
+        "color-contrast": "low-vision shoppers can't read this text",
+        "link-name": "screen-reader users hear 'link' with no destination",
+        "target-size": "mobile shoppers can't tap these accurately",
+        "select-name": "dropdowns have no label for assistive tech",
+        "image-alt": "product images convey no information to screen readers",
+    }
     top3 = summary.get("top_rules", [])[:3]
-    top_txt = "; ".join(f"{rule_label(rid)} ({cnt})" for rid, cnt in top3) or "none"
+    top_txt = "; ".join(
+        f"{rule_label(rid)} ({cnt})"
+        + (f" - {IMPACT[rid]}" if rid in IMPACT else "")
+        for rid, cnt in top3) or "none"
     scanned_pages = [r for r in results if not r.error]
     scanned_date = meta["scanned_at_utc"][:10]
 
@@ -720,10 +739,10 @@ def write_html_report(results: list, summary: dict, out: Path,
     og_count = f"{summary['total_violations']:,}" if summary.get("total_violations") else None
     og_desc = (
         f"{og_count} WCAG 2.2 violations found on {og_name}. Plain-English "
-        f"report + $497 flat fix audit - truzot.com"
+        f"report + free video walkthrough - truzot.com"
         if og_count else
         f"WCAG 2.2 accessibility scan of {og_name}. Plain-English report + "
-        f"fix audit - truzot.com"
+        f"free video walkthrough - truzot.com"
     )
     og_meta = (
         f'<meta property="og:title" content="{esc(og_name)} accessibility scan">\n'
@@ -734,19 +753,25 @@ def write_html_report(results: list, summary: dict, out: Path,
         f'<meta name="twitter:title" content="{esc(og_name)} accessibility scan">\n'
         f'<meta name="twitter:description" content="{esc(og_desc)}">\n'
     )
-    ref_qs = f"?client_reference_id={ref}" if ref else ""
+    slug_q = ref or ""
+    vid_mail = (f"mailto:hello@truzot.com?subject=Video%20walkthrough%20request"
+                f"%20-%20{slug_q}" if slug_q else
+                "mailto:hello@truzot.com?subject=Video%20walkthrough%20request")
+    chk_mail = (f"mailto:hello@truzot.com?subject=Top-5%20fix%20checklist"
+                f"%20-%20{slug_q}" if slug_q else
+                "mailto:hello@truzot.com?subject=Top-5%20fix%20checklist")
     sued = (store or {}).get("case") or ""
+    sued_case = sued.split(".")[0] if sued else ""
     sued_html = (
-        f'<div class=sued-banner><b>ADA complaint on file:</b> {esc(sued)}.'
-        f' The remediation path courts recognize is documented code fixes'
-        f' plus a dated conformance log - the $497 audit produces exactly'
-        f' that record, on a duplicate preview theme (your live store is'
-        f' never touched).</div>'
+        f'<div class=sued-banner><b>ADA complaint on file:</b> {esc(sued_case)}.'
+        f' If you are addressing this complaint, documented code fixes plus a'
+        f' dated remediation record is the path courts recognize. Reply for a'
+        f' free walkthrough of what is actually broken.</div>'
         if sued else ""
     )
     html_doc = f"""<!doctype html><html><head><meta charset=utf-8>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{og_meta}<meta name="robots" content="noindex, nofollow">
+{og_meta}<meta name="robots" content="noindex, nofollow, noarchive">
 <title>Accessibility scan{esc(title_store)}</title><style>
 body{{font-family:system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}}
 table{{border-collapse:collapse;width:100%;font-size:13px}}
@@ -789,26 +814,25 @@ Prepared by <b>Truzot Accessibility</b> &middot; {esc(scanned_date)} &middot;
 <b>What we found:</b> {summary['total_violations']} WCAG 2.2 violation
 instances across {len(scanned_pages)} pages
 ({summary.get('pages_with_errors', 0)} failed to load).
-Top issues: {esc(top_txt)}.
+<b>Top issues hitting real shoppers:</b> {esc(top_txt)}.
 For a screen-reader shopper, issues like missing alt text and unlabeled
 buttons mean product names and prices may be announced as "image" or skipped
 entirely.
 </div>
 <div class=cta-top>
-<p><b>Want the fix list?</b> The $497 flat audit maps every issue to your
-theme code and delivers a dated conformance log - the remediation record
-that matters if a complaint lands. Fixed price, no hourly billing.</p>
-<p><a class=cta href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02{ref_qs}">Get my fix list — $497</a>
-<a class=cta href="https://buy.stripe.com/7sYaEYgeoaAvavGdufcQU03{ref_qs}" style="background:#27272a;color:#a3e635">Protect ongoing — $299/mo</a></p>
-<p class=meta>$497 credited 100% toward Protection month 1 · full refund if the
-audit finds nothing to fix · founding customers: first 3 brands get the audit
-free for a logo + quote.</p>
-<p class=meta>Not ready for the full audit? <a class=cta href="https://buy.stripe.com/8x26oI4vG6kfdHS61NcQU05{ref_qs}" style="background:#fff;color:#65a30d;border:1px solid #65a30d;padding:.4rem .9rem;font-size:.85rem">$97 Priority Fix List</a> - your top-10 fixes in plain English within 48h, credited 100% toward the audit.</p>
+<p><b>See the exact breakage first - free.</b> We record a 2-minute video
+walkthrough of your top 3 checkout barriers (cart, forms, keyboard traps)
+and send the plain-English fix list. No payment, no obligation.</p>
+<p><a class=cta href="{vid_mail}">Get my free video walkthrough</a>
+<a class=cta href="{chk_mail}" style="background:#fff;color:#65a30d;border:1px solid #65a30d">Free top-5 fix checklist</a></p>
+<p class=meta>Questions, or want this private scan removed? Reply to
+<a href="mailto:hello@truzot.com">hello@truzot.com</a> - we delete scans on
+request within 24 hours.</p>
 </div>
 <div class=steps>
-<div class=step><b>1 · Audit</b>$497 flat - we remediate on a duplicate preview theme, your live store is never touched.</div>
-<div class=step><b>2 · Fix list</b>Every violation mapped to the exact theme file and line, verified before publish.</div>
-<div class=step><b>3 · Conformance log</b>Dated remediation record + $299/mo Protection keeps new violations from creeping back.</div>
+<div class=step><b>1 · Video walkthrough</b>Free 2-minute clip of your top checkout barriers, recorded on your actual store.</div>
+<div class=step><b>2 · Scoped fix list</b>Every issue mapped to the exact theme file, prioritized by legal and revenue risk.</div>
+<div class=step><b>3 · Documented remediation</b>Dated fix record you can hand to counsel or your developer.</div>
 </div>
 <div class=notice>{esc(meta['coverage_note'])} Counts are violation
 <b>instances across {len(scanned_pages)} pages</b> - the same site-wide issue
@@ -832,9 +856,9 @@ overlays detected: {esc(', '.join(summary['overlays_detected']) or 'none')}</p>
 <table><tr><th>Impact</th><th>Rule</th><th>Description</th><th>Example element</th><th>Page</th></tr>
 {''.join(rows)}
 </table>
-<p><a class=cta href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02{ref_qs}">Get my fix list — $497</a>
-<a class=cta href="https://buy.stripe.com/7sYaEYgeoaAvavGdufcQU03{ref_qs}" style="background:#27272a;color:#a3e635">Protect ongoing — $299/mo</a>
-<a class=cta href="mailto:hello@truzot.com?subject=ADA%20remediation%20quote" style="background:#fff;color:#27272a;border:1px solid #ccc">Questions? Email us</a></p>
+<p><a class=cta href="{vid_mail}">Get my free video walkthrough</a>
+<a class=cta href="{chk_mail}" style="background:#fff;color:#27272a;border:1px solid #ccc">Free top-5 fix checklist</a>
+<a class=cta href="mailto:hello@truzot.com?subject=ADA%20questions" style="background:#fff;color:#27272a;border:1px solid #ccc">Questions? Email us</a></p>
 <p class=meta>Was this report forwarded to you? Run the same free scan on
 your own store - <a href="https://truzot.com/#get-scan">truzot.com</a> -
 plain-English WCAG report in 24h, no signup.</p>
@@ -843,16 +867,23 @@ Truzot Accessibility - WCAG 2.2 AA code remediation for Shopify &amp;
 WooCommerce. This automated report covers ~30-50% of WCAG criteria; a full
 audit includes manual keyboard and screen-reader testing. We are engineers,
 not lawyers - this is not legal advice.
+<br><span class=meta>Private scan prepared for this store. Want it removed?
+Reply to <a href="mailto:hello@truzot.com">hello@truzot.com</a> and we will
+delete it within 24 hours.</span>
 </div>
-<div class=stickybar>$497 flat audit - fix list + dated conformance log
-<a class=cta href="https://book.stripe.com/5kQ6oIbY823ZdHS89VcQU02{ref_qs}">Get my fix list</a></div>
+<div class=stickybar>Free 2-min video walkthrough of your top checkout barriers
+<a class=cta href="{vid_mail}">Request it</a></div>
 <script>
 (function(){{
 var sid='';try{{sid=sessionStorage.getItem('tz-fn');if(!sid){{sid=(crypto.randomUUID?crypto.randomUUID():(Date.now()+'-'+Math.random()));sessionStorage.setItem('tz-fn',sid);}}}}catch(e){{sid='x'+Date.now()+Math.random();}}
 var slug=location.pathname.split('/').pop().replace('.html','');
-function ev(e){{try{{var p=JSON.stringify({{event:e,sessionId:sid,metadata:{{slug:slug}}}});if(navigator.sendBeacon){{navigator.sendBeacon('/api/track-funnel',new Blob([p],{{type:'application/json'}}));}}else{{fetch('/api/track-funnel',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:p,keepalive:true}});}}}}catch(_){{}}}}
-ev('ada_report_view');
-document.addEventListener('click',function(e){{var a=e.target&&e.target.closest?e.target.closest('a.cta'):null;if(a)ev('ada_report_cta_click');}},true);
+function post(e,m){{try{{var p=JSON.stringify({{event:e,sessionId:sid,metadata:m||{{slug:slug}}}});if(navigator.sendBeacon){{navigator.sendBeacon('/api/track-funnel',new Blob([p],{{type:'application/json'}}));}}else{{fetch('/api/track-funnel',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:p,keepalive:true}});}}}}catch(_){{}}}}
+post('ada_report_view');
+var engaged=false;
+function eng(k){{if(engaged)return;engaged=true;post('ada_report_engagement',{{slug:slug,kind:k}});}}
+setTimeout(function(){{eng('time10s');}},10000);
+window.addEventListener('scroll',function(){{if(!engaged&&window.scrollY>300)eng('scroll25');}},{{passive:true}});
+document.addEventListener('click',function(e){{var a=e.target&&e.target.closest?e.target.closest('a.cta'):null;if(a){{eng('cta_click');post('ada_report_cta_click');}}}},true);
 }})();
 </script>
 </body></html>"""

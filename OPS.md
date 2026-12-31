@@ -1,5 +1,14 @@
 # Truzot ADA — Fulfillment Runbook
 
+> **⚠️ GTM RESET (Dec 31, 2026):** Automated cold email blasts are
+> PERMANENTLY BANNED. No email may be sent without
+> `--confirm-human-approved`, a custom-domain sender (never `@gmail.com` —
+> hard-refused by `sendguard.py`), named decision-maker recipients only
+> (role inboxes blocked by default), and human review of the exact list.
+> Volume cap: 10–15/day. Current motion = Loom sales packets
+> (`ops/make_loom_packets.py`) → human-recorded clip → reply → call →
+> warm checkout. See REVENUE.md §3–5 for the full playbook.
+
 What to do when money lands. Two products: **$497 Audit** (one-time) and
 **$299/mo Protection** (subscription) / **$599/mo Managed**.
 
@@ -65,7 +74,13 @@ not just the report). Requires Shopify Collaborator access.
 - Don't touch a live theme without written approval
 - Don't skip the Conformance Log — it's the thing they actually pay monthly for
 
-## Outreach sequence (3 touches)
+## Outreach sequence — RETIRED (Dec 31)
+
+The 3/4-touch automated sequence below is suspended. It exists for
+historical reference only — do NOT run `--send`/`--followup` without
+`--confirm-human-approved`, and even then only for human-approved lists.
+
+<details><summary>Legacy sequence docs (archived)</summary>
 
 Touch 1 = first-touch cold email (`ops/daily.py --send N`, logs to `sent-all.log`).
 Touch 2 = day-3 bump (`--followup N`, dedup `followup-sent.log`).
@@ -84,6 +99,19 @@ mix stages in followup-sent.log or day-3 bumps will crowd out later touches.
 Eligibility: fu2 = first touch >=7d old, fu3 = >=14d. Oldest send 2026-12-18,
 so fu2 starts ~Dec 25, fu3 ~Jan 1. make_followups.py skips suppressed/bounced
 addresses and anyone already sent that stage.
+
+</details>
+
+## Daily loop (new GTM)
+
+1. `python ops/daily.py --triage-only` — inbox triage only (read-only).
+2. `python ops/make_loom_packets.py --n 10 --overlay-only` — today's
+   review queue lands in `loom-queue/QUEUE.md` + `queue.csv`.
+3. Milan reviews queue, verifies named contacts (LinkedIn), records
+   Looms, sends <=10 personalized emails/day via send.py with
+   `--confirm-human-approved` from the custom-domain mailbox.
+4. Track replies → calls → warm Stripe checkout links (send post-call
+   only; links live in Stripe dashboard / OPS fulfillment notes).
 
 ## Send-ops rule (learned Dec 24): never run two senders concurrently
 
