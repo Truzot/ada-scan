@@ -11,8 +11,8 @@ Review each packet, verify the named contact, record the Loom, then send the ema
 
 **The one failure to record:** LOOM SCRIPT (~50s):
 1. (0:00) Open https://westmanatelier.com/ - say 'Westman Atelier's storefront, recorded live.
-2. (0:08) show the broken element on screen.
-3. (0:20) Point at the element: "aria allowed attr".
+2. (0:08) Tab to the icon-only buttons in the header/cart and show the screen reader announces nothing.
+3. (0:20) Point at the element: "icon-only buttons (cart, quantity, menu) have no accessible name - screen readers announce nothing".
 4. (0:35) Say: "This is what a screen-reader or keyboard user hits in the first 30 seconds. We fix it in your theme code - not with an overlay widget."
 5. (0:48) Close: "Want me to send the full 60-second walkthrough?"
 
@@ -21,7 +21,7 @@ Review each packet, verify the named contact, record the Loom, then send the ema
 ```
 Hi there,
 
-I ran an automated WCAG scan on Westman Atelier and found 546 issues - the most serious: aria allowed attr (westmanatelier.com).
+I ran an automated WCAG scan on Westman Atelier and found 546 issues - the most serious: icon-only buttons (cart, quantity, menu) have no accessible name - screen readers announce nothing (westmanatelier.com).
 
 I recorded a 60-second clip showing exactly where it breaks for keyboard and screen-reader users.
 
@@ -42,9 +42,9 @@ Truzot
 - Report: https://truzot.com/ada-report/byoma-com.html
 
 **The one failure to record:** LOOM SCRIPT (~50s):
-1. (0:00) Open https://byoma.com/cart - say 'Byoma's storefront, recorded live.
-2. (0:08) open the cart drawer, press Tab repeatedly, show focus never leaves.
-3. (0:20) Point at the element: "keyboard focus gets trapped - keyboard users can't escape the cart/drawer".
+1. (0:00) Open https://byoma.com/products/brightening-body-lotion - say 'Byoma's storefront, recorded live.
+2. (0:08) click into the email/checkout field and show no label appears for assistive tech.
+3. (0:20) Point at the element: "form fields (checkout, search, email signup) have no labels - screen readers can't tell users what to type".
 4. (0:35) Say: "This is what a screen-reader or keyboard user hits in the first 30 seconds. We fix it in your theme code - not with an overlay widget."
 5. (0:48) Close: "Want me to send the full 60-second walkthrough?"
 
@@ -53,7 +53,7 @@ Truzot
 ```
 Hi there,
 
-I ran an automated WCAG scan on Byoma and found 506 issues - the most serious: keyboard focus gets trapped - keyboard users can't escape the cart/drawer (byoma.com).
+I ran an automated WCAG scan on Byoma and found 506 issues - the most serious: form fields (checkout, search, email signup) have no labels - screen readers can't tell users what to type (byoma.com).
 
 I recorded a 60-second clip showing exactly where it breaks for keyboard and screen-reader users.
 
@@ -138,8 +138,8 @@ Truzot
 
 **The one failure to record:** LOOM SCRIPT (~50s):
 1. (0:00) Open https://ecoflow.com/ - say 'Ecoflow's storefront, recorded live.
-2. (0:08) show the broken element on screen.
-3. (0:20) Point at the element: "aria allowed attr".
+2. (0:08) show a product image that conveys info but has no alt.
+3. (0:20) Point at the element: "product images missing alt text".
 4. (0:35) Say: "This is what a screen-reader or keyboard user hits in the first 30 seconds. We fix it in your theme code - not with an overlay widget."
 5. (0:48) Close: "Want me to send the full 60-second walkthrough?"
 
@@ -148,7 +148,7 @@ Truzot
 ```
 Hi there,
 
-I ran an automated WCAG scan on Ecoflow and found 408 issues - the most serious: aria allowed attr (ecoflow.com).
+I ran an automated WCAG scan on Ecoflow and found 408 issues - the most serious: product images missing alt text (ecoflow.com).
 
 I recorded a 60-second clip showing exactly where it breaks for keyboard and screen-reader users.
 

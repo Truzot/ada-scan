@@ -754,12 +754,12 @@ def write_html_report(results: list, summary: dict, out: Path,
         f'<meta name="twitter:description" content="{esc(og_desc)}">\n'
     )
     slug_q = ref or ""
-    vid_mail = (f"mailto:hello@truzot.com?subject=Video%20walkthrough%20request"
-                f"%20-%20{slug_q}" if slug_q else
-                "mailto:hello@truzot.com?subject=Video%20walkthrough%20request")
-    chk_mail = (f"mailto:hello@truzot.com?subject=Top-5%20fix%20checklist"
-                f"%20-%20{slug_q}" if slug_q else
-                "mailto:hello@truzot.com?subject=Top-5%20fix%20checklist")
+    vid_mail = (f"https://www.truzot.com/ada-request?store={slug_q}"
+                f"&intent=walkthrough" if slug_q else
+                "https://www.truzot.com/ada-request?intent=walkthrough")
+    chk_mail = (f"https://www.truzot.com/ada-request?store={slug_q}"
+                f"&intent=checklist" if slug_q else
+                "https://www.truzot.com/ada-request?intent=checklist")
     sued = (store or {}).get("case") or ""
     sued_case = sued.split(".")[0] if sued else ""
     sued_html = (
