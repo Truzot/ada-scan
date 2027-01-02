@@ -209,7 +209,9 @@ def email_draft(store_name, viol, fail, first_name="there"):
         f"I recorded a 60-second clip showing exactly where it breaks for "
         f"keyboard and screen-reader users.\n\n"
         f"Want me to send it over?\n\n"
-        f"Milan\nTruzot"
+        f"Milan\nTruzot\n"
+        f"\n"
+        f"P.S. Not relevant? Reply \"no thanks\" and I won't follow up."
     )
     return body
 
